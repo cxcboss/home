@@ -132,11 +132,6 @@
         "name": "CabinDeck",
         "subtitle": "Car infotainment launcher",
         "description": "A home screen app for compatible car infotainment devices. Check device compatibility."
-      },
-      "motion-sickness-detector": {
-        "name": "Motion Sickness Detector",
-        "subtitle": "Driving comfort",
-        "description": "Uses phone sensors to monitor driving comfort. Opens directly in a browser."
       }
     },
     "allApps": "All apps",
@@ -235,11 +230,6 @@
         "name": "CabinDeck",
         "subtitle": "車載ランチャー",
         "description": "対応する車載端末向けのホーム画面アプリ。対応機種を確認してください。"
-      },
-      "motion-sickness-detector": {
-        "name": "車酔い検知",
-        "subtitle": "乗り心地の測定",
-        "description": "スマホのセンサーで乗り心地を測定します。ブラウザーですぐに利用できます。"
       }
     },
     "allApps": "すべてのアプリ",
@@ -338,11 +328,6 @@
         "name": "CabinDeck",
         "subtitle": "차량용 런처",
         "description": "호환되는 차량 인포테인먼트 기기용 홈 화면 앱입니다. 호환성을 확인하세요."
-      },
-      "motion-sickness-detector": {
-        "name": "멀미 감지기",
-        "subtitle": "주행 편안함 측정",
-        "description": "휴대폰 센서로 주행 편안함을 측정하고 브라우저에서 바로 실행합니다."
       }
     },
     "allApps": "모든 앱",
@@ -441,11 +426,6 @@
         "name": "CabinDeck",
         "subtitle": "Lanceur automobile",
         "description": "Application d’accueil pour systèmes embarqués compatibles. Vérifiez la compatibilité."
-      },
-      "motion-sickness-detector": {
-        "name": "Détecteur de mal des transports",
-        "subtitle": "Confort de conduite",
-        "description": "Mesure le confort de conduite avec les capteurs du téléphone, directement dans le navigateur."
       }
     },
     "allApps": "Toutes les apps",
@@ -544,11 +524,6 @@
         "name": "CabinDeck",
         "subtitle": "Fahrzeug-Launcher",
         "description": "Startbildschirm für kompatible Infotainment-Geräte. Kompatibilität prüfen."
-      },
-      "motion-sickness-detector": {
-        "name": "Reisekrankheitsdetektor",
-        "subtitle": "Fahrkomfort",
-        "description": "Misst den Fahrkomfort mit Telefonsensoren direkt im Browser."
       }
     },
     "allApps": "Alle Apps",

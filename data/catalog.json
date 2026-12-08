@@ -75,16 +75,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.7.0",
           "assets": [
             {
-              "name": "AntCut_0.7.0_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.0/AntCut_0.7.0_macOS-arm64.zip",
-              "size": 250311158
-            },
-            {
               "name": "AntCut_0.7.0_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.0/AntCut_0.7.0_Windows-x64.zip",
               "size": 498065151
+            },
+            {
+              "name": "AntCut_0.7.0_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.0/AntCut_0.7.0_macOS-arm64.zip",
+              "size": 250311158
             }
           ]
         },
@@ -96,16 +96,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.7",
           "assets": [
             {
-              "name": "AntCut_0.6.7_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.7/AntCut_0.6.7_macOS-arm64.zip",
-              "size": 114201855
-            },
-            {
               "name": "AntCut_0.6.7_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.7/AntCut_0.6.7_Windows-x64.zip",
               "size": 331653525
+            },
+            {
+              "name": "AntCut_0.6.7_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.7/AntCut_0.6.7_macOS-arm64.zip",
+              "size": 114201855
             }
           ]
         },
@@ -201,16 +201,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.5.2",
           "assets": [
             {
-              "name": "AntCut_0.5.2_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.2/AntCut_0.5.2_macOS-arm64.zip",
-              "size": 113496647
-            },
-            {
               "name": "AntCut_0.5.2_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.2/AntCut_0.5.2_Windows-x64.zip",
               "size": 331057800
+            },
+            {
+              "name": "AntCut_0.5.2_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.2/AntCut_0.5.2_macOS-arm64.zip",
+              "size": 113496647
             }
           ]
         },
@@ -222,16 +222,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.5.0",
           "assets": [
             {
-              "name": "AntCut_0.5.0_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.0/AntCut_0.5.0_macOS-arm64.zip",
-              "size": 113454078
-            },
-            {
               "name": "AntCut_0.5.0_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.0/AntCut_0.5.0_Windows-x64.zip",
               "size": 151695285
+            },
+            {
+              "name": "AntCut_0.5.0_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.0/AntCut_0.5.0_macOS-arm64.zip",
+              "size": 113454078
             }
           ]
         },
@@ -2001,31 +2001,6 @@
           ]
         }
       ]
-    },
-    {
-      "repo": "motion-sickness-detector",
-      "repoUrl": "https://github.com/cxcboss/motion-sickness-detector",
-      "name": "晕车检测器",
-      "subtitle": "驾驶舒适度检测",
-      "category": "在线工具",
-      "description": "通过手机传感器检测驾驶舒适度，打开网页即可使用。",
-      "color": "#478b88",
-      "icon": "img/apps/motion.svg",
-      "screenshots": [
-        "img/banner-msd.webp"
-      ],
-      "features": [
-        "实时检测",
-        "手机传感器",
-        "免安装"
-      ],
-      "notice": null,
-      "featured": false,
-      "webUrl": "https://onebugmanai.online/",
-      "platforms": [
-        "Web"
-      ],
-      "releases": []
     }
   ]
 }

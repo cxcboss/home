@@ -173,25 +173,5 @@
       "版本更新"
     ],
     "notice": "仅安装在明确兼容的设备上。"
-  },
-  "motion-sickness-detector": {
-    "name": "晕车检测器",
-    "subtitle": "驾驶舒适度检测",
-    "category": "在线工具",
-    "description": "通过手机传感器检测驾驶舒适度，打开网页即可使用。",
-    "icon": "img/apps/motion.svg",
-    "screenshots": [
-      "img/banner-msd.webp"
-    ],
-    "color": "#478b88",
-    "platforms": [
-      "Web"
-    ],
-    "features": [
-      "实时检测",
-      "手机传感器",
-      "免安装"
-    ],
-    "webUrl": "https://onebugmanai.online/"
   }
 }
