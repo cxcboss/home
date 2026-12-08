@@ -1,0 +1,515 @@
+{
+  "zh-CN": {
+    "apps": "应用",
+    "updates": "更新",
+    "search": "搜索",
+    "github": "GitHub",
+    "searchApps": "搜索应用",
+    "searchUpdates": "搜索版本或更新内容",
+    "all": "全部",
+    "creative": "影音创作",
+    "productivity": "效率工具",
+    "mobile": "移动应用",
+    "web": "在线工具",
+    "other": "其他应用",
+    "noApps": "没有找到相关应用",
+    "noUpdates": "没有找到相关更新",
+    "loadError": "暂时无法加载，请刷新页面",
+    "appCount": "{n} 款应用",
+    "updateCount": "{n} 条更新",
+    "close": "关闭详情",
+    "online": "在线版",
+    "onlineUse": "在线使用",
+    "download": "下载",
+    "downloads": "下载",
+    "forDevice": "本机平台",
+    "screenshots": "截图",
+    "changelog": "更新日志",
+    "history": "历史版本",
+    "historyCount": "历史版本 · {n}",
+    "releasePage": "GitHub 发布记录",
+    "project": "项目",
+    "originalNote": "原始更新日志",
+    "noNotes": "发布者未提供更新说明。",
+    "noticeOrb": "公开发行包包含测试签名，请查看版本说明。",
+    "noticeCabin": "仅安装在明确兼容的设备上。",
+    "dateLanguage": "zh-CN",
+    "appDetails": "应用详情",
+    "clearSearch": "清除搜索"
+  },
+  "en": {
+    "apps": "Apps",
+    "updates": "Updates",
+    "search": "Search",
+    "github": "GitHub",
+    "searchApps": "Search apps",
+    "searchUpdates": "Search versions or release notes",
+    "all": "All",
+    "creative": "Creative",
+    "productivity": "Productivity",
+    "mobile": "Mobile",
+    "web": "Web",
+    "other": "Other",
+    "noApps": "No matching apps",
+    "noUpdates": "No matching updates",
+    "loadError": "Unable to load. Please refresh.",
+    "appCount": "{n} apps",
+    "updateCount": "{n} updates",
+    "close": "Close details",
+    "online": "Online",
+    "onlineUse": "Open online",
+    "download": "Download",
+    "downloads": "Downloads",
+    "forDevice": "Your platform",
+    "screenshots": "Screenshots",
+    "changelog": "Release notes",
+    "history": "Version history",
+    "historyCount": "Version history · {n}",
+    "releasePage": "GitHub release",
+    "project": "Project",
+    "originalNote": "Original release notes",
+    "noNotes": "No release notes were provided.",
+    "noticeOrb": "Public builds may use a test signature. Check the release notes.",
+    "noticeCabin": "Install only on explicitly compatible devices.",
+    "dateLanguage": "en",
+    "appDetails": "App details",
+    "clearSearch": "Clear search",
+    "appMeta": {
+      "antcut": {
+        "name": "AntCut",
+        "subtitle": "AI video editor",
+        "description": "Edit videos with AI, then refine the timeline, captions, audio and timing yourself."
+      },
+      "AntBot-releases": {
+        "name": "AntBot",
+        "subtitle": "Video automation",
+        "description": "A workspace for downloads, editing, captions, voiceovers and multi-platform publishing."
+      },
+      "video-publish-extension": {
+        "name": "Video Publisher",
+        "subtitle": "Chrome extension",
+        "description": "A multi-platform video publishing assistant with captions, scheduling and batch posting."
+      },
+      "MacroRecorder": {
+        "name": "MacroRecorder",
+        "subtitle": "Mouse recorder",
+        "description": "Record and replay mouse actions with saved recordings and repeat modes."
+      },
+      "ClipboardTool": {
+        "name": "ClipboardTool",
+        "subtitle": "Clipboard manager",
+        "description": "Keep a clipboard history and paste items quickly using global shortcuts."
+      },
+      "Zipic": {
+        "name": "Zipic",
+        "subtitle": "Image compressor",
+        "description": "Native macOS batch image compression with adjustable quality and target file size."
+      },
+      "OPPOthemetool": {
+        "name": "OPPO Theme Tool",
+        "subtitle": "Theme packer",
+        "description": "Pack and unpack OPPO theme files, including ZIP and theme-widget formats."
+      },
+      "iconsname": {
+        "name": "App Package Inspector",
+        "subtitle": "Android utility",
+        "description": "List installed apps and package names, classify them, and export a list."
+      },
+      "glass-orb-android": {
+        "name": "Glass Orb",
+        "subtitle": "Floating Android assistant",
+        "description": "A liquid-glass floating assistant with elastic motion, gestures and personalization."
+      },
+      "CabinDeck-releases": {
+        "name": "CabinDeck",
+        "subtitle": "Car infotainment launcher",
+        "description": "A home screen app for compatible car infotainment devices. Check device compatibility."
+      },
+      "motion-sickness-detector": {
+        "name": "Motion Sickness Detector",
+        "subtitle": "Driving comfort",
+        "description": "Uses phone sensors to monitor driving comfort. Opens directly in a browser."
+      }
+    }
+  },
+  "ja": {
+    "apps": "アプリ",
+    "updates": "アップデート",
+    "search": "検索",
+    "github": "GitHub",
+    "searchApps": "アプリを検索",
+    "searchUpdates": "バージョン・更新内容を検索",
+    "all": "すべて",
+    "creative": "クリエイティブ",
+    "productivity": "効率化",
+    "mobile": "モバイル",
+    "web": "Web",
+    "other": "その他",
+    "noApps": "該当するアプリがありません",
+    "noUpdates": "該当する更新がありません",
+    "loadError": "読み込めません。再読み込みしてください。",
+    "appCount": "{n} 個のアプリ",
+    "updateCount": "{n} 件の更新",
+    "close": "詳細を閉じる",
+    "online": "オンライン",
+    "onlineUse": "オンラインで開く",
+    "download": "ダウンロード",
+    "downloads": "ダウンロード",
+    "forDevice": "お使いのOS",
+    "screenshots": "スクリーンショット",
+    "changelog": "更新内容",
+    "history": "バージョン履歴",
+    "historyCount": "バージョン履歴 · {n}",
+    "releasePage": "GitHub リリース",
+    "project": "プロジェクト",
+    "originalNote": "原文の更新内容",
+    "noNotes": "更新内容は提供されていません。",
+    "noticeOrb": "公開ビルドはテスト署名の場合があります。リリース情報をご確認ください。",
+    "noticeCabin": "対応が確認された端末にのみインストールしてください。",
+    "dateLanguage": "ja-JP",
+    "appDetails": "アプリの詳細",
+    "clearSearch": "検索をクリア",
+    "appMeta": {
+      "antcut": {
+        "name": "AntCut",
+        "subtitle": "AI動画エディター",
+        "description": "AIで動画を編集し、タイムライン、字幕、音声、タイミングを細かく調整できます。"
+      },
+      "AntBot-releases": {
+        "name": "AntBot",
+        "subtitle": "動画自動化",
+        "description": "素材のダウンロード、編集、字幕、音声、多プラットフォーム公開を一つに。"
+      },
+      "video-publish-extension": {
+        "name": "動画投稿アシスタント",
+        "subtitle": "Chrome拡張機能",
+        "description": "文章作成、予約投稿、複数プラットフォームへの一括投稿を支援します。"
+      },
+      "MacroRecorder": {
+        "name": "MacroRecorder",
+        "subtitle": "マウス操作の記録",
+        "description": "マウス操作を記録・保存し、繰り返し再生できます。"
+      },
+      "ClipboardTool": {
+        "name": "ClipboardTool",
+        "subtitle": "クリップボード管理",
+        "description": "コピー履歴を保存し、グローバルショートカットで素早く貼り付けます。"
+      },
+      "Zipic": {
+        "name": "Zipic",
+        "subtitle": "画像圧縮",
+        "description": "macOS向け一括画像圧縮。品質や目標ファイルサイズを調整できます。"
+      },
+      "OPPOthemetool": {
+        "name": "OPPOテーマツール",
+        "subtitle": "テーマ作成",
+        "description": "ZIPとtheme-widget形式のOPPOテーマを展開・パッケージ化できます。"
+      },
+      "iconsname": {
+        "name": "アプリパッケージ抽出",
+        "subtitle": "Android ツール",
+        "description": "インストール済みアプリの名前とパッケージ名を分類・書き出しできます。"
+      },
+      "glass-orb-android": {
+        "name": "Glass Orb",
+        "subtitle": "Androidフローティングアシスタント",
+        "description": "液体ガラス風のフローティング操作、弾む動き、ジェスチャー、個人設定。"
+      },
+      "CabinDeck-releases": {
+        "name": "CabinDeck",
+        "subtitle": "車載ランチャー",
+        "description": "対応する車載端末向けのホーム画面アプリ。対応機種を確認してください。"
+      },
+      "motion-sickness-detector": {
+        "name": "車酔い検知",
+        "subtitle": "乗り心地の測定",
+        "description": "スマホのセンサーで乗り心地を測定します。ブラウザーですぐに利用できます。"
+      }
+    }
+  },
+  "ko": {
+    "apps": "앱",
+    "updates": "업데이트",
+    "search": "검색",
+    "github": "GitHub",
+    "searchApps": "앱 검색",
+    "searchUpdates": "버전 또는 업데이트 내용 검색",
+    "all": "전체",
+    "creative": "크리에이티브",
+    "productivity": "생산성",
+    "mobile": "모바일",
+    "web": "웹",
+    "other": "기타",
+    "noApps": "일치하는 앱이 없습니다",
+    "noUpdates": "일치하는 업데이트가 없습니다",
+    "loadError": "불러올 수 없습니다. 새로고침해 주세요.",
+    "appCount": "앱 {n}개",
+    "updateCount": "업데이트 {n}개",
+    "close": "상세 정보 닫기",
+    "online": "온라인",
+    "onlineUse": "온라인으로 열기",
+    "download": "다운로드",
+    "downloads": "다운로드",
+    "forDevice": "현재 기기 OS",
+    "screenshots": "스크린샷",
+    "changelog": "업데이트 내역",
+    "history": "버전 기록",
+    "historyCount": "버전 기록 · {n}",
+    "releasePage": "GitHub 릴리스",
+    "project": "프로젝트",
+    "originalNote": "원문 업데이트 내역",
+    "noNotes": "업데이트 내역이 제공되지 않았습니다.",
+    "noticeOrb": "공개 빌드에는 테스트 서명이 사용될 수 있습니다. 릴리스 정보를 확인하세요.",
+    "noticeCabin": "호환되는 것으로 확인된 기기에만 설치하세요.",
+    "dateLanguage": "ko-KR",
+    "appDetails": "앱 상세 정보",
+    "clearSearch": "검색 지우기",
+    "appMeta": {
+      "antcut": {
+        "name": "AntCut",
+        "subtitle": "AI 동영상 편집기",
+        "description": "AI로 영상을 편집한 뒤 타임라인, 자막, 오디오, 타이밍을 직접 조정할 수 있습니다."
+      },
+      "AntBot-releases": {
+        "name": "AntBot",
+        "subtitle": "동영상 자동화",
+        "description": "다운로드, 편집, 자막, 더빙, 여러 플랫폼 게시를 한 작업 공간에서 처리합니다."
+      },
+      "video-publish-extension": {
+        "name": "동영상 게시 도우미",
+        "subtitle": "Chrome 확장 프로그램",
+        "description": "문구 작성, 예약, 여러 플랫폼에 일괄 게시를 지원합니다."
+      },
+      "MacroRecorder": {
+        "name": "MacroRecorder",
+        "subtitle": "마우스 녹화",
+        "description": "마우스 동작을 기록하고 저장해 반복 재생할 수 있습니다."
+      },
+      "ClipboardTool": {
+        "name": "ClipboardTool",
+        "subtitle": "클립보드 관리",
+        "description": "복사 기록을 저장하고 전역 단축키로 빠르게 붙여넣습니다."
+      },
+      "Zipic": {
+        "name": "Zipic",
+        "subtitle": "이미지 압축",
+        "description": "품질과 목표 파일 크기를 조절할 수 있는 macOS 일괄 이미지 압축 도구입니다."
+      },
+      "OPPOthemetool": {
+        "name": "OPPO 테마 도구",
+        "subtitle": "테마 패키징",
+        "description": "ZIP 및 theme-widget 형식의 OPPO 테마 파일을 압축하거나 풉니다."
+      },
+      "iconsname": {
+        "name": "앱 패키지 추출기",
+        "subtitle": "Android 도구",
+        "description": "설치된 앱의 이름과 패키지명을 분류하고 목록을 내보냅니다."
+      },
+      "glass-orb-android": {
+        "name": "Glass Orb",
+        "subtitle": "Android 플로팅 도우미",
+        "description": "액체 유리 스타일의 플로팅 도우미로 탄성 모션, 제스처, 개인 설정을 지원합니다."
+      },
+      "CabinDeck-releases": {
+        "name": "CabinDeck",
+        "subtitle": "차량용 런처",
+        "description": "호환되는 차량 인포테인먼트 기기용 홈 화면 앱입니다. 호환성을 확인하세요."
+      },
+      "motion-sickness-detector": {
+        "name": "멀미 감지기",
+        "subtitle": "주행 편안함 측정",
+        "description": "휴대폰 센서로 주행 편안함을 측정하고 브라우저에서 바로 실행합니다."
+      }
+    }
+  },
+  "fr": {
+    "apps": "Apps",
+    "updates": "Mises à jour",
+    "search": "Rechercher",
+    "github": "GitHub",
+    "searchApps": "Rechercher une app",
+    "searchUpdates": "Versions ou notes de version",
+    "all": "Toutes",
+    "creative": "Création",
+    "productivity": "Productivité",
+    "mobile": "Mobile",
+    "web": "Web",
+    "other": "Autres",
+    "noApps": "Aucune app trouvée",
+    "noUpdates": "Aucune mise à jour trouvée",
+    "loadError": "Chargement impossible. Actualisez la page.",
+    "appCount": "{n} apps",
+    "updateCount": "{n} mises à jour",
+    "close": "Fermer les détails",
+    "online": "En ligne",
+    "onlineUse": "Ouvrir en ligne",
+    "download": "Télécharger",
+    "downloads": "Téléchargements",
+    "forDevice": "Votre système",
+    "screenshots": "Captures d’écran",
+    "changelog": "Notes de version",
+    "history": "Historique",
+    "historyCount": "Historique · {n}",
+    "releasePage": "Version GitHub",
+    "project": "Projet",
+    "originalNote": "Notes de version originales",
+    "noNotes": "Aucune note de version fournie.",
+    "noticeOrb": "Les versions publiques peuvent utiliser une signature de test. Consultez les notes.",
+    "noticeCabin": "Installez uniquement sur un appareil dont la compatibilité est confirmée.",
+    "dateLanguage": "fr-FR",
+    "appDetails": "Détails de l’app",
+    "clearSearch": "Effacer la recherche",
+    "appMeta": {
+      "antcut": {
+        "name": "AntCut",
+        "subtitle": "Montage vidéo IA",
+        "description": "Montez vos vidéos avec l’IA, puis affinez la timeline, les sous-titres, le son et le rythme."
+      },
+      "AntBot-releases": {
+        "name": "AntBot",
+        "subtitle": "Automatisation vidéo",
+        "description": "Un espace pour télécharger, monter, sous-titrer, doubler et publier sur plusieurs plateformes."
+      },
+      "video-publish-extension": {
+        "name": "Video Publisher",
+        "subtitle": "Extension Chrome",
+        "description": "Assistant de publication vidéo avec rédaction, planification et publication groupée."
+      },
+      "MacroRecorder": {
+        "name": "MacroRecorder",
+        "subtitle": "Enregistreur de souris",
+        "description": "Enregistrez et rejouez les actions de la souris, avec sauvegarde et répétition."
+      },
+      "ClipboardTool": {
+        "name": "ClipboardTool",
+        "subtitle": "Presse-papiers",
+        "description": "Conservez l’historique des copies et collez rapidement grâce aux raccourcis globaux."
+      },
+      "Zipic": {
+        "name": "Zipic",
+        "subtitle": "Compression d’images",
+        "description": "Compression d’images par lots sur macOS avec qualité et taille cible réglables."
+      },
+      "OPPOthemetool": {
+        "name": "OPPO Theme Tool",
+        "subtitle": "Gestion de thèmes",
+        "description": "Compressez et décompressez les thèmes OPPO aux formats ZIP et theme-widget."
+      },
+      "iconsname": {
+        "name": "App Package Inspector",
+        "subtitle": "Utilitaire Android",
+        "description": "Listez les apps installées et leurs identifiants, classez-les et exportez la liste."
+      },
+      "glass-orb-android": {
+        "name": "Glass Orb",
+        "subtitle": "Assistant Android flottant",
+        "description": "Assistant flottant à l’aspect de verre liquide, avec mouvements élastiques, gestes et personnalisation."
+      },
+      "CabinDeck-releases": {
+        "name": "CabinDeck",
+        "subtitle": "Lanceur automobile",
+        "description": "Application d’accueil pour systèmes embarqués compatibles. Vérifiez la compatibilité."
+      },
+      "motion-sickness-detector": {
+        "name": "Détecteur de mal des transports",
+        "subtitle": "Confort de conduite",
+        "description": "Mesure le confort de conduite avec les capteurs du téléphone, directement dans le navigateur."
+      }
+    }
+  },
+  "de": {
+    "apps": "Apps",
+    "updates": "Updates",
+    "search": "Suche",
+    "github": "GitHub",
+    "searchApps": "Apps suchen",
+    "searchUpdates": "Versionen oder Änderungen suchen",
+    "all": "Alle",
+    "creative": "Kreativität",
+    "productivity": "Produktivität",
+    "mobile": "Mobil",
+    "web": "Web",
+    "other": "Weitere",
+    "noApps": "Keine passenden Apps",
+    "noUpdates": "Keine passenden Updates",
+    "loadError": "Laden fehlgeschlagen. Bitte neu laden.",
+    "appCount": "{n} Apps",
+    "updateCount": "{n} Updates",
+    "close": "Details schließen",
+    "online": "Online",
+    "onlineUse": "Online öffnen",
+    "download": "Download",
+    "downloads": "Downloads",
+    "forDevice": "Ihr System",
+    "screenshots": "Screenshots",
+    "changelog": "Versionshinweise",
+    "history": "Versionsverlauf",
+    "historyCount": "Versionsverlauf · {n}",
+    "releasePage": "GitHub-Release",
+    "project": "Projekt",
+    "originalNote": "Originale Versionshinweise",
+    "noNotes": "Keine Versionshinweise verfügbar.",
+    "noticeOrb": "Öffentliche Builds können eine Testsignatur verwenden. Siehe Versionshinweise.",
+    "noticeCabin": "Nur auf ausdrücklich kompatiblen Geräten installieren.",
+    "dateLanguage": "de-DE",
+    "appDetails": "App-Details",
+    "clearSearch": "Suche löschen",
+    "appMeta": {
+      "antcut": {
+        "name": "AntCut",
+        "subtitle": "KI-Videoeditor",
+        "description": "Videos mit KI bearbeiten und anschließend Timeline, Untertitel, Ton und Timing verfeinern."
+      },
+      "AntBot-releases": {
+        "name": "AntBot",
+        "subtitle": "Videoautomatisierung",
+        "description": "Ein Arbeitsbereich für Downloads, Schnitt, Untertitel, Vertonung und plattformübergreifende Veröffentlichung."
+      },
+      "video-publish-extension": {
+        "name": "Video Publisher",
+        "subtitle": "Chrome-Erweiterung",
+        "description": "Video-Veröffentlichung mit Texten, Zeitplanung und Stapelverarbeitung."
+      },
+      "MacroRecorder": {
+        "name": "MacroRecorder",
+        "subtitle": "Mausrekorder",
+        "description": "Mausaktionen aufzeichnen, speichern und wiederholt abspielen."
+      },
+      "ClipboardTool": {
+        "name": "ClipboardTool",
+        "subtitle": "Zwischenablage",
+        "description": "Kopierverlauf speichern und Inhalte per globalem Kurzbefehl einfügen."
+      },
+      "Zipic": {
+        "name": "Zipic",
+        "subtitle": "Bildkomprimierung",
+        "description": "Native Stapelkomprimierung für macOS mit einstellbarer Qualität und Zielgröße."
+      },
+      "OPPOthemetool": {
+        "name": "OPPO Theme Tool",
+        "subtitle": "Theme-Werkzeug",
+        "description": "OPPO-Themes im ZIP- und theme-widget-Format packen und entpacken."
+      },
+      "iconsname": {
+        "name": "App Package Inspector",
+        "subtitle": "Android-Werkzeug",
+        "description": "Installierte Apps und Paketnamen auflisten, klassifizieren und exportieren."
+      },
+      "glass-orb-android": {
+        "name": "Glass Orb",
+        "subtitle": "Schwebender Android-Assistent",
+        "description": "Schwebender Assistent im Liquid-Glass-Stil mit elastischen Bewegungen, Gesten und Anpassungen."
+      },
+      "CabinDeck-releases": {
+        "name": "CabinDeck",
+        "subtitle": "Fahrzeug-Launcher",
+        "description": "Startbildschirm für kompatible Infotainment-Geräte. Kompatibilität prüfen."
+      },
+      "motion-sickness-detector": {
+        "name": "Reisekrankheitsdetektor",
+        "subtitle": "Fahrkomfort",
+        "description": "Misst den Fahrkomfort mit Telefonsensoren direkt im Browser."
+      }
+    }
+  }
+}
