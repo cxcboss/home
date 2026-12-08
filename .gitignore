@@ -2,3 +2,7 @@
 Thumbs.db
 *.log
 .DS_Store
+
+__pycache__/
+*.pyc
+_site/

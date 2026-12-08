@@ -1,31 +1,14 @@
 # 应用下载中心
 
-独立开发者 [陈信成 (cxcboss)](https://github.com/cxcboss) 的应用下载中心网站，展示和分发开源应用，支持深色/浅色主题。
+陈信成的独立软件目录：[在线访问](https://cxcboss.github.io/home/)。页面支持移动设备、浅色/深色/跟随系统、搜索、平台筛选、正式 GitHub Releases 的下载与历史版本、更新日志及已核实的截图。
 
-**在线访问**：https://cxcboss.github.io/home/
+## 数据和自动更新
 
-## 收录应用
+- `tools/sync_catalog.py` 使用 GitHub 公共 API 扫描 cxcboss 本人的非 fork **公开**仓库。过滤草稿、预发行、无实际安装包的发布，按实际发布日排序。应用名、简述、图标和已核实的截图来自 `data/apps.json`；未配置的新公开应用若有明确的软件描述和可识别的安装包，也会自动加入目录。
+- `data/excluded.json` 列出非应用资源、第三方改版分发等不收录对象。如需要增减，编辑该文件和应用资料。
+- 安装包下载使用原公开 Release 的资源地址；不重新托管，不下载大型安装包，不读取私密仓库。
+- 通过 GitHub Pages workflow 定期生成目录并发布。生成失败时 workflow 终止，不发布不完整目录。
+- 本地预览：`python3 -m http.server 8080`。手动更新目录：`GH_TOKEN="$(gh auth token)" python3 tools/sync_catalog.py`。
+- 无官方截图时不伪造。在 `data/apps.json` 为应用添加已核实的产品截图路径即可展示。自动收录应用使用字母图标占位。
 
-| 应用 | 平台 | 仓库 |
-|------|------|------|
-| 搬运蚁 AntBot（视频自动化工作台） | macOS / Windows | [AntBot-releases](https://github.com/cxcboss/AntBot-releases) |
-| 视频发布助手（Chrome 扩展） | Chrome | [video-publish-extension](https://github.com/cxcboss/video-publish-extension) |
-| 行为录制精灵（鼠标宏） | macOS | [MacroRecorder](https://github.com/cxcboss/MacroRecorder) |
-| ClipboardTool（剪贴板管理） | macOS | [ClipboardTool](https://github.com/cxcboss/ClipboardTool) |
-| 图缩 Zipic（图片压缩） | macOS | [Zipic](https://github.com/cxcboss/Zipic) |
-| OPPO 主题工具（解包/打包） | macOS | [OPPOthemetool](https://github.com/cxcboss/OPPOthemetool) |
-| OPPO 主题打包 | macOS | [OPPOthemezip](https://github.com/cxcboss/OPPOthemezip) |
-| 图标包名提取器 | Android | [iconsname](https://github.com/cxcboss/iconsname) |
-| 晕车检测器 | Web | [motion-sickness-detector](https://github.com/cxcboss/motion-sickness-detector)（[在线版](https://onebugmanai.online/)） |
-
-## 技术栈
-
-纯静态站点（HTML / CSS / 原生 JavaScript），无需构建，推送到 `main` 分支即自动通过 GitHub Pages 部署。
-
-### 如何新增应用
-
-编辑 `script.js` 顶部的 `apps` 数组，按现有条目格式添加：名称、版本、更新日期、图标与横幅素材（`img/` 目录）、描述、下载链接（指向 GitHub Releases 资产）、仓库地址与功能标签。页面上的统计、筛选和搜索会自动生效。
-
-## 许可证
-
-MIT
+未经确认不得将私有软件或第三方文件分发。正式版本的更新日志以原 Release 为准。

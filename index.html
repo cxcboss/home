@@ -1,107 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>陈信成 · 应用下载中心</title>
-    <meta name="description" content="独立开发者陈信成的应用下载中心：搬运蚁 AntBot 视频自动化工作台、视频发布助手、macOS 效率工具、Android 工具，全部免费下载使用。">
-    <meta property="og:title" content="陈信成 · 应用下载中心">
-    <meta property="og:description" content="AntBot 视频自动化、视频发布助手、macOS / Android 效率工具，免费下载使用。">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://cxcboss.github.io/home/">
-    <meta property="og:image" content="https://cxcboss.github.io/home/img/logo.png">
-    <link rel="icon" type="image/png" href="img/logo.png">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7">
+<title>陈信成 · 应用下载中心</title>
+<meta name="description" content="陈信成的独立应用下载中心。探索 Mac、Windows、Android 和网页应用，查看更新日志与历史版本。">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-    <header class="header">
-        <nav class="nav container">
-            <div class="logo">
-                <img class="logo-icon" src="img/logo.png" alt="下载中心">
-                <span>下载中心</span>
-            </div>
-            <div class="nav-links">
-                <a href="#apps">应用</a>
-                <a href="https://github.com/cxcboss" target="_blank">GitHub</a>
-                <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
-                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="5"/>
-                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-                    </svg>
-                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                    </svg>
-                </button>
-            </div>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero">
-            <div class="container">
-                <h1 class="hero-title">发现优质应用</h1>
-                <p class="hero-subtitle">独立开发者的工具箱：视频自动化、效率工具、实用小工具，全部免费使用</p>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-number" id="statApps">9</span>
-                        <span class="stat-label">款应用</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number" id="statPlatforms">5</span>
-                        <span class="stat-label">个平台</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-number">免费</span>
-                        <span class="stat-label">下载使用</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="apps-section" id="apps">
-            <div class="container">
-                <h2 class="section-title">全部应用</h2>
-                <div class="filter-bar">
-                    <div class="search-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="11" cy="11" r="8"/>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                        </svg>
-                        <input type="text" id="searchInput" placeholder="搜索应用名称或功能…" autocomplete="off">
-                    </div>
-                    <div class="filter-chips" id="filterChips"></div>
-                </div>
-                <div class="apps-grid" id="appsGrid">
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-links-row">
-                <a href="https://github.com/cxcboss" target="_blank">GitHub 主页</a>
-                <a href="https://github.com/cxcboss/cxcboss" target="_blank">个人介绍</a>
-                <a href="https://onebugmanai.online/" target="_blank">晕车检测器在线版</a>
-            </div>
-            <div class="footer-bottom">
-                <p>© <span id="footerYear">2026</span> 陈信成 · 应用下载中心</p>
-            </div>
-        </div>
-    </footer>
-
-    <div class="modal" id="appModal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <button class="modal-close" id="modalClose">×</button>
-            <div class="modal-body" id="modalBody">
-            </div>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-</body>
-</html>
+<header class="topbar"><nav class="nav wrap" aria-label="主导航">
+<a href="#" class="brand"><img src="img/logo.png" alt="" width="32" height="32"><span>应用中心</span></a>
+<div class="nav-links"><a href="#apps">所有应用</a><a href="#updates" id="updatesLink">最新更新</a></div>
+<div class="nav-actions"><button class="theme-btn" id="themeButton" aria-label="外观设置" aria-expanded="false" title="外观设置"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span id="themeName">系统</span></button><div class="theme-menu" id="themeMenu" hidden><button data-theme="auto">跟随系统</button><button data-theme="light">浅色</button><button data-theme="dark">深色</button></div><a class="github" href="https://github.com/cxcboss" target="_blank" rel="noopener" aria-label="访问 GitHub">GitHub <span>↗</span></a></div>
+</nav></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow"><span class="dot"></span> 独立开发者 · CXC</div><h1>好用的小工具。<br><span>让日常更简单。</span></h1><p>为创作、效率和生活打造的应用。选择你的设备，发现喜欢的软件。</p></section>
+<section id="featured" class="featured" aria-label="精选应用"></section>
+<section id="apps" class="app-section">
+<div class="section-title"><div><span class="kicker">THE COLLECTION</span><h2>探索应用</h2></div><span id="count" class="muted" role="status" aria-live="polite">正在加载</span></div>
+<div class="toolbar"><div class="filters" id="filters" aria-label="平台筛选"></div><label class="search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="搜索应用" autocomplete="off" aria-label="搜索应用"></label></div>
+<div id="appGrid" class="grid" aria-live="polite"></div><p id="empty" hidden>没有找到匹配的应用。试试其他关键词或平台。</p></section>
+<section id="updates" class="updates"><div class="section-title"><div><span class="kicker">WHAT'S NEW</span><h2>最近更新</h2></div><span class="muted">来自 GitHub Releases</span></div><div id="updateList"></div></section>
+<section class="closing"><div><h2>持续创造，持续更新。</h2><p>所有正式发布的应用版本均由 GitHub 提供。欢迎了解项目与反馈建议。</p></div><a class="secondary" href="https://github.com/cxcboss" target="_blank" rel="noopener">查看我的 GitHub ↗</a></section>
+</main>
+<footer class="wrap footer"><span>© <span id="year">2026</span> 陈信成 · 独立开发者</span><span>版本由 GitHub Releases 自动同步 · 页面遵循系统外观</span></footer>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="detail-inner"><button id="closeDetail" class="close" aria-label="关闭详情">×</button><div id="detailContent"></div></div></dialog>
+<noscript><p class="wrap">请启用 JavaScript 浏览应用和历史版本。</p></noscript>
+</body></html>

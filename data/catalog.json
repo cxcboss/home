@@ -1,0 +1,2031 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "repo": "antcut",
+      "repoUrl": "https://github.com/cxcboss/antcut",
+      "name": "剪辑蚁",
+      "subtitle": "AntCut · AI 视频剪辑工作台",
+      "category": "影音创作",
+      "description": "让 AI 与你共同剪辑。自动处理素材、字幕、音轨和节奏，并可接着在时间线上精细调整。",
+      "color": "#6758cc",
+      "icon": "img/icon-antcut.png",
+      "screenshots": [],
+      "features": [
+        "AI 对话剪辑",
+        "时间线",
+        "字幕识别",
+        "本地音频处理"
+      ],
+      "notice": null,
+      "featured": true,
+      "webUrl": null,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "releases": [
+        {
+          "tag": "v0.7.3",
+          "title": "剪辑蚁 0.7.3",
+          "date": "2026-12-06T18:51:34Z",
+          "notes": "## 这次更新\n\n- 在「字幕」面板点「一键生成字幕」，即可在本机识别整条时间线的视频原声和口播。字幕按裁剪、变速及片段起点定位，保留手工校对内容，支持取消和整次撤销。\n- Mac 和 Windows 都能用本地千问 Qwen3-TTS 克隆参考音色。Windows 首次使用需在「剪辑风格」下载约 920 MB 的模型，支持 CPU 运行。\n- 在「音频 → 基础」可拆出视频原声，或将人声与背景声分为两轨。\n- 学习画面内容、剪辑节奏、文案和字幕样式时，两端都使用你配置的云端 AI。应用按需发送参考抽帧、文稿或音频片段。云端处理失败会保留原有风格。单独克隆音色仍可在本机完成。\n- Windows 补齐了本机画面分析、常用助手剪辑指令，并修复了部分声音效果、音量和调色参数在预览中不生效的问题。\n\n## 安装与验证\n\n- **Mac** 适用于 Apple 芯片、macOS 15 或更新版本。解压后打开「剪辑蚁.app」。分发包使用临时签名，已在解压后通过严格签名校验，未做 Apple 公证。\n- **Windows** 适用于 Windows 10 1809 或更新版本的 x64 系统。完整解压后打开 AntCut.exe。已在 Windows Server 2022 从成品验证了本机克隆、人声分离，以及点击「一键生成字幕」后的时间定位、撤销和重做。云端学习通过模拟服务验证了模型选择和失败处理。\n- 已安装的用户也可在「设置 → 检查更新」下载对应平台的 ZIP。下载完成后手动安装。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.7.3",
+          "assets": [
+            {
+              "name": "AntCut_0.7.3_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.3/AntCut_0.7.3_macOS-arm64.zip",
+              "size": 321079905
+            },
+            {
+              "name": "AntCut_0.7.3_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.3/AntCut_0.7.3_Windows-x64.zip",
+              "size": 529557811
+            }
+          ]
+        },
+        {
+          "tag": "v0.7.1",
+          "title": "剪辑蚁 0.7.1",
+          "date": "2026-12-06T14:04:26Z",
+          "notes": "## 剪辑蚁 0.7.1\n\n- 在素材库点击视频，主预览可直接播放原片。鼠标在缩略图上左右移动，可以查看原片的对应时刻。批量导入后，滚动素材库时优先加载当前可见的缩略图。\n- 剪辑助手可以直接查看素材库里的原片、挑选片段并编排到时间线。按成片内容起名时，会结合开头、中段、结尾及字幕，生成简短的文件名。\n- 对话采用居中的消息栏和更清晰的分隔。长输入可自动增高并在框内滚动编辑。输出时向上翻阅历史消息，阅读位置会保留。\n- AI 剪辑期间，右侧编辑区显示半透明遮罩，进度浮在右上角。分析和审片状态让出主预览，操作受阻时会显示提示。中断任务需要再确认一次。\n- 临时通知移到右上角，随应用主题切换，可手动关闭，短提示会自动消失。\n\n## 系统和验收\n\n- macOS 15 或更新版本，Apple 芯片。分发应用通过本机启动、旧草稿打开和功能回归，使用临时签名。\n- Windows x64。解压后运行 AntCut.exe。通过 GitHub Actions 的 Windows Server 2022 构建、回归和解包启动验收。便携包未签名。\n- 本地画面分析在 macOS 使用 Apple Vision。Windows 可通过所配置的在线视觉模型分析；不使用在线视觉模型时，部分能力取决于可用的本地分析结果。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.7.1",
+          "assets": [
+            {
+              "name": "AntCut_0.7.1_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.1/AntCut_0.7.1_macOS-arm64.zip",
+              "size": 250365035
+            },
+            {
+              "name": "AntCut_0.7.1_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.1/AntCut_0.7.1_Windows-x64.zip",
+              "size": 498115782
+            }
+          ]
+        },
+        {
+          "tag": "v0.7.0",
+          "title": "剪辑蚁 0.7.0",
+          "date": "2026-12-05T19:55:30Z",
+          "notes": "## 剪辑蚁 0.7.0\n\n- 剪辑助手可以用 HyperFrames 制作动画图表、表格、步骤、数据卡、引言和章节卡。动画可以透明叠在原片上，也可以作为一段视频插入主轨。插入会在安全切点顺移后续画面、字幕和标记。\n- 选中生成片段后，可在「动效」面板改标题、副标题和风格。也可以让剪辑助手继续改内容，保留已经手动调整的片段属性。\n- 剪后审片会检查动效的可读性、画幅留白和镜头衔接。显式要求的动画叠层或独立片段缺失时会列为待修复。任务暂停后如果手剪了项目，再继续时会根据当前时间线重做剩余计划。\n- 修复了复杂时间线导出时，补静音处理偶发卡住的问题。\n- 主助手派单时会把各项目的风格、动效形式及保留要求一并交给对应剪辑助手。\n\n## 系统与签名\n\n- macOS 15 或更新版本，Apple 芯片。安装包使用临时签名。\n- Windows x64。解压后打开 AntCut.exe。Windows Server 2022 通过 GitHub Actions 验收。Windows 采用便携分发，签名状态为未签名。\n- 动效脚本、Node 和 Chromium 渲染组件随包附带，生成本身可离线。在线模型、在线音乐及音效库使用时需要网络。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.7.0",
+          "assets": [
+            {
+              "name": "AntCut_0.7.0_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.0/AntCut_0.7.0_macOS-arm64.zip",
+              "size": 250311158
+            },
+            {
+              "name": "AntCut_0.7.0_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.0/AntCut_0.7.0_Windows-x64.zip",
+              "size": 498065151
+            }
+          ]
+        },
+        {
+          "tag": "v0.6.7",
+          "title": "剪辑蚁 0.6.7",
+          "date": "2026-12-05T18:36:58Z",
+          "notes": "## 剪辑工作台\n\n- 素材区加入在线音乐库、音效库和已缓存列表。可以搜索、试听、入轨和复制授权署名。\n- 转场区加入 9 种常用切点转场，并支持自定义运镜。助手可以设计平移、推拉和对角线转场，设置随镜头保存。\n- 音频属性加入全片混音，按实际电平调整声音，配音段自动降低背景音。画面属性可适应或填满画布，调节页可匹配相邻镜头的色调。\n\n## AI 剪辑与项目管理\n\n- 剪辑对话加入「不选择风格」和可自动匹配的剪辑技能，覆盖 Vlog、探店、教程、口播、产品和故事等题材。\n- 首次剪辑会校验素材、成片时长和画面连续性。支持点名配乐、音乐卡点、剪除长停顿和独立语气词，以及生成可编辑贴纸、图表和短音效。\n- 整片在时间线检查后可接受剪后画面抽样审片，有具体问题时自动返修。项目助手可以记住长期偏好，并把不同项目交给各自选定的模型同时剪辑。\n\n## 下载与兼容\n\n- macOS 15 或更新版本，适用于 Apple 芯片。解压打开「剪辑蚁.app」，发行包使用临时签名。Mac 验收中 14 项回归通过，并验证了签名、启动和导入。\n- Windows 10 1809 或更新的 x64 系统。解压完整 ZIP 后运行 AntCut.exe。GitHub Actions 在 Windows Server 2022 完成 5 项测试，并实际打开解包后的应用、导入和重开草稿。桌面客户端的显卡与音频驱动表现取决于实际设备。\n- 在线搜索需要可访问素材来源。音频库会显示对应授权及署名。视觉审片使用剪后抽样画面与时间线数据。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.7",
+          "assets": [
+            {
+              "name": "AntCut_0.6.7_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.7/AntCut_0.6.7_macOS-arm64.zip",
+              "size": 114201855
+            },
+            {
+              "name": "AntCut_0.6.7_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.7/AntCut_0.6.7_Windows-x64.zip",
+              "size": 331653525
+            }
+          ]
+        },
+        {
+          "tag": "v0.6.5",
+          "title": "剪辑蚁 0.6.5",
+          "date": "2026-12-04T09:18:14Z",
+          "notes": "## 剪辑性能\n\n- 拖动时间线或预览进度时，播放头立即移动，画面持续更新。松手后精确定位到最终位置。\n- Mac 单独更新预览字幕，减少添加和修改字幕时的视频重建。Windows 把播放画面的合成放到后台，并复用字幕字形。\n- 缓存代理素材就绪后可加快拖动取帧。正常播放遵循项目帧率及预览画质设置。\n\n## 项目与导出\n\n- 管理助手延续对话和长期记忆，可读取各项目的剪辑记录及视频分析，并安排剪辑、命名和导出。每个剪辑项目有独立对话。\n- 可在时间线选择多个区间，分别导出或一次导出。项目管理页支持右键删除文件夹。\n- API 密钥由应用资料库保存。旧连接可能需要在模型设置里重新填入一次 API Key。\n\n## 下载\n\n- **Mac** 支持 Apple 芯片、macOS 15 或更新版本。解压后打开「剪辑蚁.app」。此包使用临时签名，未做 Developer ID 公证。\n- **Windows** 支持 x64。解压后打开「AntCut.exe」。构建、媒体测试和启动验收运行于 GitHub Actions 的 Windows Server 2022。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.5",
+          "assets": [
+            {
+              "name": "AntCut_0.6.5_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.5/AntCut_0.6.5_macOS-arm64.zip",
+              "size": 113772283
+            },
+            {
+              "name": "AntCut_0.6.5_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.5/AntCut_0.6.5_Windows-x64.zip",
+              "size": 331290890
+            }
+          ]
+        },
+        {
+          "tag": "v0.6.2",
+          "title": "剪辑蚁 0.6.2",
+          "date": "2026-12-04T06:13:40Z",
+          "notes": "## 修复\n\n- Mac 日常使用和后台任务静默读取模型密钥。若旧密钥需要授权，可在「模型设置」编辑对应连接后点击「测试连接」。\n- AI 消息列表滚动到顶部或底部时会回弹。\n- 项目助手可接续上一轮指定的项目，按时间线的视频画面生成名称。仅处理项目库中有视频的目标项目。\n\n## 验证环境\n\n- Apple 芯片 Mac（macOS 27.3）验证了应用启动、聊天回弹、钥匙串静默读取和接续对话进行项目命名。\n- Windows x64 通过 Windows Server 2022 的自动化测试，以及解包后的启动和视频导入。Windows 10 客户端待实机复核。\n- Mac 版使用临时签名，尚未公证。Windows ZIP 解压后打开 `AntCut.exe`。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.2",
+          "assets": [
+            {
+              "name": "AntCut_0.6.2_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.2/AntCut_0.6.2_macOS-arm64.zip",
+              "size": 113625333
+            },
+            {
+              "name": "AntCut_0.6.2_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.2/AntCut_0.6.2_Windows-x64.zip",
+              "size": 331166779
+            }
+          ]
+        },
+        {
+          "tag": "v0.6.1",
+          "title": "剪辑蚁 0.6.1",
+          "date": "2026-12-04T05:48:08Z",
+          "notes": "## 修复\n\n- 修复 Mac 在首页恢复已有项目助手对话时卡住的问题。进入项目管理页时显示最近消息，向上滚动可打开更早记录。\n\n## 验证环境\n\n- 在 Apple 芯片 Mac（macOS 27.3）上，以含已有项目和对话的资料库副本验证了应用启动，并通过了查看旧消息和切换项目的回归测试。\n- Windows x64 通过 Windows Server 2022 的构建、自动化测试和启动验收。Windows 10 客户端待实机复核。\n- Mac 适用于 Apple 芯片，使用临时签名，尚未公证。Windows ZIP 解压后打开 `AntCut.exe`。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.1",
+          "assets": [
+            {
+              "name": "AntCut_0.6.1_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.1/AntCut_0.6.1_macOS-arm64.zip",
+              "size": 113604233
+            },
+            {
+              "name": "AntCut_0.6.1_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.1/AntCut_0.6.1_Windows-x64.zip",
+              "size": 331152129
+            }
+          ]
+        },
+        {
+          "tag": "v0.6.0",
+          "title": "剪辑蚁 0.6.0",
+          "date": "2026-12-04T05:10:02Z",
+          "notes": "## 项目管理与导出\n\n- 启动后直接进入项目管理。「全部项目」集中显示草稿和文件夹，原有收藏和按打开时间排序仍可使用。\n- 项目列表支持右键操作。可用鼠标和快捷键多选项目及文件夹，一次拖入项目助手。\n- 「导出」汇总手动和批量导出的任务，显示进度和结果，可打开成片所在位置并设置默认导出目录。\n\n## 项目助手与剪辑助手\n\n- 首页项目助手可管理项目、学习风格、配置连接和安排剪辑。每组素材有独立任务计划，上一组运行时可继续安排下一组。用 @ 选择已有风格，也可以直接在消息里描述风格。\n- 两个助手分别选择连接和模型。首页右上角「模型设置」集中添加和编辑连接，支持测试或管理模型。兼容的 API 配置可在项目助手中粘贴验证，密钥存入系统凭证存储。\n- 新剪辑任务会先分析当前启用的视频范围，再制定剪辑计划。抽帧策略按时长、分辨率和设备性能选择，短片或小画面可跳过额外缩放，长片限制抽帧数量。返回的描述按源时间排列。\n\n## 兼容性\n\n- **Mac** 适用于 Apple 芯片及 macOS 15 或更新版本。解压后打开「剪辑蚁.app」。分发包使用临时签名，尚未进行 Developer ID 签名和公证。\n- **Windows** 适用于 Windows 10 1809 或更新版本的 x64 系统。完整解压后运行 `AntCut.exe`。本次在 GitHub Actions 的 Windows Server 环境验收。\n- Windows 的画面分析使用已配置的视觉模型。Apple Vision、Qwen3-TTS 本机克隆音色和 Codex 官方 CLI 路由由 Mac 版提供。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.0",
+          "assets": [
+            {
+              "name": "AntCut_0.6.0_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.0/AntCut_0.6.0_macOS-arm64.zip",
+              "size": 113603870
+            },
+            {
+              "name": "AntCut_0.6.0_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.0/AntCut_0.6.0_Windows-x64.zip",
+              "size": 331151655
+            }
+          ]
+        },
+        {
+          "tag": "v0.5.2",
+          "title": "剪辑蚁 0.5.2",
+          "date": "2026-12-03T21:38:08Z",
+          "notes": "## 剪辑与预览\n\n- 预览默认跟随素材帧率，也可手动指定帧率。优化播放与拖动时的画面更新，60 fps 素材可以按 60 fps 预览。\n- 新增字幕时直接在时间线上插入可编辑的占位字幕，修改文字后按预计朗读时长调整片段。字幕支持点选颜色，字幕等元素只允许单选。\n- 时间线可以放置多个视频轨道，空轨自动移除。每条轨道可通过眼睛按钮切换显示。左侧管理资源，右侧编辑所选对象的属性。输入框和助手消息支持右键文字操作。\n\n## 剪辑助手\n\n- 视频风格学习支持一次选择多个参考视频。应用风格时修正音频与源片段时长不匹配的问题。\n- 模型连接会识别支持图片输入的模型，并可自动选择。改善服务回复解析、编辑指令路由和执行反馈。\n- Windows 新增系统语音，便携包内置本地 Whisper 字幕识别和 UVR 人声分离。Windows 同时支持 Edge 音色、Azure Speech 和 Fish Audio，具体可用音色随连接配置变化。\n\n## 下载与兼容性\n\n- **Mac** 适用于 Apple 芯片和 macOS 15 及以上。解压后打开「剪辑蚁.app」。分发包采用临时签名，尚未进行 Developer ID 签名和公证。\n- **Windows** 适用于 Windows 10 1809 及以上的 x64 系统。完整解压后运行 `AntCut.exe`。本次 Windows 验收使用 GitHub Actions 的 Windows Server 环境。\n- Apple Vision、Qwen3-TTS 本地克隆音色和 Codex 官方 CLI 路由由 Mac 版提供。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.5.2",
+          "assets": [
+            {
+              "name": "AntCut_0.5.2_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.2/AntCut_0.5.2_macOS-arm64.zip",
+              "size": 113496647
+            },
+            {
+              "name": "AntCut_0.5.2_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.2/AntCut_0.5.2_Windows-x64.zip",
+              "size": 331057800
+            }
+          ]
+        },
+        {
+          "tag": "v0.5.0",
+          "title": "剪辑蚁 0.5.0",
+          "date": "2026-12-03T12:21:43Z",
+          "notes": "## 剪辑与字幕\n\n- 新增 29 款原创贴纸，支持分类、搜索和动效预览。贴纸可拖入时间线，在画布调整位置、缩放和旋转，也可改变时长、颜色与文字。贴纸随草稿保存，支持撤销、重做及 MP4 导出。\n- 有声视频、原声和配音片段可右键生成字幕。识别在本机进行，按所用声段、时间线位置和变速对齐，生成的字幕可继续编辑。重新识别会保留手工字幕和已校对的内容。需要在本机配置 whisper.cpp 和模型。\n- 微调数字框右侧改为等高的左右箭头。可直接输入精确数值，按回车修改。\n\n## 工作台与预览\n\n- 项目列表支持拖动排序、插入位置提示、文件夹高亮、取消和键盘调整。自定义顺序随资料库恢复。\n- 对话通过气泡位置和背景区分，拉大了消息间距。关联剪辑任务的回复可展开查看任务计划和实际操作。\n- 全屏默认隐藏控件。移动鼠标或单击时显示底部进度与播放控件，双击画面或按 Esc 退出。\n- 新增抖音预览。按手机比例检查画面和互动区遮挡，横屏素材可切换横屏观看。关注、点赞和收藏为本地模拟，预览界面独立于视频导出。\n\n## 安装和验收\n\n- macOS 15 或更新版本，适用于 Apple 芯片。应用使用临时签名，ZIP 解压后可打开应用。正式签名与公证待配置。\n- Windows 10 1809 或更新版本，适用于 x64。请解压整个 ZIP 后运行 AntCut.exe。Windows 版的本地画面分析、配音和人声分离能力以项目的现有平台说明为准。\n- macOS 在 Apple 芯片上通过 12 项自动化测试，并使用本机 Whisper 验证了真实识别。Windows x64 通过 Windows Server 2022 的构建、测试及便携包启动检查，本次未做 Windows 客户端虚拟机复核。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.5.0",
+          "assets": [
+            {
+              "name": "AntCut_0.5.0_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.0/AntCut_0.5.0_macOS-arm64.zip",
+              "size": 113454078
+            },
+            {
+              "name": "AntCut_0.5.0_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.5.0/AntCut_0.5.0_Windows-x64.zip",
+              "size": 151695285
+            }
+          ]
+        },
+        {
+          "tag": "v0.4.0",
+          "title": "剪辑蚁 0.4.0",
+          "date": "2026-12-03T09:06:43Z",
+          "notes": "## 剪辑蚁 0.4.0\n\n- AI 分析画面时，右侧静音循环预览正在分析的保留片段。\n- 剪辑助手可以从当前项目新建风格。风格编辑页显示学习结果，文案可以直接修改。\n- 参考视频字幕学习包括位置、大小、字色和描边。位置与画幅关联，字号与描边宽度随画面短边换算。\n- 在时间线上移动鼠标即可预览，空格从指针所在的位置播放。素材拖到素材库时只入库，拖到时间线时按松手位置落轨。\n- 设置内增加版本号、自动检查和手动下载更新。通过校验的更新包保存在系统下载目录，安装由用户完成。\n\n## 下载安装\n\n- macOS 包适用于 Apple 芯片、macOS 15 或更新版本。应用使用临时签名。\n- Windows 包适用于 Windows 10 1809 或更新版本的 x64 系统。解压整个 ZIP 后运行 `AntCut.exe`。Windows 版提供系统配音和 Azure Speech，视频字幕外观学习使用已启用画面分析的视觉 API。Apple Vision、本地克隆音色、Codex CLI 路由和本地人声分离目前由 macOS 版提供。\n\n发布附件包含两平台包和 SHA-256 校验文件。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.4.0",
+          "assets": [
+            {
+              "name": "AntCut_0.4.0_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.4.0/AntCut_0.4.0_macOS-arm64.zip",
+              "size": 113370402
+            },
+            {
+              "name": "AntCut_0.4.0_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.4.0/AntCut_0.4.0_Windows-x64.zip",
+              "size": 151619652
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "AntBot-releases",
+      "repoUrl": "https://github.com/cxcboss/AntBot-releases",
+      "name": "搬运蚁",
+      "subtitle": "AntBot · 视频自动化工作台",
+      "category": "影音创作",
+      "description": "把素材下载、剪辑、字幕、配音与多平台发布整合到一个工作台。",
+      "color": "#7554ca",
+      "icon": "img/icon-antbot.svg",
+      "screenshots": [],
+      "features": [
+        "AI 字幕",
+        "自动剪辑",
+        "批量任务",
+        "手机远程操作"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "Windows",
+        "macOS"
+      ],
+      "releases": [
+        {
+          "tag": "v1.4.4",
+          "title": "v1.4.4 · 模型路由",
+          "date": "2026-11-26T12:25:48Z",
+          "notes": "## 模型路由\n\n- API 设置新增 Magpie。打开本机 Magpie 后点击「连接本机」，可选择网关提供的模型和路由组用于识图、字幕和命名。\n- 新增「WorkBuddy / CodeBuddy」。安装腾讯官方 CodeBuddy CLI 后，可在搬运蚁发起国内账号登录、获取模型，并使用腾讯同一账号共享的积分。\n- 图片能力由模型目录或四图验证确认。腾讯真实账号授权和扣费尚未实测。\n\n[Magpie 接入文档](https://github.com/yetone/magpie/blob/main/docs/integrating.md) · [CodeBuddy CLI 安装](https://www.codebuddy.cn/docs/cli/installation)\n",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.4.4",
+          "assets": [
+            {
+              "name": "AntBot-1.4.4-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.4/AntBot-1.4.4-win-x64.exe",
+              "size": 238619711
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.4/antbot-macos-arm64.zip",
+              "size": 290149982
+            }
+          ]
+        },
+        {
+          "tag": "v1.4.3",
+          "title": "v1.4.3 · API 套餐接入",
+          "date": "2026-11-26T11:42:24Z",
+          "notes": "## API 设置与自动剪辑\n\n- 移除 AntBot 按编程套餐类型进行的本地拦截。小米 MiMo Token Plan 可按账户配置获取模型、验证图片并发起自动剪辑请求。\n- API 设置提供「通用 / 自定义」，可填写接口地址、协议、模型与额度。服务端拒绝请求时会显示状态码和脱敏后的原因。\n- 套餐权限与实际额度以服务商接口为准。\n",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.4.3",
+          "assets": [
+            {
+              "name": "AntBot-1.4.3-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.3/AntBot-1.4.3-win-x64.exe",
+              "size": 238608668
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.3/antbot-macos-arm64.zip",
+              "size": 290138436
+            }
+          ]
+        },
+        {
+          "tag": "v1.4.2",
+          "title": "v1.4.2 · 任务恢复与下载可靠性",
+          "date": "2026-11-25T20:32:00Z",
+          "notes": "## 主控与监控\n\n- 主控任务在确认接收前写入队列。重启后继续待执行任务，保留原顺序和定时信息。\n- 中断的任务保留在历史记录中。涉及发布的任务由用户确认后恢复。修复并发写入覆盖任务记录的问题。\n- 监控重复扫描时会识别已落盘的任务。\n\n## 下载和依赖\n\n- 主控与下载页通过 FFprobe 验证成品，损坏视频及残留分轨不会交给后续环节。\n- Windows 依赖安装校验官方 SHA-256，整套工具就绪后再切换。失败时保留原可用版本。\n",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.4.2",
+          "assets": [
+            {
+              "name": "AntBot-1.4.2-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.2/AntBot-1.4.2-win-x64.exe",
+              "size": 238608564
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.2/antbot-macos-arm64.zip",
+              "size": 290138828
+            }
+          ]
+        },
+        {
+          "tag": "v1.4.1",
+          "title": "v1.4.1 · YouTube 下载自动切换",
+          "date": "2026-11-25T19:58:38Z",
+          "notes": "## YouTube 下载\n- 下载页、主控、远程和监控任务共用五种下载方式。同一方式连续失败两次，App 自动切换。\n- 依次使用稳定版分轨、Nightly 版分轨、直下单文件 MP4、FFmpeg 分轨传输和 FFmpeg HLS。成品通过音视频轨道检查后才交给下游。\n- 升级后首次打开时检查下载组件，缺少时可以一键下载安装。已安装的兼容 Node 或 Deno 可以继续使用。\n\n## 安全更新\n- 更新 Electron 及相关网络、打包和本地桥接依赖。\n",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.4.1",
+          "assets": [
+            {
+              "name": "AntBot-1.4.1-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.1/AntBot-1.4.1-win-x64.exe",
+              "size": 238604693
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.1/antbot-macos-arm64.zip",
+              "size": 290133300
+            }
+          ]
+        },
+        {
+          "tag": "v1.4.0",
+          "title": "v1.4.0",
+          "date": "2026-10-14T01:02:10Z",
+          "notes": "## 修复与优化\n\n- 统一清理过期更新包、解压目录和安装残留，保护正在下载、待安装及运行中的 App；macOS 回滚备份最多保留一个、最长 7 天。\n- 更新准备使用独立暂存；失败或取消保留已有待安装版本。插件更新同步完善缓存清理和恢复。\n- AI 识图、字幕、命名和 Azure 语音加入精确分段缓存；复制改名、只改风格及重复并发任务可复用已有工作。用户、模型、协议和规则分别隔离。\n- 加入完整视频内容校验与 macOS CoW 快照，避免源文件变化或损坏缓存导致错误结果。保留原模型、帧数、提示词与输出上限。\n- 支持 Chat / Responses / Claude / Gemini 协议及国内平台预设，按图片能力选择模型；更新套餐目录、实际用量和可剪辑时长估算。编程专用套餐按官方用途范围标记。\n- 修复任务生命周期、取消与持久化问题，并更新依赖。\n\n## 验证\n\n129 项回归及 GitHub CI 通过，依赖审计 0 漏洞。真实 API 小样本：首次准备 4 次请求，相同内容复制改名后 0 次、82ms；只改风格 1 次。30 组真实 FFmpeg 对照保持提示词、字幕与名称一致。冷流程增加约 8–9ms 完整性校验开销。\n\n提供 macOS arm64 ZIP 与 Windows x64 NSIS 安装器。macOS 为 ad-hoc 签名，ZIP 解压签名验证通过；Windows 已构建和验证版本/内容，真实系统安装与重启链仍待验证。\n",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.4.0",
+          "assets": [
+            {
+              "name": "AntBot-1.4.0-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.0/AntBot-1.4.0-win-x64.exe",
+              "size": 238683355
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.4.0/antbot-macos-arm64.zip",
+              "size": 313454523
+            }
+          ]
+        },
+        {
+          "tag": "v1.3.9",
+          "title": "v1.3.9",
+          "date": "2026-09-25T11:52:40Z",
+          "notes": "## v1.3.9\n\n### 修复\n- 修复 Windows 自动更新：隐藏托盘启动也会检查更新，下载后会在任务队列空闲时静默安装并重启。\n- 增加下载超时、资产大小与 SHA-256 校验、安装日志和失败状态恢复。\n- 自动安装失败时保留更新页浏览器手动安装入口。\n\n### 安装包\n- macOS arm64：`antbot-macos-arm64.zip`\n- Windows x64：`AntBot-1.3.9-win-x64.exe`\n",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.3.9",
+          "assets": [
+            {
+              "name": "AntBot-1.3.9-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.9/AntBot-1.3.9-win-x64.exe",
+              "size": 234577410
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.9/antbot-macos-arm64.zip",
+              "size": 302544439
+            }
+          ]
+        },
+        {
+          "tag": "v1.3.8",
+          "title": "v1.3.8",
+          "date": "2026-09-23T04:12:03Z",
+          "notes": "## v1.3.8\n\n### 新功能\n- App 启动后约 30 秒自动检查并下载更新；下载完成可立即更新或稍后，关闭提示后也会在所有任务队列连续空闲 60 秒时自动重启更新，稍后意图跨重启保留。\n\n### 修复\n- 修复浏览器插件 Release tag 与 manifest 版本前缀不一致导致更新失败。\n- 加固自动更新的任务忙碌检测、安装状态恢复和安装失败重试。",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.3.8",
+          "assets": [
+            {
+              "name": "AntBot-1.3.8-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.8/AntBot-1.3.8-win-x64.exe",
+              "size": 234573719
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.8/antbot-macos-arm64.zip",
+              "size": 302467177
+            }
+          ]
+        },
+        {
+          "tag": "v1.3.7",
+          "title": "v1.3.7",
+          "date": "2026-09-10T13:45:04Z",
+          "notes": "## v1.3.7\n\n### 修复\n- 修复 Agnes AI HTTP 429 被误报为网络错误，恢复真实状态码并支持多 Key 限频轮换。\n- 禁止将 Agnes 图片/视频生成模型用于字幕聊天请求，模型列表会标记并禁用不兼容模型。\n- 兼容 `/models` 未返回模型类型的情况，已有不兼容选择优先回退到免费聊天模型。\n\n### 验证\n- macOS arm64 `.app`\n- Windows x64 NSIS 安装器\n- 自动化测试 45 项全部通过",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.3.7",
+          "assets": [
+            {
+              "name": "AntBot-1.3.7-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.7/AntBot-1.3.7-win-x64.exe",
+              "size": 234570442
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.7/antbot-macos-arm64.zip",
+              "size": 302462159
+            }
+          ]
+        },
+        {
+          "tag": "v1.3.6",
+          "title": "v1.3.6",
+          "date": "2026-09-06T02:51:37Z",
+          "notes": "## v1.3.6\\n\\n### 任务卡片\\n- 卡片空白区域可展开/收起，保留箭头入口\\n- 堆叠卡片摘要改为总数微标，展开间距与箭头方向优化\\n- 发布失败但视频已生成时，可直接仅执行发布\\n- 主控与远程端统一卡片信息布局\\n\\n### 监控\\n- App 启动、重新打开、系统唤醒立即检查全部启用监控\\n- 定时监控继续按各自间隔运行，单个监控失败不影响其他监控\\n\\n### 其他\\n- 远程页面热更新至 v1.9.18",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.3.6",
+          "assets": [
+            {
+              "name": "AntBot-1.3.6-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.6/AntBot-1.3.6-win-x64.exe",
+              "size": 234569634
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.6/antbot-macos-arm64.zip",
+              "size": 302532803
+            }
+          ]
+        },
+        {
+          "tag": "v1.3.3",
+          "title": "v1.3.3",
+          "date": "2026-09-03T07:38:45Z",
+          "notes": "## v1.3.3\n\n### 修复\n- 远程空密码不能再登录、启动隧道或自动启动；网页不再读取或显示明文密码。\n- 浏览器插件更新改为校验后原子替换，失败自动保留当前插件目录。\n- 发布桥接仅接受发布与平台管理白名单命令。\n\n### 体验\n- 剪辑、发布空状态提供配置准备清单。\n- 状态页以只读方式强化资源数值与高负载提示。\n\n安装插件更新后，请在浏览器扩展管理页点击“重新加载”，无需重新选择目录。",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.3.3",
+          "assets": [
+            {
+              "name": "AntBot-1.3.3-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.3/AntBot-1.3.3-win-x64.exe",
+              "size": 234566754
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.3/antbot-macos-arm64.zip",
+              "size": 302527620
+            }
+          ]
+        },
+        {
+          "tag": "v1.3.2",
+          "title": "v1.3.2",
+          "date": "2026-09-01T09:18:27Z",
+          "notes": "## v1.3.2\n\n### 修复\n- **macOS 一键更新后未自动重启**：换包脚本增加 30 秒退出超时兜底（更新流程卡住也能继续换包）、全程执行日志（~/AntBot/cache/update/apply.log，出现问题时可反馈排查）、重启失败自动重试 3 次；换包策略调整为「原位置原名原地替换」——更新后 App 名字和位置保持不变，不再改名迁移\n- **内置语音合成偶现失败（Stream closed）**：微软语音服务连接偶发中断导致，已加强重试（单段 5 次 + 全批次失败段落统一二次重试），偶现失败率大幅降低；该问题所有内置音色都可能出现（同一服务通道），与具体音色无关，遇到时重试任务即可\n\n### 说明\n- 上一版 v1.3.1 的一键更新在 macOS 上如果遇到「应用关闭后没有重新打开」：更新其实已装好，手动打开即可；本版本修复了该问题",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.3.2",
+          "assets": [
+            {
+              "name": "AntBot-1.3.2-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.2/AntBot-1.3.2-win-x64.exe",
+              "size": 234563512
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.2/antbot-macos-arm64.zip",
+              "size": 303424691
+            }
+          ]
+        },
+        {
+          "tag": "v1.3.1",
+          "title": "v1.3.1",
+          "date": "2026-09-01T08:21:04Z",
+          "notes": "## v1.3.1\n\n### 新功能\n- **监控任务进度同步显示**：账号监控产生的任务，现在也会出现在下载页和剪辑页\n  - 下载页：新增「监控任务（自动执行中）」分区，实时显示下载/剪辑/发布各阶段进度\n  - 剪辑页：新增「监控剪辑任务」分区，显示抽帧/字幕/合成阶段的实时进度\n  - 任务完成后自动从分区消失，完整记录（含重试、发布操作）仍在主控页\n\n### 说明\n- 监控任务的取消/重试/发布操作仍在主控页进行（分区为只读进度展示）",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.3.1",
+          "assets": [
+            {
+              "name": "AntBot-1.3.1-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.1/AntBot-1.3.1-win-x64.exe",
+              "size": 234562543
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.1/antbot-macos-arm64.zip",
+              "size": 303423501
+            }
+          ]
+        },
+        {
+          "tag": "v1.3.0",
+          "title": "v1.3.0",
+          "date": "2026-09-01T07:38:46Z",
+          "notes": "## v1.3.0\n\n### 修复\n- **远程控制中心设备列表加载失败**：Hub 页面轮询频率过高，把 Cloudflare KV 免费套餐的每日列取限额烧穿，导致设备列表接口异常。已重构设备存储方式（不再使用受限接口），并把页面轮询降为 60 秒、页面切到后台时自动暂停，稳定运行在免费配额内\n- 设备在线判定窗口同步放宽，配合降低后的心跳频率\n\n### 其他\n- 发布 v1.2.9 之后，App 更新已支持一键自动安装：设置 → 更新 → 一键更新 → 立即安装并重启（本版本装完后，后续更新全程无需手动操作）",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.3.0",
+          "assets": [
+            {
+              "name": "AntBot-1.3.0-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.0/AntBot-1.3.0-win-x64.exe",
+              "size": 234561501
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.3.0/antbot-macos-arm64.zip",
+              "size": 303421782
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.9",
+          "title": "v1.2.9",
+          "date": "2026-08-31T01:51:42Z",
+          "notes": "## v1.2.9 — 一键自动更新\n\n从这个版本开始，更新 App 不再需要手动下载和一步步安装：设置 → 更新 → 检查更新 → 一键更新，下载完成后点「立即安装并重启」即可自动完成全部过程。\n\n### 新功能\n- **一键自动更新**：应用内下载（带进度/取消）→ 立即安装并重启，全程自动\n  - Windows：静默安装，无向导、无需管理员权限，装完自动启动新版本\n  - macOS：自动定位当前 App 位置原地换包，装完自动重启；首次使用会把带版本号的旧 App 迁移为固定名「搬运蚁.app」（旧版自动备份到 ~/AntBot/update-backup/）\n- **稍后安装**：下载完成后可选稍后安装，更新页随时可点「立即安装」\n- **任务保护**：有任务执行中时可选择「等待任务完成后自动安装」（推荐）或「立即中断并安装」（下载可续传、任务可重试，不丢内容）\n- **浏览器下载**：保留 GitHub 源地址，偏好手动安装的用户可自行下载\n\n### 说明\n- 本版本包含 v1.2.3 ~ v1.2.8 的全部更新（Windows 兼容修复、一键依赖安装、托盘常驻、主控界面改版、远程端实时同步等），详情见各版本说明",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.2.9",
+          "assets": [
+            {
+              "name": "AntBot-1.2.9-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.2.9/AntBot-1.2.9-win-x64.exe",
+              "size": 234561316
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.2.9/antbot-macos-arm64.zip",
+              "size": 303421311
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.8",
+          "title": "v1.2.8",
+          "date": "2026-08-30T13:05:02Z",
+          "notes": "## v1.2.8\n\n### 修复\n- qwen3tts 模型下载 404：HF 文件列表接口对目录返回 type=directory（非 tree），目录被当成文件下载且子目录文件全部遗漏，已重写为递归展开并支持断点续传\n- Windows 发送任务弹出黑色终端窗口：voicebox 启动方式修正（不再创建控制台窗口）\n- 视频号登录检测偶发误报未登录且页面残留：登录判定放宽，检测完成后及时关闭检测页\n- 抖音发布完成后多余的历史记录页：发布完成 1.5 秒内自动关闭标签页\n- Windows 开机自启卡在启动页：自启后不再显示主窗口\n\n### 新功能\n- Windows 开机自启改为仅托盘运行（不弹窗口），远程操作不受影响；点托盘图标打开主界面\n- 任务卡片全面瘦身：宽度减半、状态移到右上角、去掉状态色条、成功卡片直接显示耗时\n- 关闭自动发布后完成的任务显示「待发布」，一键发布已生成的视频\n- 远程网页端主控支持编辑解析出的任务（平台/原创/定时/标题/话题/活动/删除）\n- 远程网页端任务状态实时同步（不再需要手动刷新）\n- 浏览器插件 v1.2.9",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.2.8",
+          "assets": [
+            {
+              "name": "AntBot-1.2.8-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.2.8/AntBot-1.2.8-win-x64.exe",
+              "size": 234555270
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.2.8/antbot-macos-arm64.zip",
+              "size": 302508665
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.2",
+          "title": "v1.2.2",
+          "date": "2026-08-29T17:48:46Z",
+          "notes": "## v1.2.2\n\n### ⚠️ 本版说明：更新通道迁移（需手动安装一次）\n- 从本版起，App/插件/远程页的更新统一发布到本仓库（cxcboss/AntBot-releases）；源码仓库已转为私有\n- **旧版 App（≤ v1.2.1）无法自动检测到本更新**，请手动下载下方安装包覆盖安装一次；之后的版本恢复自动更新\n\n### 更新通道迁移\n- 新建公开发布仓库 cxcboss/AntBot-releases 作为唯一发布通道：App 与插件 Release 资产 + 远程页面热更新文件\n- App 自更新与浏览器插件自动更新全部指向新仓库；远程页热更新文件已迁移（v1.9.12 原样迁移）\n- 源码仓库转私有，不影响远程控制/隧道/下载等任何使用功能\n\n### 修复\n- 依赖安装进度提示从未生效：preload 监听频道名错误（deps:progress → deps:install-progress），本版起任务/模型依赖安装的进度提示正常显示\n\n### 说明\n- 远程页热更新版本 v1.9.12，与上版一致（仅托管位置迁移）",
+          "url": "https://github.com/cxcboss/AntBot-releases/releases/tag/v1.2.2",
+          "assets": [
+            {
+              "name": "AntBot-1.2.2-win-x64.exe",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.2.2/AntBot-1.2.2-win-x64.exe",
+              "size": 234225907
+            },
+            {
+              "name": "antbot-macos-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/AntBot-releases/releases/download/v1.2.2/antbot-macos-arm64.zip",
+              "size": 302073889
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "CabinDeck-releases",
+      "repoUrl": "https://github.com/cxcboss/CabinDeck-releases",
+      "name": "我迪桌面",
+      "subtitle": "CabinDeck · 车机桌面",
+      "category": "移动应用",
+      "description": "面向兼容车机的桌面应用，提供日常界面与版本更新。请先查看适配及安装说明。",
+      "color": "#367a91",
+      "icon": "img/icon-cabin.svg",
+      "screenshots": [],
+      "features": [
+        "车机桌面",
+        "版本更新"
+      ],
+      "notice": "仅安装在明确兼容的设备上。",
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "Android"
+      ],
+      "releases": [
+        {
+          "tag": "v0.1.106",
+          "title": "CabinDeck 0.1.106",
+          "date": "2026-11-22T16:08:21Z",
+          "notes": "# 车机 0.1.106 · 更新安装与核心刷新\n\n- 修复点「立即安装」时可能在调用系统安装服务之前显示「无效安装包」的问题。安装前校验暂存文件的完整性，由 Android 系统验证包名、签名和系统兼容性。\n- 覆盖安装后，车机可识别并重新启动仍在运行的旧版更新核心。\n- 如果当前车机仍提示「无效安装包」，点更新页的「打开文件夹」，用车机自带文件管理器手动覆盖安装 `0.1.106-我迪桌面.apk`。也可以下载本页的 `CabinDeck-0.1.106.apk` 后覆盖安装。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.106",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.106.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.106/CabinDeck-0.1.106.apk",
+              "size": 52624469
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.105",
+          "title": "CabinDeck 0.1.105",
+          "date": "2026-11-22T16:05:01Z",
+          "notes": "# 车机 0.1.105 · 更新安装修复\n\n- 修复车机点「立即安装」时可能在系统安装前被提示「无效安装包」的问题。更新器校验暂存包摘要后，交给 Android 系统安装服务处理。\n- 如果当前车机里的旧更新器仍报「无效安装包」，在更新页点「打开文件夹」，用车机文件管理器对 `0.1.105-我迪桌面.apk` 执行覆盖安装。也可从本页下载 `CabinDeck-0.1.105.apk` 手动覆盖安装。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.105",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.105.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.105/CabinDeck-0.1.105.apk",
+              "size": 52624469
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.26",
+          "title": "我迪远控 0.2.26",
+          "date": "2026-11-22T09:52:47Z",
+          "notes": "- 门锁操作的结果提示从出现起保留约两分钟。其间发生新的门锁操作，胶囊会随最新结果更新。\n- 车辆确认上锁后，展开胶囊可以点「解锁」。确认解锁后，可以点「上锁」。点按后手机重新核对原厂车况，操作完成后在同一条提示里更新门锁状态和按钮。\n- 锁屏点按时使用系统解锁验证。结果待确认或执行失败时，提示只显示状态。后台例行核对不会提前收起仍有效的结果按钮。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.26",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.26.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.26/CabinDeck-Remote-0.2.26.apk",
+              "size": 23691256
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.25",
+          "title": "我迪远控 0.2.25",
+          "date": "2026-11-22T05:15:54Z",
+          "notes": "- 手机重新进入校准范围后可直接核对车况。原厂确认车辆静止、未上电且四门已锁，就请求解锁。持续在车旁也会间隔复核，已经解锁的车辆会跳过操作。\n- 锁屏或退出应用界面后，系统发现已关联的车辆钥匙时会短时加快采样。达到条件就启动本次门锁任务，使用车辆广播和原车钥匙已有连接的有效读数。\n- 离车时，连续的弱信号或有记录的信号衰减后消失都可以进入上锁核对。手机为已确认的离车留出短时车况查询窗口。折返、车辆上电或车门未关都会阻止提交。\n- 门锁使用与投屏相同的 Android 实时通知方式。准备操作时提示核对车况，提交时显示「已靠近，正在解锁」或「已远离，正在上锁」。收到门锁回读后会短暂显示结果并自动收起。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.25",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.25.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.25/CabinDeck-Remote-0.2.25.apk",
+              "size": 23684688
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.24",
+          "title": "我迪远控 0.2.24",
+          "date": "2026-11-21T07:01:23Z",
+          "notes": "- 靠近解锁与离车上锁改用短时门锁实时提示。车况通过核对、准备发送时，分别提示「已靠近，正在解锁」和「已远离，正在上锁」。操作结束即收起，最久显示五秒。\n- 移除车辆蓝牙常驻监听通知和逐条门锁通知。已关联的车辆使用 Android 伴生设备后台监听，操作结果保存在「最近记录」。\n- 手机先在车辆附近、随后连续测到信号变弱并消失时，仍可核对离车上锁。原厂确认车辆静止、熄火、还有门锁未锁且车门和后备箱关闭，才提交上锁。支持原本已解锁的车辆。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.24",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.24.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.24/CabinDeck-Remote-0.2.24.apk",
+              "size": 23676000
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.23",
+          "title": "我迪远控 0.2.23",
+          "date": "2026-11-21T06:30:54Z",
+          "notes": "- 首次靠近或保存解锁校准后，在设定范围内连续测到车辆就核对门锁。车辆静止、未上电且四门已锁时，手机可以直接请求解锁。\n- 设置 → 靠近解锁 → 锁屏车辆唤醒，可将选中的车辆蓝牙关联给 Android。关联后，手机系统可在应用界面关闭时唤起监听。靠近和离开都使用实际测得的信号。\n- 后台监听可直接接收车辆广播，原车钥匙蓝牙连接建立后立即开始读取信号。校验车况期间允许小幅信号波动。\n- 离车时遇到车门或后备箱未关、车况暂未更新，会保留本次解锁记录。在仍能确认离车时可再核对一次。已经提交的门锁指令不会自动重发。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.23",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.23.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.23/CabinDeck-Remote-0.2.23.apk",
+              "size": 23674004
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.104",
+          "title": "CabinDeck 0.1.104",
+          "date": "2026-11-20T20:21:29Z",
+          "notes": "- 点击车模的车窗、天窗、遮阳帘或后备箱时，控制面板在对应按钮旁展开。四扇车窗优先向车身外侧展开，空间不足时换边。地图主页的后备箱快捷键也使用按钮当前的位置。\n- 点面板外或面板内的空白处即可关闭。无操作 10 秒后自动收起，按住滑条时暂停计时，松手后继续。后备箱命令发送或等待读回时保留较长的 16 秒等待时间。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.104",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.104.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.104/CabinDeck-0.1.104.apk",
+              "size": 52624177
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.22",
+          "title": "我迪远控 0.2.22",
+          "date": "2026-11-20T19:10:41Z",
+          "notes": "- 修复车窗滑块在小开度时跳值、连续调节覆盖等待中目标，以及部分车机上「停止」按钮与实际支持指令不一致的问题。\n- 修复后备箱滑动期间状态变化、预约充电或保活回执晚到时关闭其他页面的问题。\n- 修复列表刷新时可能打开另一条行程或充电记录，以及小窗口下长按车窗可能出现的布局异常。\n- 壁纸列表按内容变更刷新，选中和删除跟随具体图片。磨砂背景使用缩小的副本计算，壁纸主图保留原分辨率。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.22",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.22.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.22/CabinDeck-Remote-0.2.22.apk",
+              "size": 23663736
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.103",
+          "title": "CabinDeck 0.1.103",
+          "date": "2026-11-20T19:06:22Z",
+          "notes": "车机弹层叠加时，触摸和返回键只作用于当前层，底下的面板会暂停自动收起。修复轻扫后停住再松手仍被当成快速甩动的问题，减少普通按钮点击时的长按计时任务。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.103",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.103.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.103/CabinDeck-0.1.103.apk",
+              "size": 52621537
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.9",
+          "title": "我迪远控 0.2.9",
+          "date": "2026-11-02T11:59:03Z",
+          "notes": "# 我迪远控 0.2.9\n\n内容与 0.2.8 相同；提升版本号，让装着 0.2.8 开发版的手机能在线更新到正式版。0.2.8 相对 0.2.5 的改动如下。\n\n**投屏**：\n- 底栏新增「投屏」页：一键投屏到车机 / 断开投屏、状态、自动连接开关、手机名称、同步通知；已连接车机时不显示配对方式。投屏图标换成屏幕加信号。\n- 点「投屏到车机」有加载动画：当前画面缩小扭成一个圆球在黑色屏幕中间转动，车机出画面时甩向屏幕顶部，随后屏幕变黑；失败或按返回时展开回原来的画面。\n- 「转到车机」：投屏页和投屏通知里一键把画面交回车机，手机黑屏。\n- 手机名称会显示在车机导航栏的手机胶囊上（读不到电量时）。\n- 投屏时的锁屏：遮罩与画面之间是柔和的渐变边；手指下的区域清晰，越往外越模糊，未滑动时全模糊。\n- ColorOS 上投屏更稳：系统拦截后台服务时由车机补救。\n\n**界面**：\n- 跟随系统深浅色。\n- 底栏：白色选中框直接滑到目标页，按下即轻震一下；按住整个底栏放大，左右拖动切换页面。\n- 所有页面上下拉到头有回弹；列表行按下变暗。\n- 影像页进入后不再自动开画面，点「查看画面」才开。\n\n建议同时更新车机桌面 0.1.86（投屏动画、转到车机、点亮黑屏手机都需要）。固定签名，可覆盖安装 0.2.5 和 0.2.8。0.2.8 已在开发者手机上使用；投屏动画尚未实测。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.9",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.9.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.9/CabinDeck-Remote-0.2.9.apk",
+              "size": 22698561
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.86",
+          "title": "CabinDeck 0.1.86",
+          "date": "2026-11-02T11:55:16Z",
+          "notes": "# 我迪桌面 0.1.86\n\n内容与 0.1.85 相同；提升版本号，让装着 0.1.85 开发版的车机能在线更新到正式版。0.1.85 相对 0.1.84 的改动如下。\n\n## 手机投屏\n\n- 同一时间只亮一块屏幕：手机被点亮、解锁或按电源键时，车机的手机卡暂停并显示「点击切换到车机」，画面在后台继续，点一下立即切回；在车机上点手机卡，手机立刻黑屏。\n- 黑屏的手机双击即可点亮（先出现我迪远控的锁屏）；按电源键会暂停投屏，手机直接显示自己的画面，一次即可。\n- 修复双击、电源键点亮慢且不稳定、按了几次仍是黑屏：手机屏幕实际已打开但亮度为 0、长时间不碰后被系统调到最暗、唤醒命令排在一秒多的其他命令后面、解锁被误判为睡眠、手机在锁屏上自动休眠被误当成电源键等问题。\n- 「转到车机」：在我迪远控的投屏页或投屏通知里点一下，画面回到车机，手机黑屏。\n- 手机卡的显示与关闭理顺：三指收起、拉杆挤出、× 断开、长时间收起后断开，都能用导航栏手机键或手机上的「投屏到车机」叫回来；手机主动投屏会弹出手机卡，车机在别的应用里时回到桌面；连接过程中卡片立即出现并显示「正在连接」，失败后点卡片重试。\n- 配合我迪远控 0.2.8 的投屏动画：手机画面甩到屏幕顶部之后，车机才关手机屏幕。\n- 手机卡收起时如果手机是黑屏，3 秒后让手机真正休眠，之后双击、电源键都由手机自己唤醒。\n- ColorOS 手机上更稳：服务被系统拦截时的补救、手机离开网络时及时断开。\n\n## 卡片桌面\n\n- 导航栏去掉音乐键；手机、地图卡收起后显示为小胶囊（手机电量或名称、充电闪电；导航时显示下一路口），宽度为音乐胶囊的一半；卡片下滑掉出屏幕时胶囊同步从下方升起。\n- 三指左右换位有橡皮筋倾斜反馈，换位时把手淡出；三、四、五指都可以；手指方向判定更严格，三指下滑收起更容易成功。\n- 音乐卡改变尺寸时与地图卡一样有模糊过渡。\n- 手机卡的按键固定在左侧，把手拖动后回弹。\n- 全部应用页有标题栏，可下滑关闭；控制中心任意位置上滑关闭；音量面板点外面收起。\n- 重画「关闭屏幕」图标；修复边缘把手与返回手势冲突；卡片桌面性能优化。\n\n核心 0.1.69 不变，更新协议 1，固定签名、包名、minSdk 29 和更新地址不变。双击 / 电源键点亮、转到车机、亮度恢复已用模拟操作在车上验证；手机卡显示逻辑和投屏动画配合未在车上验证。建议同时使用我迪远控 0.2.8。详见 docs/72 第 21–29 节。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.86",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.86.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.86/CabinDeck-0.1.86.apk",
+              "size": 52210196
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.8",
+          "title": "我迪远控 0.2.8",
+          "date": "2026-11-02T11:53:14Z",
+          "notes": "# 我迪远控 0.2.8\n\n**投屏**：\n- 底栏新增「投屏」页：一键投屏到车机 / 断开投屏、状态、自动连接开关、手机名称、同步通知；已连接车机时不显示配对方式。投屏图标换成屏幕加信号。\n- 点「投屏到车机」有加载动画：当前画面缩小扭成一个圆球在黑色屏幕中间转动，车机出画面时甩向屏幕顶部，随后屏幕变黑；失败或按返回时展开回原来的画面。\n- 「转到车机」：投屏页和投屏通知里一键把画面交回车机，手机黑屏。\n- 手机名称会显示在车机导航栏的手机胶囊上（读不到电量时）。\n- 投屏时的锁屏：遮罩与画面之间是柔和的渐变边；手指下的区域清晰，越往外越模糊，未滑动时全模糊。\n- ColorOS 上投屏更稳：系统拦截后台服务时由车机补救。\n\n**界面**：\n- 跟随系统深浅色。\n- 底栏：白色选中框直接滑到目标页，按下即轻震一下；按住整个底栏放大，左右拖动切换页面。\n- 所有页面上下拉到头有回弹；列表行按下变暗。\n- 影像页进入后不再自动开画面，点「查看画面」才开。\n\n建议同时更新车机桌面 0.1.85（投屏动画、转到车机、点亮黑屏手机都需要）。固定签名，可覆盖安装 0.2.5。已安装到开发者手机使用；投屏动画尚未实测。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.8",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.8.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.8/CabinDeck-Remote-0.2.8.apk",
+              "size": 22698561
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.85",
+          "title": "CabinDeck 0.1.85",
+          "date": "2026-11-02T11:40:42Z",
+          "notes": "# 我迪桌面 0.1.85\n\n## 手机投屏\n\n- 同一时间只亮一块屏幕：手机被点亮、解锁或按电源键时，车机的手机卡暂停并显示「点击切换到车机」，画面在后台继续，点一下立即切回；在车机上点手机卡，手机立刻黑屏。\n- 黑屏的手机双击即可点亮（先出现我迪远控的锁屏）；按电源键会暂停投屏，手机直接显示自己的画面，一次即可。\n- 修复双击、电源键点亮慢且不稳定、按了几次仍是黑屏：手机屏幕实际已打开但亮度为 0、长时间不碰后被系统调到最暗、唤醒命令排在一秒多的其他命令后面、解锁被误判为睡眠、手机在锁屏上自动休眠被误当成电源键等问题。\n- 「转到车机」：在我迪远控的投屏页或投屏通知里点一下，画面回到车机，手机黑屏。\n- 手机卡的显示与关闭理顺：三指收起、拉杆挤出、× 断开、长时间收起后断开，都能用导航栏手机键或手机上的「投屏到车机」叫回来；手机主动投屏会弹出手机卡，车机在别的应用里时回到桌面；连接过程中卡片立即出现并显示「正在连接」，失败后点卡片重试。\n- 配合我迪远控 0.2.8 的投屏动画：手机画面甩到屏幕顶部之后，车机才关手机屏幕。\n- 手机卡收起时如果手机是黑屏，3 秒后让手机真正休眠，之后双击、电源键都由手机自己唤醒。\n- ColorOS 手机上更稳：服务被系统拦截时的补救、手机离开网络时及时断开。\n\n## 卡片桌面\n\n- 导航栏去掉音乐键；手机、地图卡收起后显示为小胶囊（手机电量或名称、充电闪电；导航时显示下一路口），宽度为音乐胶囊的一半；卡片下滑掉出屏幕时胶囊同步从下方升起。\n- 三指左右换位有橡皮筋倾斜反馈，换位时把手淡出；三、四、五指都可以；手指方向判定更严格，三指下滑收起更容易成功。\n- 音乐卡改变尺寸时与地图卡一样有模糊过渡。\n- 手机卡的按键固定在左侧，把手拖动后回弹。\n- 全部应用页有标题栏，可下滑关闭；控制中心任意位置上滑关闭；音量面板点外面收起。\n- 重画「关闭屏幕」图标；修复边缘把手与返回手势冲突；卡片桌面性能优化。\n\n核心 0.1.69 不变，更新协议 1，固定签名、包名、minSdk 29 和更新地址不变。双击 / 电源键点亮、转到车机、亮度恢复已用模拟操作在车上验证；手机卡显示逻辑和投屏动画配合未在车上验证。建议同时使用我迪远控 0.2.8。详见 docs/72 第 21–29 节。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.85",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.85.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.85/CabinDeck-0.1.85.apk",
+              "size": 52210196
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.84",
+          "title": "CabinDeck 0.1.84",
+          "date": "2026-11-01T13:27:24Z",
+          "notes": "# 我迪桌面 0.1.84\n\n- 修复酷我音乐部分列表显示「接口繁忙」、加载不出来：酷我每次最多同时处理 2 个联网请求，音乐库一次加载多个列表时，多出来的请求现在排队依次发送，不再被拒绝。\n- 修复第一次按播放要等好几秒：车机唤醒或打开音乐时，在后台提前准备好酷我（只准备，不播放）；按下播放 / 暂停时图标立即切换，失败时恢复。\n\n核心 0.1.69 不变，更新协议 1，固定签名、包名、minSdk 29 和更新地址不变。未在车上验证；核心 333 项单元测试通过。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.84",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.84.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.84/CabinDeck-0.1.84.apk",
+              "size": 52149584
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.5",
+          "title": "我迪远控 0.2.5",
+          "date": "2026-11-01T13:03:20Z",
+          "notes": "# 我迪远控 0.2.5\n\n**投屏时的假锁屏**：\n- 熄屏时，黑色遮罩完全合上之后才显示时间和「滑动屏幕解锁」。\n- 按下时出现的圆更大；解锁需要滑动的距离稍长一些，不容易误解锁。\n\n建议同时更新车机桌面 0.1.83。固定签名，可覆盖安装 0.2.4。仅完成编译与安装包校验，未在手机上安装测试。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.5",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.5.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.5/CabinDeck-Remote-0.2.5.apk",
+              "size": 22682697
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.83",
+          "title": "CabinDeck 0.1.83",
+          "date": "2026-11-01T12:52:46Z",
+          "notes": "# 我迪桌面 0.1.83\n\n- 三指下滑收起卡片：拖动的同时，旁边的卡片跟着手指一起让位、变宽；松手后从当前位置继续收起，或者一起退回原位。\n- 地图卡改变尺寸时（拖拉杆、收起或展开卡片），先盖上一层模糊的地图画面，等高德按新尺寸排好后再渐变显示，不再看到内容跳动。\n- 手机投屏开始时，手机直接熄屏，车机上的手机画面从中间圆形展开时就是完整画面。\n\n核心 0.1.69 不变，更新协议 1，固定签名、包名、minSdk 29 和更新地址不变。建议同时更新我迪远控 0.2.5。未在车上验证；核心 333 项单元测试通过。详见 docs/72 第 20 节。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.83",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.83.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.83/CabinDeck-0.1.83.apk",
+              "size": 52147528
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.4",
+          "title": "我迪远控 0.2.4",
+          "date": "2026-11-01T11:53:08Z",
+          "notes": "# 我迪远控 0.2.4\n\n**投屏时拿起手机**：在手机上用手指划开假锁屏后，车机暂停投屏，常驻通知显示「投屏已暂停」。手机锁屏、熄屏，或在车机上点手机卡后，自动恢复投屏。从车机上操作手机不会触发暂停。\n\n需要车机桌面 0.1.82。固定签名，可覆盖安装 0.2.3。仅完成编译与安装包校验，未在手机上安装测试。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.4",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.4.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.4/CabinDeck-Remote-0.2.4.apk",
+              "size": 22682357
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.82",
+          "title": "CabinDeck 0.1.82",
+          "date": "2026-11-01T11:49:51Z",
+          "notes": "# 我迪桌面 0.1.82\n\n- 手机投屏：投屏中有人在手机上亲手解锁手机时，车机暂停投屏。\n  - 暂停后：手机卡画面变黑，显示「手机使用中 / 点击恢复投屏」；连接保留，通知照常同步。\n  - 恢复：手机锁屏或熄屏时自动恢复；点手机卡、在车机上点开一条手机通知，也会恢复投屏。\n- 手机屏幕被车机关着时，停止投屏（收起手机卡、断开）会先显示假锁屏，手机不会以解锁状态亮着放在车上。\n- 手机自己睡着时打开手机卡，直接显示「点击屏幕开启」，点一下即可唤醒手机。\n\n核心 0.1.69 不变，更新协议 1，固定签名、包名、minSdk 29 和更新地址不变。暂停投屏需要我迪远控 0.2.4。未在车上验证；核心 333 项单元测试通过。详见 docs/72 第 19 节。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.82",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.82.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.82/CabinDeck-0.1.82.apk",
+              "size": 52140128
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.81",
+          "title": "CabinDeck 0.1.81",
+          "date": "2026-11-01T11:01:56Z",
+          "notes": "# 我迪桌面 0.1.81\n\n- 修复 0.1.80 底栏、控制中心等处按钮图标全部消失的问题。\n- 卡片桌面：\n  - 卡片之间有拉杆，按住左右拖动就能调整卡片宽度，卡片和拉杆都跟着手指走。三张卡时拖大一张，最边上那张会被挤出屏幕；它旁边的拉杆留在屏幕边缘，往里拖就能把它拉回来。\n  - 三指下滑可以收起手指下面的卡片（导航、音乐、手机都可以），卡片跟着手指走，音乐卡会缩进导航栏的音乐胶囊；桌面至少保留两张卡。\n  - 收起或被挤出的卡片会出现在导航栏上：手机、导航是按键，音乐是胶囊，点一下卡片就展开回来。展开、收起都有过渡动画。\n  - 地图卡顶部不再有三点菜单；导航栏的导航键不再全屏打开高德。\n  - 去掉「卡片地图全屏、音乐缩到角落」的旧方式。\n- 两格宽的音乐卡改成一整张：去掉中间分隔线，封面取色背景铺满整张卡。\n- 音乐收进导航栏后显示的胶囊变短了。\n- 出风口按钮恢复为单独的出风口位置面板。\n- 修复全屏打开或更新高德后，回到卡片桌面时卡片地图不显示的问题。\n- 手机投屏：\n  - 设置里新增「连接手机」：投屏开关、配对手机（扫码 / 配对码 / USB，带说明，配对码在车机上直接输入）、同步通知。\n  - 手机卡与地图卡、音乐卡等高，画面带圆角，滑动、点按都可用。\n  - 手机卡是最左边一张时，按键在左边。画面准备好后会从中间圆形展开。\n  - 侧边按键可长按编辑：拖动排序、删除、添加，最多 9 个。可选通知中心、控制中心、相机，也可以加手机上已安装的应用。\n  - 断开只结束这一次，下次用车才自动连接；导航栏的手机键可以随时重新连接。\n  - 投屏时由我迪远控接管手机息屏：\n    - 空闲后画面以圆形收拢，然后熄屏；拿起手机点一下屏幕，显示假锁屏，滑动屏幕解锁。\n    - 手机用电源键锁屏时，车机画面变黑并显示「点击屏幕开启」。\n  - 同步通知：手机通知在右上角弹出，5 秒后收进通知中心。通知中心与控制中心合在一起，下拉打开。通知可以滑动删除，点一下就在手机上打开。\n\n核心 0.1.69 不变，更新协议 1，固定签名、包名、minSdk 29 和更新地址不变。手机端功能需要我迪远控 0.2.3。\n\n已在车上验证：配对码配对、手机卡显示与触控、全屏高德后卡片地图恢复、通知弹出与通知中心、拉杆拖宽、出风口面板、卡片展开动画。拉杆跟手与边缘拉杆、三指收起音乐卡、音乐胶囊、宽音乐卡新背景、按键编辑、手机息屏与假锁屏尚未在车上验证。核心 333 项单元测试通过。详见 docs/72。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.81",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.81.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.81/CabinDeck-0.1.81.apk",
+              "size": 52135164
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.3",
+          "title": "我迪远控 0.2.3",
+          "date": "2026-11-01T10:05:24Z",
+          "notes": "# 我迪远控 0.2.3\n\n**设置分页**：设置分成「车机连接」「原车账号」「手机投屏」三个页面。配对完成后不再显示扫码和结束会话；结束会话放在「车机连接」里，需要确认。\n\n**手机投屏**：\n- 车辆页右上角新增一键投屏按钮；「手机投屏」页顶部是「投屏到车机 / 断开投屏」。\n- 配对方式改为扫码、配对码、USB 三选一，每种都附有简要说明。\n- 断开只结束这一次连接；车辆下次启动后，恢复自动连接。\n\n**配合车机桌面 0.1.81 的功能**（车机更新后生效）：\n- 投屏中的常驻通知，带「断开」；Android 16 及以上会申请显示为实况通知。\n- 投屏期间由 App 接管息屏：空闲后画面以圆形慢慢收拢，然后熄屏；拿起手机点一下屏幕，显示日期、时间和「滑动屏幕解锁」，手指按下处以圆形展开解锁。用电源键锁屏时，以系统锁屏为准。\n- 同步通知：授权后，车机显示手机上的通知，在车机上点开会在手机上打开。\n- 车机手机卡可以添加手机上的应用作为按键。\n\n固定签名，可覆盖安装 0.2.2。仅完成编译与安装包校验，未在手机上安装测试。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.3",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.3.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.3/CabinDeck-Remote-0.2.3.apk",
+              "size": 22681677
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.2",
+          "title": "我迪远控 0.2.2",
+          "date": "2026-10-31T06:51:53Z",
+          "notes": "# 我迪远控 0.2.2\n\n**手机投屏**：设置里新增「投屏自动连接」（默认关）和「投屏到车机」。打开自动连接后，手机连上车机时会把自己的地址告诉车机，车机直接连上手机并在桌面显示手机卡片，可在车机上操作手机。投屏时通知栏有「正在投屏」常驻通知，可一键停止。\n\n需要车机桌面 0.1.80。无线投屏需要先在车机上配对一次（车机设置 → 手机远控 → 手机投屏 → 二维码配对，手机在「开发者选项 → 无线调试 → 使用二维码配对设备」里扫描）；USB 投屏需要打开手机的 USB 调试并允许车机。若希望手机自动打开无线调试，需要用电脑执行一次 `adb shell pm grant com.cabindeck.remote android.permission.WRITE_SECURE_SETTINGS`。\n\n固定签名，可覆盖安装 0.2.1。仅完成编译与安装包校验，未运行测试或实车操作。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.2",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.2.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.2/CabinDeck-Remote-0.2.2.apk",
+              "size": 22660597
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.80",
+          "title": "CabinDeck 0.1.80",
+          "date": "2026-10-31T06:47:07Z",
+          "notes": "# 我迪桌面 0.1.80\n\n- 手机投屏：手机通过 USB 线或无线调试连上后，桌面多出一张手机卡片，可直接操作手机。右侧按键条有主页、返回、多任务、通知栏、息屏、音量和断开；最多两指触控；可在投屏时关闭手机屏幕，断开后手机自动亮屏。设置 → 手机远控 → 手机投屏里可选连接方式、画质、二维码或配对码配对。\n- 三卡桌面：导航、音乐、手机最多三张。三张时同样大小；两张时一大一小，在音乐卡三点菜单里切换，选择会记住。手机连上或断开时卡片平滑调整位置和大小。\n- 三指换位：手指按下的卡片与移动方向上的相邻卡片交换，屏幕边缘的卡片与旁边的卡片交换。\n- 音乐和车辆控制的大尺寸版式：音乐左边播放、右边音乐库；车辆控制左边续航、行程、胎压，右边控制块。\n- 地图主页的手机卡：与音乐卡同一时间只开一张，收起后是底栏的手机按钮，三指下滑收起。\n- 语音：可以说「打电话给张三」「给老婆打电话」「拨打 138…」「挂断」「接电话」「重拨」，联系人按读音自动纠错，重名时让你选第几个；减少把闲聊当成指令；能听懂「后面的车窗开大一些」这类说法；开始聆听时有「滴」的提示音，可单独开关和调音量。\n- 语音搜索目的地时结果直接显示在高德里，仍可说「第几个」。\n- 360 影像出现时桌面不再盖住它，消失 2 秒后才继续启动和恢复动作。\n- 空调面板重做：加大并加入出风口，分区之间有分割线，开关、A/C、循环、除霜等改成图标；面板改为整块滑入滑出。\n- 修复底栏按钮按下时放大和外圈偏向一侧。\n\n核心 0.1.69（装上后核心会自动重启一次），更新协议 1，固定签名、包名、minSdk 29 和更新地址不变。手机投屏的自动连接需要我迪远控 0.2.2；拨号需要车机通讯录可读。未在车上验证；已运行语音、卡片布局、三指手势、Shell 白名单相关的 56 项单元测试并通过。详见 docs/71、docs/72。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.80",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.80.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.80/CabinDeck-0.1.80.apk",
+              "size": 51995144
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.79",
+          "title": "CabinDeck 0.1.79",
+          "date": "2026-10-30T15:47:32Z",
+          "notes": "# 我迪桌面 0.1.79\n\n- 修复应用内更新卡在“校验”：下载完成即可安装；安装包保存为“版本号-我迪桌面.apk”；“打开文件管理”直接打开车机文件管理。\n- 地图主页音乐卡片三指下滑恢复跟手，松手后加速飞出。\n- 音量、亮度面板和控制中心 5 秒无操作自动关闭。\n- 新增导航栏“关闭屏幕”：从按钮圆形展开黑屏并调到最低亮度，双击唤醒，与休息模式相同。\n- 控制中心加宽，可编辑快捷按钮，导航栏功能（除三大按键与空调）都可添加。\n- 设置界面按压改为普通效果。\n\n核心 0.1.67，更新协议 1，固定签名、包名、minSdk 29 和更新地址不变。此前车上的应用内更新因 Android 10 读取安装包签名的方式不同而无法完成，需要手动安装一次本版本。未在车上验证；未运行单元测试（已编译测试源码）。详见 docs/69。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.79",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.79.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.79/CabinDeck-0.1.79.apk",
+              "size": 41580895
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.78",
+          "title": "CabinDeck 0.1.78",
+          "date": "2026-10-30T05:10:31Z",
+          "notes": "CabinDeck 0.1.78\n\n- 卡片地图新增“嵌入显示”承载方式：地图更流畅、负载更低，打开和返回 App 不再重新布局。\n- 点击 App 立即播放启动动画；原车语音、通知等外部拉起的 App 也有启动动画。\n- 全部 App、桌面设置、互传在任何 App 上层直接打开，不再先回桌面。\n- 新增控制中心：状态栏下拉，WLAN、蓝牙、移动数据、亮度、媒体/导航/通话音量。\n- 设置界面重新整理：新增“通用”，图标重新设计，子页面返回栏固定在顶部。\n- 新增屏幕圆角（大小可调，全局或仅桌面）与阴影开关；所有 App 强制横屏。\n- 所有按钮统一按下放大反馈。\n- 空调档位快速调节显示即时、不再滞后。\n- 语音：导航先显示路线再出发，多个目的地可说序号选择；导航中可询问剩余里程、到达时间、服务区；新增桌面控制、关闭应用、推荐歌单等指令。\n- 酷我未运行时直接后台播放，不再弹出酷我界面。\n- 地图主页音乐卡片收起/展开动画、卡片交换动画减负；后台核心负载降低。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.78",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.78.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.78/CabinDeck-0.1.78.apk",
+              "size": 41570163
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.77",
+          "title": "CabinDeck 0.1.77",
+          "date": "2026-10-27T23:32:33Z",
+          "notes": "# 我迪桌面 0.1.77\n\n- 修复原生卡片地图打开三方 App 时旧卡片装饰滞留、窗口坐标跳变与过渡衔接不连贯的问题。原生窗口交接统一使用短淡出，保留普通桌面的应用滑入效果。\n- 地图展开、收起复用已有地图任务，取消为布局变化强制重启地图；最终边界一次提交，改善卡片与迷你播放器的交接。\n- 优化绘图缓存、卡片动画和隐藏页面刷新，减少重复布局、文字重绘、路径分配及全屏截图像素回读。缩短常规面板、菜单和空调面板动画，保留动画速度设置。\n- 修复手动滚动歌词时较早的可见行被跳过的问题；合入工作区已有的音乐卡片、更新安装、语音和保活修正。\n\n核心 0.1.56，更新协议 1，固定签名、包名、minSdk 29 和更新地址不变。本次仅进行源码优化与打包发布所需的安装包检查，未运行测试、未连接车辆；实际车机帧率和窗口效果尚未实测。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.77",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.77.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.77/CabinDeck-0.1.77.apk",
+              "size": 41401447
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.76",
+          "title": "CabinDeck 0.1.76",
+          "date": "2026-10-27T10:18:52Z",
+          "notes": "# 我迪桌面 0.1.76\n\n**语音助手（离线）**：方向盘语音键或「你好小迪」唤起，屏幕顶部小框显示识别文字、每个动作的执行状态和结果。一句话可以连说多条指令（例如「温度23 风速2档 开窗 关闭遮阳帘 播放陈奕迅的歌 随机播放」），支持导航（发起、换目的地、结束、附近搜索）、音乐（按歌名/歌手搜索、情绪风格搜歌单、播放控制、播放模式）、空调、座椅加热通风、车窗（含开大关小）、天窗、遮阳帘、后备箱、亮度、音量和桌面操作，同音字和口语说法会自动纠正。设置 → 音乐 → 语音：语音助手、语音唤醒、唤醒词、连续对话（执行后继续听 20 秒，说「退出」或再按语音键结束）、语音回复。识别用 Paraformer 小模型，模型放在 /sdcard/CabinDeck/voice-models，未放模型时语音不可用。可停用原车语音。\n\n**熄火保活**：熄火后车机核心按间隔写 MCU 保持字段，车机不休眠，手机远控与远程影像保持在线。设置 → 权限 → 熄火保活：关闭 / 30 分钟 / 2 小时 / 8 小时，12V 与动力电池电量低于阈值、到时长或上电即停，状态行显示剩余时间或停止原因，可手动结束。手机可延长或结束。\n\n**无障碍**：点火后无障碍卡在系统绑定时自动重启桌面恢复；其他应用（如 360 全景）在前台时只在后台替换桌面进程，不打断当前画面；恢复期间先不拉起地图和音乐。修正核心前台判断在本车固件上永远失败的问题。\n\n**桌面**：导航栏「导航搜索」「结束导航」新图标；卡片地图去掉「全屏拉起」，占位图重画并与切换过渡共用；音乐卡片去掉分栏，「音乐库」一页包含我的与推荐，封面取色动态背景，二级页与歌词页按住空白处下滑返回，底部播放条加大，按钮统一按压反馈；酷我请求排队不再报「接口繁忙」，歌单数量与封面更快更准。车控新增遮阳帘开度。\n\n核心 0.1.55，协议 1，固定签名、minSdk 29、更新地址不变。本版只做了编译与安装包校验，未运行测试；语音与熄火保活未经完整实车验收（熄火保活的 MCU 保持字段在本车上是否有效尚未实测）。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.76",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.76.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.76/CabinDeck-0.1.76.apk",
+              "size": 42961408
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.2.1",
+          "title": "我迪远控 0.2.1",
+          "date": "2026-10-27T10:17:01Z",
+          "notes": "# 我迪远控 0.2.1\n\n**在线更新**：设置 → 软件更新。启动时每 6 小时自动检查一次公开仓库里的新版本，核对包名、版本、签名和 SHA-256 后下载，交给系统安装器（首次需允许本应用安装应用）。\n\n**熄火保活**：车机开启熄火保活后，车辆页显示「保活 · 剩 N 分钟」，点开可「延长 30 分钟」或「结束保活」；保活因 12V、电量或到时停止时显示原因。旧车机不显示该入口。\n\n**包含 0.2.0（未单独发布）**：按 Figma 重做全部页面；原车账号优先控车（上锁、解锁、熄火、空调、座椅、关窗、闪灯、寻车走比亚迪云端，车窗开度、后备箱等继续走车机）；原生登录页与控车密码面板；预约空调（手机定时发送一次开空调）；操作后立即显示目标状态并等待车辆回读。\n\n固定签名，可覆盖安装 0.1.9 / 0.2.0，无需重新扫码。需要车机 0.1.76 才有熄火保活。仅完成编译与安装包校验，未运行测试或实车操作。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.2.1",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.2.1.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.2.1/CabinDeck-Remote-0.2.1.apk",
+              "size": 22653665
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.74",
+          "title": "CabinDeck 0.1.74",
+          "date": "2026-10-25T16:08:00Z",
+          "notes": "# 我迪桌面 0.1.74\n\n优化车机唤醒后的无障碍恢复。以系统休眠时钟差、主物理屏状态、开机信号及新鲜车辆电源读数交叉检测；真实的新休眠周期不再被上一次两分钟恢复窗口吞掉，重复亮屏/解锁事件不重复重置恢复流程。\n\n黑屏但CPU已恢复时也能检查和恢复无障碍，不为此主动亮屏、拉起地图或启动音乐。轻量时钟检查使用普通Handler，不增加唤醒锁、闹钟或轮询车辆频率。\n\n缺少授权时仅补回已有记录；绑定未恢复时先有限重绑，再尝试只重建本应用无障碍服务组件，保留桌面主进程。重建有持久化回滚记录，App与核心通道相互兜底；通过新的系统绑定回调确认恢复，不把写设置成功当成服务已连接。\n\n整桌面重启仅作为最后兜底，并要求亮屏、真实驻车、桌面空闲、没有打开的弹层/启动切换、音乐操作、远控会话、互传及更新下载/安装，保留十分钟冷却。服务自身的栏和弹层可能在重绑时短暂重建，不承诺完全无视觉变化。\n\n增加本地唤醒来源、时钟差与绑定代次诊断。核心0.1.46，协议1，沿用固定签名、minSdk 29和更新地址；包含0.1.73的更新包保留修复。\n\n未运行测试、模拟器或连接车辆，仅做代码检查、Release编译与发布文件校验。真实DiLink唤醒时序、授权恢复及界面连续性尚待车机确认。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.74",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.74.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.74/CabinDeck-0.1.74.apk",
+              "size": 29309074
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.73",
+          "title": "CabinDeck 0.1.73",
+          "date": "2026-10-25T15:27:26Z",
+          "notes": "# 我迪桌面 0.1.73\n\n修复更新下载完成后，读取或校验失败又删除下载任务、从0重新下载的问题。优先恢复本地完整安装包，区分下载、校验、保存目录与安装状态；完整系统下载任务和文件不再被失败回退清理。\n\n已校验安装包按版本保留在互传目录的“更新”文件夹：内部存储/000/更新。目录不可写时尝试Download/CabinDeck/更新，界面显示实际路径；内部另保留按摘要存放的已校验副本，重启、检查更新、取消、安装失败及升级完成均不自动删除这些副本。完整但校验未通过的文件尽力保留为“待校验-版本.apk”，不用于自动安装。\n\n软件更新页和更新弹窗始终提供打开文件夹，已校验包可重新保存、离线重新安装。优先使用已有高级权限安装；权限不可用或系统拒绝时保留文件和状态，不再依赖第三方文件管理器或自动跳转安装器。\n\n保留原包名、minSdk 29、固定签名和schemaVersion=1更新地址。0.1.68的旧更新代码无法自行获得修复时，需要先用互传传到/000，再由系统文件管理器手动覆盖安装本版；后续下载才使用新保留逻辑。\n\n按用户要求未运行测试、模拟器或连接车辆；仅做静态检查、Release编译与发布包校验。尚未完成原车下载、目录访问或高级权限安装实测。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.73",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.73.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.73/CabinDeck-0.1.73.apk",
+              "size": 29298998
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.1.9",
+          "title": "我迪远控 0.1.9",
+          "date": "2026-10-25T13:35:19Z",
+          "notes": "# 我迪远控 0.1.9\n\n加入比亚迪中国区账号登录、车辆列表与独立云端唤醒。入口：设备 → 云端唤醒；登录后选择车辆并绑定到当前车机，离线时手动发送一次唤醒请求。\n\n唤醒不附带开空调、车辆READY或自动上锁指令；收到云端受理回执后等待我迪车机认证连接和新鲜车况，最长3分钟。断线、超时或未知结果不自动重发；唤醒期间通过公网重连，原蓝牙/自动连接偏好保留。\n\n账号令牌与保持登录所需的口令摘要仅在手机Keystore AES-GCM密文中保存，不上传我迪中继或车机。云端账号与扫码配对分别保存，云端登录失效不清除配对。保留打开原厂App及唤醒后关空调辅助。\n\n沿用MiSans、深浅色面板、输入与可打断过渡；密码面板禁止截图与保存视图状态。Android 16，固定签名，可覆盖安装0.1.8；车机继续使用0.1.72，无需重新扫码。\n\n仅完成静态检查、Release编译、Lint及APK发布校验；未运行测试、模拟器、账号登录或实车指令。原厂服务器兼容性、休眠唤醒、黑屏、是否影响空调及后续休眠均未实车验证。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.1.9",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.1.9.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.1.9/CabinDeck-Remote-0.1.9.apk",
+              "size": 22487372
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.1.8",
+          "title": "我迪远控 0.1.8",
+          "date": "2026-10-25T13:00:04Z",
+          "notes": "上滑控制卡片、车模点击与原厂唤醒辅助。\n\n- 主页上滑显示信息卡片，同时提供车窗、后备箱、空调入口；车控页上滑显示完整控制卡片。\n- 空调卡片支持上滑展开；点车模四个车窗和后备箱弹出对应控制卡片。点击本身不下发车辆动作，车窗使用按钮/滑块，后备箱继续滑动确认。\n- 卡片跟随手势展开、收起，并按速度回弹；短屏内部滚动、可见区域触控、底部导航和无障碍滚动同步处理。\n- 离线提供原厂App入口及显式唤醒后关空调选项。用户在原厂App唤醒后回到我迪；同一配对、驻车、新鲜空调读数和车型能力确认后，只发送一次关闭请求。等待上限3分钟，换车/取消/手动操作空调时撤销等待，断线或失败不重发。\n\n需搭配车机0.1.72。没有集成原厂云端启动API，不能宣称独立无空调唤醒或持续在线，关闭空调是否再次休眠未验证。未运行测试、模拟器或连接车辆；没有实际手势帧率或车辆动作验收证据。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.1.8",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.1.8.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.1.8/CabinDeck-Remote-0.1.8.apk",
+              "size": 22437606
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.72",
+          "title": "CabinDeck 0.1.72",
+          "date": "2026-10-25T12:44:06Z",
+          "notes": "休眠恢复后的远控连接与手机控制卡片。\n\n- 车机检测到进程从休眠恢复时主动重建公网连接，不再仅因旧连接标记在线而跳过恢复。\n- 增加中继层15秒回执心跳，45秒无回执则丢弃失效连接并重连；不增加唤醒锁或车辆上电命令。\n- 配合手机0.1.8：主页、车控页上滑展开信息/控制卡片；车模车窗、后备箱点击打开对应卡片；空调卡片上滑展开，短屏支持内部滚动。\n- 手机增加原厂App辅助入口，可显式选择唤醒后关空调；由用户在原厂App完成唤醒并回到我迪远控，重连且确认同车驻车、新鲜空调读数后只发一次关闭请求。\n\n该入口没有直接调用原厂云端唤醒接口，不代表独立熄火唤醒、可行驶上电或关空调后持续在线。仅静态、编译与发布文件检查；未运行测试、模拟器或连接车辆，真实恢复及唤醒辅助效果尚待实车确认。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.72",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.72.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.72/CabinDeck-0.1.72.apk",
+              "size": 29282694
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.1.7",
+          "title": "我迪远控 0.1.7",
+          "date": "2026-10-25T12:11:39Z",
+          "notes": "摄像头预览结束与360退出联动。\n\n- 关闭画面、切走影像页面、切换到记录仪/屏幕远控时发送结束预览指令。\n- 每次预览使用独立标识，过滤旧画面；退出时取消待处理取图。\n- 取图重试耗尽时通知车机释放预览，失败画面不保留触控能力。\n\n搭配车机0.1.71。配对与签名保持不变。仅编译、静态检查和发布文件校验，未运行测试、模拟器或连接车辆。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.1.7",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.1.7.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.1.7/CabinDeck-Remote-0.1.7.apk",
+              "size": 22427570
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.71",
+          "title": "CabinDeck 0.1.71",
+          "date": "2026-10-25T12:09:01Z",
+          "notes": "远程摄像头预览结束后退出360。\n\n- 手机关闭预览、切走影像页面或离开App时，通知车机结束预览，保留远控配对与车况会话。\n- 结束指令取消仍在执行或等待的取图，避免旧请求再次打开360。\n- 退出由远控打开的360：驻车读数有效、窗口及相机选择未被车上人员改变时尝试返回；仍在原窗口则有限重试并回桌面。\n- 切换记录仪释放360，取图失败结束原预览，自动重试不重新拉起360；新预览会取消旧退出任务。\n- 保留连接中断和空闲超时释放，不强行退出原本由车上打开的360、倒车影像或其他前台应用。\n\n需搭配手机0.1.7以使用立即结束指令。仅静态检查、编译和发布文件校验，未运行测试、模拟器或连接车辆，实际退出行为尚待实车确认。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.71",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.71.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.71/CabinDeck-0.1.71.apk",
+              "size": 29281750
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.1.6",
+          "title": "我迪远控 0.1.6",
+          "date": "2026-10-25T11:27:08Z",
+          "notes": "配对保留与自动重连修复。\n\n- 已保存的配对不随二维码过期、熄火或断线失效；网络异常只提供重新连接，配对管理仍保留手动换车/扫码入口。\n- 区分未配对与配对存储暂不可读，暂不可读时保留原密文并重试，不生成替换密钥。\n- 网络和授权异常使用30秒间隔重连，车辆临时离线继续自动连接，动作不自动重发。\n- 蓝牙失败后转公网，冷却后可重新尝试已有蓝牙绑定。\n\n搭配车机0.1.70。车机深睡、断电、无网时仍无法保证可达，本版不具备原厂低功耗唤醒能力。Android16目标、最低Android10和原签名保持不变。未运行测试、模拟器或连接车辆。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.1.6",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.1.6.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.1.6/CabinDeck-Remote-0.1.6.apk",
+              "size": 22427038
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.70",
+          "title": "CabinDeck 0.1.70",
+          "date": "2026-10-25T11:24:50Z",
+          "notes": "保留远控配对并改善车机恢复后的自动连接。\n\n- 熄火、离线、网络切换和服务重建继续使用原有设备身份与授权；不因普通断线刷新配对凭据。\n- 车机在网络恢复、亮屏、解锁与点火恢复时重建可用连接，已启用的服务可重新启动。\n- 公网连接未完成注册时增加15秒超时恢复，合并短时间重复恢复事件。\n- 手机0.1.6修正网络错误触发重新配对入口及停止重连的问题，配对密钥暂不可读时保留密文并重试读取。\n\n两端需更新。熄火深睡、断电或断网仍可能离线，本版不提供原厂低功耗唤醒，不增加永久唤醒锁或车辆电源操作；恢复可运行状态后自动重连。仅进行源码、编译与发布校验，未运行测试、模拟器或连接车辆。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.70",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.70.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.70/CabinDeck-0.1.70.apk",
+              "size": 29273402
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.1.5",
+          "title": "我迪远控 0.1.5",
+          "date": "2026-10-25T11:11:21Z",
+          "notes": "远程空调与屏幕控制接入。\n\n- 与车机协商空调控制能力及主副驾区域，不支持的操作保持禁用。\n- 屏幕画面支持点击、滑动和导航、音量按键，触控绑定手势开始时的近期画面。\n- 实时更新可用功能，出风模式使用车机枚举。\n- 区分已受理、状态已确认、结果未确认及未就绪状态，新增屏幕画面重试。\n\n需搭配车机桌面 0.1.69。Android 16 目标版本、原签名不变。本次未运行测试或模拟器，未连接车辆，新增控制效果尚待实车确认。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.1.5",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.1.5.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.1.5/CabinDeck-Remote-0.1.5.apk",
+              "size": 22425598
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.69",
+          "title": "CabinDeck 0.1.69",
+          "date": "2026-10-25T11:09:59Z",
+          "notes": "接通远程空调与屏幕控制。\n\n- 远程空调接入车机已有的空调、温度、风量、循环、除霜与座椅控制接口，按车型和区域协商可用功能。\n- 新增主屏幕画面、点击、滑动及返回、主页、多任务、音量按键；操作绑定近期画面、窗口及屏幕尺寸。\n- 能力变化随状态更新，继续要求在线、有效驻车读数及认证会话；不增加熄火唤醒或车锁接口。\n- 修正操作受理、状态确认与结果不确定的区分。\n\n手机端需同时更新至我迪远控 0.1.5。仅完成静态检查、编译及发布文件校验，未连接车辆，未运行测试或模拟器；本次新增功能尚待实车确认。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.69",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.69.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.69/CabinDeck-0.1.69.apk",
+              "size": 29268742
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.68",
+          "title": "CabinDeck 0.1.68",
+          "date": "2026-10-25T06:41:04Z",
+          "notes": "# 我迪桌面 0.1.68\n\n- 设置面板高度从 900 调整为最高 704，底部保留导航栏间距；左侧分类、右侧内容与设置行统一收紧。\n- 常用选项直接显示，窗口微调、维护与车辆诊断收进高级设置；缩短选项名称和状态文案，车辆原始读数改为按需读取。\n- 新增独立的软件更新分页，提供版本、更新状态、下载进度、安装入口、启动检查与自动下载开关。\n- 设置与空调面板保留导航栏触摸区域，兼容不支持触摸区域反射的车机；空调/吹向面板移到导航栏上方。\n- 设置打开时，空调、音量和亮度使用当前设置所在窗口；修复快速收起再展开空调后的按键接管与订阅恢复。\n- 启动第三方应用、地图、多任务或手机配对页前清理设置及子浮层，避免旧浮层继续覆盖新应用。\n- 主题中心、隐藏应用及应用选择面板缩短高度并保留滚动。\n\n完成代码检查、Release 编译、签名与发布文件校验；未运行测试集、模拟器或实车验证。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.68",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.68.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.68/CabinDeck-0.1.68.apk",
+              "size": 29256094
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.1.4",
+          "title": "我迪远控 0.1.4",
+          "date": "2026-10-25T06:05:40Z",
+          "notes": "# 我迪远控 0.1.4\n\n- 修复配对码、车辆名称弹窗点击保存可能不生效的问题。\n- 修复车辆临时离线或重连后手机停止重连的问题，兼容现有中转关闭码；补充网络和蓝牙状态变化后的重连。\n- 限制后台和销毁后的异步连接；过期遥测触发重新认证，控制指令不重发。\n- 切换摄像头即清除旧画面，失败后有限重试并提供重试入口。\n- 统一按钮、设备列表、状态提示的文字居中、危险操作和禁用状态；保留 Figma 图像、主题和 MiSans 字体。\n- 小屏和横屏改用可滚动内容，避免整页缩小；空调面板取消纵向压缩，增加有效触控区域。\n- 完善预测返回与手势取消，动画跟随系统开关和时长设置。\n\n面向 Android 16（targetSdk 36），保留覆盖安装与配对数据。完成静态检查、Release 编译、签名和发布文件校验；未运行测试集、模拟器或实车验证。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.1.4",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.1.4.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.1.4/CabinDeck-Remote-0.1.4.apk",
+              "size": 22419502
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.67",
+          "title": "CabinDeck 0.1.67",
+          "date": "2026-10-25T06:04:14Z",
+          "notes": "# 我迪桌面 0.1.67\n\n- 调整启动后的无障碍恢复时序，增加系统自然绑定等待时间，限制重连频率，保留授权与实际连接的分别判断。\n- 修复启动计数不可用时重连记录可能跨启动误恢复的问题；本机核心启动超时改用单调时钟。\n- 手机远控前台服务支持系统回收后恢复；修复蓝牙连接关闭时的资源清理和旧服务影响新会话的问题。\n- 配对二维码到期前自动刷新，蓝牙身份就绪后同步刷新。\n- 摄像头捕获复核原车影像前台窗口与视图状态，拒绝过期的记录仪帧，完善资源释放。\n- 修复长时间会话累计 256 次控制后中断的问题；不自动重放车辆控制。\n\n完成源代码检查、Release 编译及发布文件验证。未运行测试集、模拟器或实车验证；未新增门锁、空调、车辆唤醒或断电控制。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.67",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.67.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.67/CabinDeck-0.1.67.apk",
+              "size": 29246382
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.1.3",
+          "title": "我迪远控 0.1.3",
+          "date": "2026-10-25T03:31:05Z",
+          "notes": "我迪远控 0.1.3 · 按钮文字对齐\n\n- 按实际字体基线居中绘制按钮文字，修正不同字号下的上下偏移。\n- 带图标按钮在文字缩放后重新测量并整体居中，保持图文间距。\n- 统一底部导航、分段选项、后备箱滑块和弹窗按钮的文字对齐方式。\n- 弹窗按钮使用单行文字与对称内边距，避免长文字换行造成同排错位。\n\n可覆盖安装，保留原配对。本次仅做代码检查、编译、固定签名与公开下载校验；未启动模拟器、未运行测试集、未连接车辆。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.1.3",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.1.3.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.1.3/CabinDeck-Remote-0.1.3.apk",
+              "size": 22414010
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.66",
+          "title": "CabinDeck 0.1.66",
+          "date": "2026-10-25T03:28:11Z",
+          "notes": "- 修复更新下载长期停留在“等待网络”的问题：允许联网的漫游数据连接，区分等待网络、等待 Wi-Fi 和等待重试状态。\n- 系统下载连续 20 秒无进度时切换为应用前台下载，支持断点续传、取消及网络恢复后继续。\n- 下载仍优先使用原域名通道，失败后尝试官方发布地址；保持固定签名、版本、大小和 SHA-256 校验。\n- 保持原更新协议与安装入口，保留“打开文件夹”。\n\n本次仅完成代码检查、编译和 APK/公开下载完整性校验；按用户要求，未启动模拟器、未运行测试集、未连接车辆。实际车机下载恢复效果待用户安装后确认。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.66",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.66.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.66/CabinDeck-0.1.66.apk",
+              "size": 29242790
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.1.2",
+          "title": "我迪远控 0.1.2",
+          "date": "2026-10-25T02:38:39Z",
+          "notes": "我迪远控 0.1.2 · 界面统一与扫码修复\n\n- 连接方式、外观、配对、车辆改名及解除配对改用统一的圆角面板。\n- 统一 MiSans 字体、字重、间距、输入框和操作按钮，适配深浅色与大字体。\n- 扫码画面改为等比裁切，修正屏幕旋转及预览拉伸；增加相册和配对码入口。\n- 错误提示和启动、加载失败界面采用相同视觉样式。\n- 面板开合采用硬件加速动画，扫描及图像识别继续在工作线程执行。\n\n覆盖安装保留原配对，车机继续使用 CabinDeck 0.1.65，无需因本次手机界面更新重装车机。\n\n已通过 Android 16 模拟器的深浅色面板、扫码、键盘、大字体与横屏检查。未连接实体车辆。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.1.2",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.1.2.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.1.2/CabinDeck-Remote-0.1.2.apk",
+              "size": 22413438
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.65",
+          "title": "CabinDeck 0.1.65",
+          "date": "2026-10-25T00:04:05Z",
+          "notes": "- 我迪远控新增近车蓝牙连接与公网加密中继，自动模式优先尝试已配对的车机蓝牙，失败后连接公网。\n- 车机保留原有配对密钥，更新后自动完成首次公网注册；刷新二维码后在新版手机端重新扫码一次。\n- 配对页显示公网和蓝牙状态，撤销配对立即断开当前授权会话。\n- 摄像头、后备箱、车窗继续使用车辆侧驻车校验、指令有效期、去重与真实状态回读；不自动重发车辆操作。\n- 手机端独立更新至 0.1.1（Android 16），首页增加扫码配对入口与连接方式选择。\n\n本版已完成构建、签名及公网中继验证。用户断开 ADB 后未再次连接车辆；本版蓝牙与公网的实体车机联调待用户更新后验收。未新增空调控制或锁车休眠唤醒能力。\n\n正式版本号高于已安装的 0.1.64 开发候选，车机可通过原更新器检测到本次更新。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.65",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.65.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.65/CabinDeck-0.1.65.apk",
+              "size": 29231238
+            }
+          ]
+        },
+        {
+          "tag": "remote-v0.1.1",
+          "title": "我迪远控 0.1.1",
+          "date": "2026-10-25T00:04:00Z",
+          "notes": "我迪远控 0.1.1 · Android 16\n\n- 近车使用已绑定车机的蓝牙连接，远程使用公网加密连接。\n- 自动模式优先尝试蓝牙，失败后使用公网；「设备 → 连接方式」可手动选择。\n- 首页增加「扫码配对」，首次安装或升级旧配对后重新扫描车机二维码。\n- 蓝牙发送和画面解码使用工作线程，保留原生硬件加速与弹簧动画。\n- 适配车机 CabinDeck 0.1.65，当前开放摄像头、后备箱和车窗；车机睡眠唤醒尚未接入。\n\n先更新车机 0.1.65，打开「设置 → 车辆 → 手机远控 → 配对 → 启用」，待公网在线。手机允许附近设备，在系统蓝牙中与车机「汉」绑定，随后扫码。\n\n本版完成构建、签名、13 项手机协议/加密校验及公网中继验证。蓝牙与公网到真实车机的端到端连接待用户更新后验收。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/remote-v0.1.1",
+          "assets": [
+            {
+              "name": "CabinDeck-Remote-0.1.1.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/remote-v0.1.1/CabinDeck-Remote-0.1.1.apk",
+              "size": 22395662
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.64",
+          "title": "CabinDeck 0.1.64",
+          "date": "2026-10-25T00:00:24Z",
+          "notes": "- 我迪远控新增近车蓝牙连接与公网加密中继，自动模式优先尝试已配对的车机蓝牙，失败后连接公网。\n- 车机保留原有配对密钥，更新后自动完成首次公网注册；刷新二维码后在新版手机端重新扫码一次。\n- 配对页显示公网和蓝牙状态，撤销配对立即断开当前授权会话。\n- 摄像头、后备箱、车窗继续使用车辆侧驻车校验、指令有效期、去重与真实状态回读；不自动重发车辆操作。\n- 手机端独立更新至 0.1.1（Android 16），首页增加扫码配对入口与连接方式选择。\n\n本版已完成构建、签名及公网中继验证。用户断开 ADB 后未再次连接车辆；本版蓝牙与公网的实体车机联调待用户更新后验收。未新增空调控制或锁车休眠唤醒能力。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.64",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.64.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.64/CabinDeck-0.1.64.apk",
+              "size": 29231238
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.63",
+          "title": "CabinDeck 0.1.63",
+          "date": "2026-10-24T16:41:27Z",
+          "notes": "手机远控首阶段：\n\n- 车机“设置 → 车辆”新增手机远控配对入口，可启用、停止服务和撤销配对。\n- 加入 TLS 加密局域网连接，二维码绑定车机证书；每次操作校验会话、有效期和车辆驻车状态，不自动重发控制。\n- 接入前、后、左、右、全景、前后广角及记录仪画面；退出预览或会话后释放摄像头。\n- 接入四窗独立开度、停止及后备箱开关，实际状态通过车辆核心回读。\n- 首阶段远程白名单仅包含摄像头、车窗与后备箱；空调保持原有本地功能，本次未进行空调控制测试。\n\n当前连接要求车机已唤醒并联网。公网中继、锁车休眠后的唤醒、物理黑屏操作与自动恢复休眠仍待后续验证。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.63",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.63.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.63/CabinDeck-0.1.63.apk",
+              "size": 28260523
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.50",
+          "title": "CabinDeck 0.1.50",
+          "date": "2026-10-22T13:35:23Z",
+          "notes": "# CabinDeck 0.1.50\n\n- 每次启动与车机唤醒自动检查更新，发现新版后自动下载。\n- 改用系统下载器，关闭更新页或 App 进程退出后继续下载，重启后恢复进度。\n- 下载完成并通过校验后，在右上角显示 6 秒可点击安装提示；通知栏保留安装入口。\n- 更新页新增“立即安装”和“打开文件夹”，使用系统文件管理器打开内部存储 Download/CabinDeck；不支持定位目录时打开系统下载列表。\n- 安装优先通过已授权核心调用系统安装；核心不可用时转到系统下载入口。安装已下载包无需再次联网检查。\n- 更新中转支持断点续传；继续保留 GitHub 备用来源以及版本、包名、固定签名、大小和 SHA-256 校验。\n\n编译和 APK 完整性、签名及公开下载校验随发布执行。未连接车辆、未运行测试或安装验证；车机安装限制的兼容性需要实车确认。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.50",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.50.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.50/CabinDeck-0.1.50.apk",
+              "size": 27934013
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.49",
+          "title": "CabinDeck 0.1.49",
+          "date": "2026-10-22T11:39:13Z",
+          "notes": "新增高德巡航红绿灯多方向倒计时显示，未设置导航目的地时也可接收高德提供的巡航数据。\n\n统一红、黄、绿灯的白色箭头，改用更细、比例一致的圆角描边，状态栏和编辑示例同步更新。\n\n优化导航与巡航数据切换、空数据和断流清理，补充红绿灯接收诊断。\n\n接入 Cloudflare 自定义域名更新中转，保留 GitHub 备用通道和 APK 摘要、签名校验。下载中断或校验失败时尝试备用来源。\n\n高德全屏地图原生倒计时偶发不显示的原因尚未确认，用户已反馈可自行恢复，本版未宣称该问题已修复。\n\n未进行车机实测或自动化测试。本次发布完成后校验安装包完整性、固定签名，以及 GitHub 和 Cloudflare 两条下载链路。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.49",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.49.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.49/CabinDeck-0.1.49.apk",
+              "size": 27907356
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.48",
+          "title": "CabinDeck 0.1.48",
+          "date": "2026-10-22T03:48:44Z",
+          "notes": "- 新增车辆控制与音乐卡片左右滑动切换，保留纵向滚动、播放进度条和取消手势。\n- 优化全屏地图，优先使用主显示屏上的普通全屏 App 启动，停用卡片宿主与尺寸调整路径。\n- 优化点火恢复，全屏地图启动与无障碍权限恢复并行，减少启动等待。\n- 完善空调、净化、双温区、座椅和灯光的实际状态读回，以及车窗停稳、尾门开闭反馈。\n- 优化状态栏红绿灯，编辑显示完整示例，运行按方向显示彩色灯、箭头和独立倒计时，无数据时隐藏。\n- 修复胎压动态设备类型冲突时的错误备用注册。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.48",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.48.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.48/CabinDeck-0.1.48.apk",
+              "size": 27901412
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.46",
+          "title": "CabinDeck 0.1.46",
+          "date": "2026-10-20T16:43:28Z",
+          "notes": "新增“互传”：所有 App 的独立入口，也可加入导航栏。扫码打开手机网页，多文件上传至车机内部存储 `/000`。\n\n新增 GitHub 软件更新：支持检查版本、下载安装包和交给系统安装，核对版本、文件摘要及签名。首次需手动安装此版本，之后可通过软件更新获取后续版本。\n\n快速净化支持再次点击发送关闭指令，车辆自动结束后跟随实际读回更新按钮。空调快捷面板打开期间保持状态刷新。\n\n第三方应用使用完整主屏窗口，原生地图卡片切换时增加过渡保护。\n\nApp 0.1.46（versionCode 47），Core 0.1.35。仅构建并校验安装包与公开下载，未运行测试或进行实车验证。\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.46",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.46.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.46/CabinDeck-0.1.46.apk",
+              "size": 27815872
+            }
+          ]
+        },
+        {
+          "tag": "v0.1.45",
+          "title": "CabinDeck 0.1.45",
+          "date": "2026-10-20T16:34:54Z",
+          "notes": "CabinDeck 0.1.45\n",
+          "url": "https://github.com/cxcboss/CabinDeck-releases/releases/tag/v0.1.45",
+          "assets": [
+            {
+              "name": "CabinDeck-0.1.45.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/CabinDeck-releases/releases/download/v0.1.45/CabinDeck-0.1.45.apk",
+              "size": 27295148
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "glass-orb-android",
+      "repoUrl": "https://github.com/cxcboss/glass-orb-android",
+      "name": "灵动玻璃球",
+      "subtitle": "Android 悬浮玻璃球助手",
+      "category": "移动应用",
+      "description": "具有液态玻璃质感的原生悬浮助手，支持形变回弹、多方向手势与个性化设置。",
+      "color": "#5797cb",
+      "icon": "img/icon-orb.svg",
+      "screenshots": [],
+      "features": [
+        "悬浮交互",
+        "液态玻璃",
+        "手势设置"
+      ],
+      "notice": "公开发行包包含测试签名，请查看版本说明。",
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "Android"
+      ],
+      "releases": [
+        {
+          "tag": "v2.0.29",
+          "title": "灵动玻璃球 2.0.29",
+          "date": "2026-10-31T06:02:25Z",
+          "notes": "## 灵动玻璃球 2.0.29\n\nAndroid 10 / API 29 及以上，要求 GLES 3.0。\n\n- 包名：`com.cxcboss.glassorb`\n- versionCode：39\n- versionName：2.0.29\n- 安装包为 debug 签名测试包，非应用商店发布签名。\n\nSHA-256：`d1b96f3dc4573dcffe60398b6538673f2371ffd89595bef29fd18e04e65fab73`\n\n### 本版变更\n- 设置页按 iOS 26“设置”重做：根列表与应用资料卡、底部玻璃搜索（可搜到每一项设置）、二级页头卡与内联标题、滚动边缘导航栏、圆形玻璃返回键、长按恢复默认值的玻璃菜单、iOS 26 样式确认框。\n- 液态玻璃：Android 13+ 带边缘折射，Android 12 为模糊，更低版本自动降级。\n- 新增“开机自动启动”开关与“开源许可与声明”页。\n- 去掉 Material 库，安装包从约 17.7 MB 降到约 10.4 MB。\n- 修复：最后一次滑杆修改可能未保存、悬浮层创建失败残留状态、多余的前台通知、英文系统下通知为中文等。\n- 性能（帧率不变，仍按 120 Hz 每帧提交）：显示几何缓存、GL 错误检查抽样、模糊路径去掉逐帧分配、设置页玻璃按区域重绘。\n\n设置页已在模拟器上检查；悬浮层的交互、旋转、帧率和不同厂商 ROM 的兼容性请在目标设备上确认。\n",
+          "url": "https://github.com/cxcboss/glass-orb-android/releases/tag/v2.0.29",
+          "assets": [
+            {
+              "name": "glass-orb-android-2.0.29.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/glass-orb-android/releases/download/v2.0.29/glass-orb-android-2.0.29.apk",
+              "size": 10378694
+            }
+          ]
+        },
+        {
+          "tag": "v2.0.11",
+          "title": "灵动玻璃球 2.0.11",
+          "date": "2026-10-15T18:12:18Z",
+          "notes": "## 灵动玻璃球 2.0.11\r\n\r\nAndroid 10 / API 29 及以上，要求 GLES 3.0。\r\n\r\n- 包名：`com.cxcboss.glassorb`\r\n- versionCode：19\r\n- versionName：2.0.11\r\n- 安装包为 debug 签名测试包，非应用商店发布签名。\r\n\r\nSHA-256：`7d5d2543bccc8bdcbfa2d3be56d6033b43f428520c10b90814f6b45eac6f86b2`\r\n\r\n交互、帧率和不同厂商 ROM 的兼容性请在目标设备上确认。",
+          "url": "https://github.com/cxcboss/glass-orb-android/releases/tag/v2.0.11",
+          "assets": [
+            {
+              "name": "glass-orb-android-2.0.11.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/glass-orb-android/releases/download/v2.0.11/glass-orb-android-2.0.11.apk",
+              "size": 17678198
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "video-publish-extension",
+      "repoUrl": "https://github.com/cxcboss/video-publish-extension",
+      "name": "视频发布助手",
+      "subtitle": "Chrome 扩展",
+      "category": "影音创作",
+      "description": "面向创作者的多平台视频发布助手，支持文案生成、定时和批量发布。",
+      "color": "#6d6fe6",
+      "icon": "img/icon-vpe.png",
+      "screenshots": [],
+      "features": [
+        "双平台发布",
+        "定时发布",
+        "断点恢复"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "Chrome"
+      ],
+      "releases": [
+        {
+          "tag": "v2.10.0",
+          "title": "v2.10.0: 安全加固 + SW 状态持久化 + 断点恢复 + 失败重发",
+          "date": "2026-08-12T18:40:24Z",
+          "notes": "## 安全\n\n- **本地服务三层防护**：Host 回环校验（防 DNS rebinding）、Origin 白名单、Sec-Fetch-Site 跨站拦截。修复此前任意网页可枚举并读取用户磁盘视频的漏洞\n- 扩展权限裁剪：删除未使用的 activeTab / scripting / nativeMessaging / webRequest\n- 修复 popup 目录浏览器 HTML 注入\n\n## 稳定性\n\n- **SW 状态持久化**：发布状态写入 chrome.storage.session，定时器改用 chrome.alarms，浏览器回收后台服务后自动恢复流程，消除静默卡死\n- 上传等待按视频大小自适应（上限 180 秒），大视频不再因等待不足填表失败\n- 完成信号统一携带 videoIndex 校验\n- 历史记录写队列防覆盖、上限 5000 条、首页分页\n\n## 新功能\n\n- **断点恢复**：发布中断后一键恢复未完成队列\n- **失败重发**：历史页失败记录一键送回插件队列\n- 队列实时显示重试次数；本地服务端口可配置；平台改版应急选择器覆盖\n\n## 工程质量\n\n- shared/pure.js 共享纯函数 + node:test 测试（20 项）+ CI 测试流水线\n- Mac 打包版本号从 manifest 动态注入\n\n## 升级说明\n\n- 桌面端 App 请重启以加载新版本服务；Chrome 中需在扩展管理页重新加载扩展（开发者模式 → 刷新），使 manifest 变更与新增 shared/pure.js 生效。",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.10.0",
+          "assets": [
+            {
+              "name": "chrome-extension-v2.10.0.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.10.0/chrome-extension-v2.10.0.zip",
+              "size": 66104
+            }
+          ]
+        },
+        {
+          "tag": "v2.9.1",
+          "title": "v2.9.1: 修复发布失败的视频不自动重试",
+          "date": "2026-08-05T06:38:47Z",
+          "notes": "## v2.9.1 更新内容\n\n### 🐛 Bug 修复\n\n- **修复发布失败的视频不自动重试**\n  - 此前内容脚本明确失败（找不到上传入口、无法获取视频文件、填表报错等）会直接跳过，不进入重试流程\n  - 现在安全阶段（未点击发布）的失败会按「超时自动重试」的次数设置自动重试\n  - 已点击发布按钮后的失败/结果未知仍不自动重试（防止重复发布）\n\n### 🔄 升级说明\n\n下载 `chrome-extension-v2.9.1.zip`，解压后直接替换 `chrome-extension` 目录即可，无需其他操作。",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.9.1",
+          "assets": [
+            {
+              "name": "chrome-extension-v2.9.1.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.9.1/chrome-extension-v2.9.1.zip",
+              "size": 60365
+            }
+          ]
+        },
+        {
+          "tag": "v2.8.0",
+          "title": "v2.8.0: 修复定时发布时间叠加问题",
+          "date": "2026-07-24T11:46:06Z",
+          "notes": "## v2.8.0 更新内容\n\n### 🐛 Bug 修复\n\n- **修复定时发布时间叠加问题**（Issue #1）\n  - background.js: 保存 ， 始终从原始时间计算偏移\n  - weixin.js: fallback 函数使用用户设定时间而非当前时间\n  - douyin.js: 使用 background 计算后的定时时间，每个视频间隔40-88分钟\n\n### 📝 技术细节\n\n**问题原因**：\n-  每次调用都覆盖 ，导致后续视频在已偏移基础上继续累加\n- weixin.js 的 fallback 函数始终使用当前时间，忽略用户设定\n- 抖音的定时发布直接使用原始时间，不计算偏移\n\n**修复方案**：\n- 在  中新增  字段保存用户原始设定\n-  优先使用  作为计算基准\n- 抖音和视频号都从 background 获取计算后的定时时间\n\n### 🔄 升级说明\n\n直接替换 chrome-extension 目录即可，无需其他操作。",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.8.0",
+          "assets": [
+            {
+              "name": "chrome-extension-v2.8.0.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.8.0/chrome-extension-v2.8.0.zip",
+              "size": 55308
+            }
+          ]
+        },
+        {
+          "tag": "v2.7.9",
+          "title": "v2.7.9",
+          "date": "2026-07-10T06:58:25Z",
+          "notes": "## v2.7.9 回退到 v2.7.4 稳定版本\n\n回退所有后续改动，恢复到 v2.7.4 代码。",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.7.9",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.7.9/chrome-extension.zip",
+              "size": 51321
+            }
+          ]
+        },
+        {
+          "tag": "v2.7.8",
+          "title": "v2.7.8",
+          "date": "2026-07-10T06:47:07Z",
+          "notes": "## v2.7.8 回退到 v2.7.6 稳定版本\n\n回退 v2.7.7 的改动（改坏了），恢复 v2.7.6 代码。",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.7.8",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.7.8/chrome-extension.zip",
+              "size": 51649
+            }
+          ]
+        },
+        {
+          "tag": "v2.7.6",
+          "title": "v2.7.6",
+          "date": "2026-07-09T21:50:28Z",
+          "notes": "## v2.7.6 彻底修复超时重复发布\n\n### 根因\ncontent script 在视频还没真正发布时就发送 done 信号，导致 background 过早清除超时保护。视频实际发布出去后，超时又触发重试，造成重复发布。\n\n### 修复\n- **抖音**：clickPublish 失败时 throw Error，不再发送 douyinPublishDone\n- **视频号**：完全移除 clickPublish 中的 done 通知，由 background 通过页面跳转到 /post/list 检测真正完成\n\n### 修复后的超时流程\n1. 超时触发 → abort content script → 关闭标签 → 重试（视频未发布时）\n2. 视频发布成功 → done 消息/URL 跳转 → 清除超时（视频已发布时）\n3. 两种状态不会混淆，不会重复发布",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.7.6",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.7.6/chrome-extension.zip",
+              "size": 51651
+            }
+          ]
+        },
+        {
+          "tag": "v2.7.5",
+          "title": "v2.7.5",
+          "date": "2026-07-09T21:48:28Z",
+          "notes": "## v2.7.5 代码审查修复\n\n### 修复清单\n1. 拖拽排序后选中错乱 — 同步更新 this.videos 数组\n2. 视频号完成通知顺序 — 移到点击发布按钮之后，避免虚假完成状态\n3. escapeHtml XSS — 补充单引号转义\n4. 文件读取安全 — 路径白名单 + CORS 限制 + /api/allow-path 注册接口\n5. /update 端点保护 — 仅允许 localhost Origin\n6. 定时时间漂移 — 保存原始基准时间，每次从基准计算\n7. 视频 MIME 类型 — 正确匹配各格式（不再全部返回 video/mp4）",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.7.5",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.7.5/chrome-extension.zip",
+              "size": 51598
+            }
+          ]
+        },
+        {
+          "tag": "v2.7.4",
+          "title": "v2.7.4",
+          "date": "2026-07-09T18:48:07Z",
+          "notes": "## v2.7.4 历史页面仅全部完成时打开 + 视频号图标配色\n\n- 历史页面只在所有视频发布完成后打开一次（_finishCalled 防护标志）\n- 视频号平台图标颜色改为 #E78815",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.7.4",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.7.4/chrome-extension.zip",
+              "size": 51322
+            }
+          ]
+        },
+        {
+          "tag": "v2.7.3",
+          "title": "v2.7.3",
+          "date": "2026-07-09T18:08:50Z",
+          "notes": "## v2.7.3 超时中止机制三重保险\n\n### 问题根因\ncontent script 的长耗时操作（定时发布设置、活动选择等）阻塞事件循环，导致 abort 消息虽然发送但无法被及时处理。\n\n### 修复方案（三重保险）\n1. **storage 变化监听** —  在 storage 标志变化时立即触发，不依赖消息通道\n2. **200ms 定时检查** — 独立的 ，确保任何情况下都能检测中止\n3. **原有消息通道** — 保留作为第一响应通道\n\n### 时序保证\n超时触发 → 设置 storage 标志(0ms) → storage 监听器触发(<50ms) → 定时检查(<200ms) → 300ms 后关闭标签页。content script 有充足时间停止所有操作。",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.7.3",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.7.3/chrome-extension.zip",
+              "size": 51292
+            }
+          ]
+        },
+        {
+          "tag": "v2.7.2",
+          "title": "v2.7.2",
+          "date": "2026-07-09T17:45:40Z",
+          "notes": "## v2.7.2 发布历史页面UI重构 + 失败记录\n\n### 发布历史页面\n- 移除紫色渐变，改用插件统一的白/灰配色，支持暗色模式\n- 所有 emoji 替换为 SVG 图标\n- 使用插件的 CSS 变量（accent 绿色、danger 红色、warn 橙色）\n- 操作按钮改为紧凑的图标按钮\n- 失败状态红色显示并展示错误原因\n- 响应式布局优化\n\n### 后台\n- 发布失败时自动记录失败状态和错误原因\n- 成功记录增加 status 字段",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.7.2",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.7.2/chrome-extension.zip",
+              "size": 50851
+            }
+          ]
+        },
+        {
+          "tag": "v2.7.1",
+          "title": "v2.7.1",
+          "date": "2026-07-09T17:41:32Z",
+          "notes": "## v2.7.1 超时重试逻辑修复 + UI风格统一\n\n### 超时重试修复\n- 超时处理器立即设置 doneLock，消除与完成处理器的竞态条件（之前可能导致重复发布）\n- 增加 currentIndex 校验，防止过期定时器干扰新视频\n- 添加超时启动日志（含毫秒值），便于排查自定义超时是否生效\n- abort 消息 + storage 标志双保险，确保 content script 立即停止\n\n### UI 修复\n- 移除渐变背景，改用插件统一的卡片风格\n- 计时器使用 accent 绿色，与插件主题一致\n- 合并两个时间显示：计时器显示耗时，详情行显示超时设置和重试次数",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.7.1",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.7.1/chrome-extension.zip",
+              "size": 50750
+            }
+          ]
+        },
+        {
+          "tag": "v2.7.0",
+          "title": "v2.7.0",
+          "date": "2026-07-09T17:14:44Z",
+          "notes": "## v2.7.0 超时重试修复 + 发布状态实时显示\n\n### 超时重试修复\n- content script 增加 abort 监听，收到中止信号立即停止所有操作（上传、填表、点发布）\n- background 超时时先发送 abort 消息再关闭标签页，防止重复发布\n- 关键步骤均检查 abort 标志，确保超时后立刻停下\n\n### 发布状态实时显示\n- 新增实时计时器，显示当前已用时和超时设置\n- 状态卡片显示：平台名 + 第几个/共几个 + 耗时 + 超时 + 重试次数\n- 深色渐变背景 + 发光计时器 + 脉冲指示灯动画",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.7.0",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.7.0/chrome-extension.zip",
+              "size": 50848
+            }
+          ]
+        },
+        {
+          "tag": "v2.6.8",
+          "title": "v2.6.8",
+          "date": "2026-07-09T16:41:17Z",
+          "notes": "## 修复 v2.6.8\n\n- 修复超时重试功能：开启自动重试后，content script 未就绪时不再停止整个发布流程\n- 超时后正确触发重试，关闭当前标签页并重新打开新标签页发布",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.6.8",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.6.8/chrome-extension.zip",
+              "size": 54541
+            }
+          ]
+        },
+        {
+          "tag": "v2.6.7",
+          "title": "v2.6.7",
+          "date": "2026-07-05T19:38:38Z",
+          "notes": "## 稳定版 v2.6.7\n\n- 跳过功能暂时隐藏（待彻底修复后重新开放）\n- 其他功能保持稳定",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.6.7",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.6.7/chrome-extension.zip",
+              "size": 53332
+            }
+          ]
+        },
+        {
+          "tag": "v2.6.6",
+          "title": "v2.6.6",
+          "date": "2026-07-05T19:32:37Z",
+          "notes": "## 跳过功能架构重写 v2.6.6\n\n### 核心变更\n- **不再修改数组**：popup 和 background 都不从列表中移除被跳过的视频\n- **popup 端**：写视频名到 storage + 标记状态为 skipped，保持索引不变\n- **background 端**：publishNextVideo 读取 skip 列表，遇到被跳过的视频直接 currentIndex++，跳过不发布\n- 索引永远对齐：popup 的 selectedVideos 和 background 的 publishState.videos 是同一份原始列表\n- 发布完成或停止时自动清除跳过记录\n\n### 原理\n之前的问题是 popup 移除视频后数组变短，但 background 的 currentIndex 没有相应调整，导致索引错位发布错误视频。\n现在两个端都不修改数组，background 只是在循环中跳过被标记的视频名。",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.6.6",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.6.6/chrome-extension.zip",
+              "size": 53298
+            }
+          ]
+        },
+        {
+          "tag": "v2.5.1",
+          "title": "v2.5.1: 插件去掉更新功能",
+          "date": "2026-07-03T21:49:51Z",
+          "notes": "## v2.5.1 更新内容\n\n### Chrome 插件\n- 去掉插件内的更新检测功能（更新由 Mac App 管理）\n- 修复 popup.js 语法错误\n- 版本号从 manifest.json 同步\n\n### Mac App\n- 服务启动按钮：加载动画 + 状态自动切换（启动/停止）\n- 检测更新：加载动画 + 无更新时 toast 提示\n- 更新下载：线性进度条 + 百分比显示\n- 窗口可调节大小，布局自适应\n- 底部 toast 提示（2秒自动消失）\n\n### Windows 版（Flutter）\n- 新增 Flutter 原生 Windows 版本\n- 功能：服务管理 / 环境安装 / 插件管理 / 更新检测\n\n### CI/CD\n- GitHub Actions 自动构建 Mac + Windows 版本",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.5.1",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.5.1/chrome-extension.zip",
+              "size": 54348
+            }
+          ]
+        },
+        {
+          "tag": "v2.5.0",
+          "title": "v2.5.0",
+          "date": "2026-07-03T20:12:04Z",
+          "notes": "插件去掉更新功能，Mac App 修复服务检测和启动",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.5.0",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.5.0/chrome-extension.zip",
+              "size": 54354
+            }
+          ]
+        },
+        {
+          "tag": "v2.3.4",
+          "title": "v2.3.4: 环境自动检测+插件更新",
+          "date": "2026-07-03T11:36:37Z",
+          "notes": "## v2.3.4 更新内容\n\n### App 更新\n- 启动自动检测环境：服务依赖 / 插件是否已安装\n- 安装按钮文字自动切换（安装/重新安装）\n- 插件安装教程默认展开，显示已安装版本号\n- 更新检测：对比已安装插件版本 vs GitHub 最新版本\n- 更新下载后自动覆盖插件目录\n- 无网络时优雅降级提示\n\n### 注意\n本次 Release 仅包含 chrome-extension 插件内容，不含其他文件",
+          "url": "https://github.com/cxcboss/video-publish-extension/releases/tag/v2.3.4",
+          "assets": [
+            {
+              "name": "chrome-extension.zip",
+              "platform": "Chrome",
+              "url": "https://github.com/cxcboss/video-publish-extension/releases/download/v2.3.4/chrome-extension.zip",
+              "size": 54858
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Zipic",
+      "repoUrl": "https://github.com/cxcboss/Zipic",
+      "name": "图缩",
+      "subtitle": "Zipic · 图片压缩",
+      "category": "效率工具",
+      "description": "原生 macOS 批量图片压缩工具，支持调节压缩强度或目标文件大小。",
+      "color": "#ed865d",
+      "icon": "img/icon-zipic.png",
+      "screenshots": [],
+      "features": [
+        "批量压缩",
+        "多种格式",
+        "Apple Silicon"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "macOS"
+      ],
+      "releases": [
+        {
+          "tag": "v1.0.1",
+          "title": "Zipic v1.0.1",
+          "date": "2026-05-07T04:04:50Z",
+          "notes": "更新内容：使用新的应用图标，默认窗口尺寸缩小，中文名调整为“图缩”，并根据系统语言自动切换中英文显示。",
+          "url": "https://github.com/cxcboss/Zipic/releases/tag/v1.0.1",
+          "assets": [
+            {
+              "name": "Zipic-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/Zipic/releases/download/v1.0.1/Zipic-arm64.zip",
+              "size": 1091466
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.0",
+          "title": "Zipic v1.0.0",
+          "date": "2026-05-07T03:31:21Z",
+          "notes": "初始版本：原生 macOS 图片压缩工具，包含源码、图标资源、打包脚本，以及 Apple Silicon 可运行的 Zipic-arm64.zip。",
+          "url": "https://github.com/cxcboss/Zipic/releases/tag/v1.0.0",
+          "assets": [
+            {
+              "name": "Zipic-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/Zipic/releases/download/v1.0.0/Zipic-arm64.zip",
+              "size": 1167355
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "ClipboardTool",
+      "repoUrl": "https://github.com/cxcboss/ClipboardTool",
+      "name": "ClipboardTool",
+      "subtitle": "剪贴板管理工具",
+      "category": "效率工具",
+      "description": "自动记录复制历史，用全局热键快速唤出窗口并一键粘贴。",
+      "color": "#35a0b4",
+      "icon": "img/icon-clipboard.png",
+      "screenshots": [],
+      "features": [
+        "复制历史",
+        "全局热键",
+        "本地存储"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "macOS"
+      ],
+      "releases": [
+        {
+          "tag": "1",
+          "title": "1",
+          "date": "2026-03-22T06:52:19Z",
+          "notes": "",
+          "url": "https://github.com/cxcboss/ClipboardTool/releases/tag/1",
+          "assets": [
+            {
+              "name": "app.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/ClipboardTool/releases/download/1/app.zip",
+              "size": 175844
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "iconsname",
+      "repoUrl": "https://github.com/cxcboss/iconsname",
+      "name": "图标包名提取器",
+      "subtitle": "Android 应用工具",
+      "category": "移动应用",
+      "description": "提取已安装应用的名称和包名，自动分类系统和第三方应用，并导出列表。",
+      "color": "#4fa774",
+      "icon": "img/icon 4.png",
+      "screenshots": [
+        "img/截图 4.png"
+      ],
+      "features": [
+        "包名提取",
+        "分类",
+        "文本导出"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "Android"
+      ],
+      "releases": [
+        {
+          "tag": "1.0",
+          "title": "1.0",
+          "date": "2026-02-12T14:45:25Z",
+          "notes": "",
+          "url": "https://github.com/cxcboss/iconsname/releases/tag/1.0",
+          "assets": [
+            {
+              "name": "default.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/iconsname/releases/download/1.0/default.apk",
+              "size": 5930059
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "OPPOthemetool",
+      "repoUrl": "https://github.com/cxcboss/OPPOthemetool",
+      "name": "OPPO 主题工具",
+      "subtitle": "主题解包与打包",
+      "category": "效率工具",
+      "description": "支持传统 ZIP 与新型 theme-widget 格式的 OPPO 主题文件打包和解包。",
+      "color": "#38a66b",
+      "icon": "img/icon 3.png",
+      "screenshots": [
+        "img/截图 3.png"
+      ],
+      "features": [
+        "主题解包",
+        "主题打包",
+        "拖放操作"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "macOS"
+      ],
+      "releases": [
+        {
+          "tag": "1",
+          "title": "1",
+          "date": "2026-02-01T15:02:57Z",
+          "notes": "**Full Changelog**: https://github.com/cxcboss/OPPOthemetool/commits/1",
+          "url": "https://github.com/cxcboss/OPPOthemetool/releases/tag/1",
+          "assets": [
+            {
+              "name": "OPPO.app.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/OPPOthemetool/releases/download/1/OPPO.app.zip",
+              "size": 104708
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "MacroRecorder",
+      "repoUrl": "https://github.com/cxcboss/MacroRecorder",
+      "name": "行为录制精灵",
+      "subtitle": "MacroRecorder",
+      "category": "效率工具",
+      "description": "录制与回放鼠标动作，自动保存录制内容，支持多种循环播放模式。",
+      "color": "#4378c8",
+      "icon": "img/icon 1.png",
+      "screenshots": [
+        "img/截图 1.png"
+      ],
+      "features": [
+        "鼠标录制",
+        "循环播放",
+        "本地存储"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "macOS"
+      ],
+      "releases": [
+        {
+          "tag": "v1.0.0",
+          "title": "v1.0.0",
+          "date": "2026-01-30T13:01:46Z",
+          "notes": "**Full Changelog**: https://github.com/cxcboss/MacroRecorder/commits/v1.0.0",
+          "url": "https://github.com/cxcboss/MacroRecorder/releases/tag/v1.0.0",
+          "assets": [
+            {
+              "name": "app.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/MacroRecorder/releases/download/v1.0.0/app.zip",
+              "size": 505463
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "motion-sickness-detector",
+      "repoUrl": "https://github.com/cxcboss/motion-sickness-detector",
+      "name": "晕车检测器",
+      "subtitle": "驾驶舒适度检测",
+      "category": "在线工具",
+      "description": "通过手机传感器检测驾驶舒适度，打开网页即可使用。",
+      "color": "#478b88",
+      "icon": "img/icon-motion.svg",
+      "screenshots": [
+        "img/banner-msd.webp"
+      ],
+      "features": [
+        "实时检测",
+        "手机传感器",
+        "免安装"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": "https://onebugmanai.online/",
+      "platforms": [
+        "Web"
+      ],
+      "releases": []
+    }
+  ]
+}
