@@ -35,7 +35,15 @@
     "noticeCabin": "仅安装在明确兼容的设备上。",
     "dateLanguage": "zh-CN",
     "appDetails": "应用详情",
-    "clearSearch": "清除搜索"
+    "clearSearch": "清除搜索",
+    "allApps": "所有应用",
+    "jumpDate": "跳转日期",
+    "months": "时间轴",
+    "platforms": "平台",
+    "appFilter": "筛选应用",
+    "expandLog": "展开日志",
+    "collapseLog": "收起日志",
+    "updated": "更新于"
   },
   "en": {
     "apps": "Apps",
@@ -130,7 +138,15 @@
         "subtitle": "Driving comfort",
         "description": "Uses phone sensors to monitor driving comfort. Opens directly in a browser."
       }
-    }
+    },
+    "allApps": "All apps",
+    "jumpDate": "Jump to date",
+    "months": "Timeline",
+    "platforms": "Platforms",
+    "appFilter": "Filter apps",
+    "expandLog": "Read notes",
+    "collapseLog": "Hide notes",
+    "updated": "Updated"
   },
   "ja": {
     "apps": "アプリ",
@@ -225,7 +241,15 @@
         "subtitle": "乗り心地の測定",
         "description": "スマホのセンサーで乗り心地を測定します。ブラウザーですぐに利用できます。"
       }
-    }
+    },
+    "allApps": "すべてのアプリ",
+    "jumpDate": "日付へ移動",
+    "months": "タイムライン",
+    "platforms": "プラットフォーム",
+    "appFilter": "アプリで絞り込む",
+    "expandLog": "更新内容を見る",
+    "collapseLog": "折りたたむ",
+    "updated": "更新日"
   },
   "ko": {
     "apps": "앱",
@@ -320,7 +344,15 @@
         "subtitle": "주행 편안함 측정",
         "description": "휴대폰 센서로 주행 편안함을 측정하고 브라우저에서 바로 실행합니다."
       }
-    }
+    },
+    "allApps": "모든 앱",
+    "jumpDate": "날짜 이동",
+    "months": "타임라인",
+    "platforms": "플랫폼",
+    "appFilter": "앱 필터",
+    "expandLog": "자세히 보기",
+    "collapseLog": "접기",
+    "updated": "업데이트"
   },
   "fr": {
     "apps": "Apps",
@@ -415,7 +447,15 @@
         "subtitle": "Confort de conduite",
         "description": "Mesure le confort de conduite avec les capteurs du téléphone, directement dans le navigateur."
       }
-    }
+    },
+    "allApps": "Toutes les apps",
+    "jumpDate": "Aller à la date",
+    "months": "Chronologie",
+    "platforms": "Plateformes",
+    "appFilter": "Filtrer les apps",
+    "expandLog": "Voir les notes",
+    "collapseLog": "Masquer",
+    "updated": "Mis à jour"
   },
   "de": {
     "apps": "Apps",
@@ -510,6 +550,14 @@
         "subtitle": "Fahrkomfort",
         "description": "Misst den Fahrkomfort mit Telefonsensoren direkt im Browser."
       }
-    }
+    },
+    "allApps": "Alle Apps",
+    "jumpDate": "Zum Datum",
+    "months": "Zeitachse",
+    "platforms": "Plattformen",
+    "appFilter": "Apps filtern",
+    "expandLog": "Hinweise lesen",
+    "collapseLog": "Ausblenden",
+    "updated": "Aktualisiert"
   }
 }

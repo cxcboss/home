@@ -32,9 +32,20 @@
     <p id="empty" class="empty" hidden data-i18n="noApps">没有找到相关应用</p>
   </section>
   <section id="updatesPage" role="region" aria-labelledby="updatesTab" hidden>
-    <p id="updateCount" class="sr-only" role="status" aria-live="polite"></p>
-    <div id="timeline" class="timeline"></div>
-    <p id="updatesEmpty" class="empty" hidden data-i18n="noUpdates">没有找到相关更新</p>
+    <div class="timeline-layout">
+      <aside class="timeline-aside" aria-label="Timeline">
+        <div class="timeline-tools">
+          <label class="timeline-select"><span class="sr-only" data-i18n="appFilter">筛选应用</span><select id="appFilter"></select><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+          <label class="timeline-select"><span class="sr-only" data-i18n="jumpDate">跳转日期</span><select id="dateJump"></select><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+        </div>
+        <div class="rail-title"><span data-i18n="months">时间轴</span><span id="updateCount" role="status" aria-live="polite"></span></div>
+        <div id="monthRail" class="month-rail"></div>
+      </aside>
+      <div class="timeline-body">
+        <div id="timeline" class="timeline"></div>
+        <p id="updatesEmpty" class="empty" hidden data-i18n="noUpdates">没有找到相关更新</p>
+      </div>
+    </div>
   </section>
 </main>
 <dialog id="detail" aria-labelledby="detailTitle"><div class="detail-inner"><button id="closeDetail" class="close" aria-label="关闭详情">×</button><div id="detailContent"></div></div></dialog>

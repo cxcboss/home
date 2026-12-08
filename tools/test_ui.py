@@ -20,13 +20,14 @@ Object.defineProperty(navigator,'languages',{{value:[{json.dumps(locale)}]}});Ob
  assert page.locator('#appsTab span').inner_text()==localeData['apps']
  assert page.locator('#updatesTab span').inner_text()==localeData['updates']
  assert page.locator('.card').count()==len(catalog)
+ assert page.locator('.card-description').count()==len(catalog)
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
  assert page.locator('.card img').count()==sum(bool(a['icon']) for a in catalog)
  page.wait_for_function("Array.from(document.querySelectorAll('.card img')).every(i=>i.complete&&i.naturalWidth>0)")
  assert not page.locator('footer,#featured,.theme-btn,.card .pill').count()
  assert page.locator('.card').first.evaluate("e=>e.tagName==='BUTTON'")
  if w<=720:
-  assert page.locator('.topbar').evaluate('e=>Math.abs(e.getBoundingClientRect().bottom-innerHeight)<2')
+  assert page.locator('.topbar').evaluate('e=>{const r=e.getBoundingClientRect();return innerHeight-r.bottom>=5&&innerHeight-r.bottom<45&&r.left>5&&r.right<innerWidth-5}')
   page.locator('#searchToggle').click();expect(page.locator('#searchInput')).to_be_visible()
  else:
   assert page.locator('.topbar').evaluate('e=>e.getBoundingClientRect().top===0')
@@ -36,8 +37,8 @@ Object.defineProperty(navigator,'languages',{{value:[{json.dumps(locale)}]}});Ob
  page.locator('#searchInput').fill('no-match-000');expect(page.locator('#empty')).to_be_visible()
  page.locator('#clearSearch').click();expect(page.locator('.card')).to_have_count(len(catalog))
  if w<=720:page.locator('#searchToggle').click()
- page.get_by_role('button',name=localeData['creative'],exact=True).click()
- expect(page.locator('.card')).to_have_count(sum(a['category']=='影音创作' for a in catalog))
+ page.get_by_role('button',name='Windows',exact=True).click()
+ expect(page.locator('.card')).to_have_count(sum('Windows' in a['platforms'] for a in catalog))
  page.get_by_role('button',name=localeData['all'],exact=True).click()
  name=localeData.get('appMeta',{}).get('antcut',{}).get('name','剪辑蚁')
  page.locator('.card').filter(has_text=name).first.click()
@@ -56,8 +57,17 @@ Object.defineProperty(navigator,'languages',{{value:[{json.dumps(locale)}]}});Ob
  page.locator('#updatesTab').click();expect(page.locator('#updatesPage')).to_be_visible()
  assert not page.locator('#appsPage').is_visible()
  expect(page.locator('.release-event')).to_have_count(num_versions)
- assert page.locator('.release-event .notes').count()==num_versions
- assert page.locator('.release-event').first.locator('.notes').inner_text()
+ assert page.locator('.release-event .event-preview').count()==num_versions
+ assert page.locator('#monthRail .month-chip').count()>1
+ first=page.locator('.release-event').first
+ first.locator('summary').click();expect(first.locator('.notes')).to_be_visible()
+ assert first.locator('.notes').inner_text()
+ first.locator('summary').click()
+ page.locator('#appFilter').select_option('antcut');expect(page.locator('.release-event')).to_have_count(len(next(a['releases'] for a in catalog if a['repo']=='antcut')))
+ opts=page.locator('#dateJump option').all()
+ assert len(opts)>1
+ target=opts[-1].get_attribute('value');page.locator('#dateJump').select_option(target);expect(page.locator('#'+target)).to_have_class('day-group date-focus')
+ page.locator('#appFilter').select_option('');expect(page.locator('.release-event')).to_have_count(num_versions)
  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
  page.screenshot(path=f'/tmp/cxc-final-timeline-{w}-{lang}.png')
  if w<=720:page.locator('#searchToggle').click()
