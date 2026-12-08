@@ -1,10 +1,10 @@
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
-import json,os
+import json,os,subprocess
 root=Path(__file__).resolve().parents[1]
-catalog=json.loads((root/'data/catalog.json').read_text())['apps']
-i18n=json.loads((root/'data/i18n.json').read_text())
 base=os.getenv('APP_CENTER_URL','http://127.0.0.1:8765/')
+catalog=json.loads(subprocess.check_output(['curl','-fsSL','--max-time','15',base.rstrip('/')+'/data/catalog.json']))['apps']
+i18n=json.loads((root/'data/i18n.json').read_text())
 num_versions=sum(len(a['releases']) for a in catalog)
 def test_ui(browser,w,h,scheme,locale,platform,arch):
  page=browser.new_page(viewport={'width':w,'height':h},color_scheme=scheme,device_scale_factor=1,locale=locale)
