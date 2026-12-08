@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -32,6 +33,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] &&
              curl -fsSL --retry 1 --max-time 15 https://cxcboss.github.io/home/data/catalog.json -o /tmp/live-catalog.json &&
+             curl -fsSL --retry 1 --max-time 15 https://cxcboss.github.io/home/data/build.json -o /tmp/live-build.json &&
+             python3 -c 'import json,os; assert json.load(open("/tmp/live-build.json"))["commit"] == os.environ["GITHUB_SHA"]' &&
              cmp -s data/catalog.json /tmp/live-catalog.json; then
             echo "deploy=false" >> "$GITHUB_OUTPUT"
             echo "Catalog is already current."
@@ -46,11 +49,24 @@ jobs:
           mkdir _site
           cp index.html styles.css script.js .nojekyll _site/
           cp -r data img _site/
+          printf '{"commit":"%s"}\n' "$GITHUB_SHA" > _site/data/build.json
       - uses: actions/upload-pages-artifact@v3
         if: steps.catalog_status.outputs.deploy == 'true'
         with:
           path: _site
           retention-days: 1
+      - name: Wait for Pages artifact metadata
+        if: steps.catalog_status.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for attempt in $(seq 1 15); do
+            count=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' || true)
+            if [ "$count" = "1" ]; then exit 0; fi
+            sleep 2
+          done
+          echo "Pages artifact metadata did not become visible." >&2
+          exit 1
       - name: Deploy GitHub Pages
         if: steps.catalog_status.outputs.deploy == 'true'
         id: deployment
