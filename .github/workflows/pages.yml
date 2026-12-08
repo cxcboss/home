@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 * * * *'
+    - cron: '23,53 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,16 +27,31 @@ jobs:
         run: python3 tools/sync_catalog.py
       - name: Test catalog
         run: python3 tools/test_catalog.py
+      - name: Compare live catalog
+        id: catalog_status
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] &&
+             curl -fsSL --retry 1 --max-time 15 https://cxcboss.github.io/home/data/catalog.json -o /tmp/live-catalog.json &&
+             cmp -s data/catalog.json /tmp/live-catalog.json; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Catalog is already current."
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/configure-pages@v5
+        if: steps.catalog_status.outputs.deploy == 'true'
       - name: Prepare static site
+        if: steps.catalog_status.outputs.deploy == 'true'
         run: |
           mkdir _site
           cp index.html styles.css script.js .nojekyll _site/
           cp -r data img _site/
       - uses: actions/upload-pages-artifact@v3
+        if: steps.catalog_status.outputs.deploy == 'true'
         with:
           path: _site
           retention-days: 1
       - name: Deploy GitHub Pages
+        if: steps.catalog_status.outputs.deploy == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
