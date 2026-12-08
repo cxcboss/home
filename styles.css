@@ -175,3 +175,25 @@ dialog[open]{animation:detail-enter .2s cubic-bezier(.2,.75,.3,1)}
  .month-group,.day-group{scroll-margin-top:130px}
  body.search-open .month-group,body.search-open .day-group{scroll-margin-top:196px}
 }
+
+/* Mobile search belongs to its content view, leaving three floating destinations. */
+.mobile-search-button,.mobile-search-field{display:none}
+@media(max-width:720px){
+ .topbar{width:min(300px,calc(100% - 30px));left:50%;right:auto;transform:translateX(-50%)}
+ .nav.wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .nav-search-wrap{display:none}
+ main.wrap,body.search-open main.wrap{padding-top:16px}
+ .toolbar{flex-direction:row;align-items:center;gap:8px;margin-bottom:14px}
+ .filters{flex:1;min-width:0}
+ .mobile-search-button{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+ .mobile-search-button svg{width:20px;height:20px}.mobile-search-button[aria-expanded=true]{color:var(--blue);background:var(--soft)}
+ .mobile-search-field:not([hidden]){display:flex;width:100%;height:40px;max-width:none;margin:0 0 13px;animation:mobile-search-enter .16s ease-out}
+ .mobile-search-field .mobile-clear{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--sub);font-size:20px;line-height:1;flex:0 0 auto}
+ .mobile-search-field input::-webkit-search-cancel-button{display:none}
+ .timeline-tools{align-items:center;gap:7px}
+ .timeline-tools .mobile-search-button{width:38px;height:38px}
+ .timeline-aside,body.search-open .timeline-aside{top:0}
+ body.search-open .month-group,body.search-open .day-group{scroll-margin-top:184px}
+}
+@keyframes mobile-search-enter{from{opacity:.2;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.mobile-search-field:not([hidden]){animation:none}}

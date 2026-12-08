@@ -18,7 +18,6 @@
   <button class="nav-item" id="appsTab" data-page="apps" aria-current="page" aria-controls="appsPage"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span data-i18n="apps">应用</span></button>
   <button class="nav-item" id="updatesTab" data-page="updates" aria-controls="updatesPage"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7h4M3.5 12h4M3.5 17h4M10 7h10.5M10 12h10.5M10 17h10.5"/></svg><span data-i18n="updates">更新</span></button>
   <div class="nav-search-wrap">
-    <button class="nav-item mobile-search" id="searchToggle" aria-expanded="false" aria-controls="searchField"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><span data-i18n="search">搜索</span></button>
     <label class="search" id="searchField"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="搜索应用" autocomplete="off" enterkeyhint="search"><button id="clearSearch" type="button" aria-label="清除搜索" hidden>×</button></label>
   </div>
   <a class="nav-item github" href="https://github.com/cxcboss" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 4v-3.3c0-.9-.3-1.5-.8-2 2.6-.3 5.3-1.3 5.3-5.8a4.5 4.5 0 0 0-1.2-3.2 4.3 4.3 0 0 0-.1-3.2s-1 0-3.3 1.2a12.1 12.1 0 0 0-6 0C6.6 3.5 5.6 3.5 5.6 3.5a4.2 4.2 0 0 0-.1 3.2A4.5 4.5 0 0 0 4.3 10c0 4.5 2.7 5.5 5.3 5.8-.5.5-.8 1.1-.8 2V21"/></svg><span>GitHub</span></a>
@@ -26,7 +25,7 @@
 </header>
 <main class="wrap">
   <section id="appsPage" role="region" aria-labelledby="appsTab">
-    <div class="toolbar"><div class="filters" id="filters" aria-label="Categories"></div></div>
+    <div class="toolbar"><div class="filters" id="filters" aria-label="Categories"></div><button class="mobile-search-button" id="appSearchToggle" aria-label="搜索" aria-expanded="false" aria-controls="appSearchField"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></div><label class="search mobile-search-field" id="appSearchField" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="appSearchInput" type="search" autocomplete="off" enterkeyhint="search"><button type="button" class="mobile-clear" aria-label="清除搜索" hidden>×</button></label>
     <p id="appsCount" class="sr-only" role="status" aria-live="polite"></p>
     <div id="appGrid" class="grid"></div>
     <p id="empty" class="empty" hidden data-i18n="noApps">没有找到相关应用</p>
@@ -37,7 +36,8 @@
         <div class="timeline-tools">
           <label class="timeline-select"><span class="sr-only" data-i18n="appFilter">筛选应用</span><select id="appFilter"></select><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
           <label class="timeline-select"><span class="sr-only" data-i18n="jumpDate">跳转日期</span><select id="dateJump"></select><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
-        </div>
+          <button class="mobile-search-button" id="updateSearchToggle" aria-label="搜索" aria-expanded="false" aria-controls="updateSearchField"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+        </div><label class="search mobile-search-field" id="updateSearchField" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="updateSearchInput" type="search" autocomplete="off" enterkeyhint="search"><button type="button" class="mobile-clear" aria-label="清除搜索" hidden>×</button></label>
         <div class="rail-title"><span data-i18n="months">时间轴</span><span id="updateCount" role="status" aria-live="polite"></span></div>
         <div id="monthRail" class="month-rail"></div>
       </aside>
