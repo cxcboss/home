@@ -1,13 +1,197 @@
 {
-  "AntBot-releases":{"name":"搬运蚁","subtitle":"AntBot · 视频自动化工作台","category":"影音创作","description":"把素材下载、剪辑、字幕、配音与多平台发布整合到一个工作台。","icon":"img/icon-antbot.svg","color":"#7554ca","platforms":["macOS","Windows"],"features":["AI 字幕","自动剪辑","批量任务","手机远程操作"]},
-  "antcut":{"name":"剪辑蚁","subtitle":"AntCut · AI 视频剪辑工作台","category":"影音创作","description":"让 AI 与你共同剪辑。自动处理素材、字幕、音轨和节奏，并可接着在时间线上精细调整。","icon":"img/icon-antcut.png","color":"#6758cc","platforms":["macOS","Windows"],"features":["AI 对话剪辑","时间线","字幕识别","本地音频处理"],"featured":true},
-  "video-publish-extension":{"name":"视频发布助手","subtitle":"Chrome 扩展","category":"影音创作","description":"面向创作者的多平台视频发布助手，支持文案生成、定时和批量发布。","icon":"img/icon-vpe.png","color":"#6d6fe6","platforms":["Chrome"],"features":["双平台发布","定时发布","断点恢复"]},
-  "MacroRecorder":{"name":"行为录制精灵","subtitle":"MacroRecorder","category":"效率工具","description":"录制与回放鼠标动作，自动保存录制内容，支持多种循环播放模式。","icon":"img/icon 1.png","screenshots":["img/截图 1.png"],"color":"#4378c8","platforms":["macOS"],"features":["鼠标录制","循环播放","本地存储"]},
-  "ClipboardTool":{"name":"ClipboardTool","subtitle":"剪贴板管理工具","category":"效率工具","description":"自动记录复制历史，用全局热键快速唤出窗口并一键粘贴。","icon":"img/icon-clipboard.png","color":"#35a0b4","platforms":["macOS"],"features":["复制历史","全局热键","本地存储"]},
-  "Zipic":{"name":"图缩","subtitle":"Zipic · 图片压缩","category":"效率工具","description":"原生 macOS 批量图片压缩工具，支持调节压缩强度或目标文件大小。","icon":"img/icon-zipic.png","color":"#ed865d","platforms":["macOS"],"features":["批量压缩","多种格式","Apple Silicon"]},
-  "OPPOthemetool":{"name":"OPPO 主题工具","subtitle":"主题解包与打包","category":"效率工具","description":"支持传统 ZIP 与新型 theme-widget 格式的 OPPO 主题文件打包和解包。","icon":"img/icon 3.png","screenshots":["img/截图 3.png"],"color":"#38a66b","platforms":["macOS"],"features":["主题解包","主题打包","拖放操作"]},
-  "iconsname":{"name":"图标包名提取器","subtitle":"Android 应用工具","category":"移动应用","description":"提取已安装应用的名称和包名，自动分类系统和第三方应用，并导出列表。","icon":"img/icon 4.png","screenshots":["img/截图 4.png"],"color":"#4fa774","platforms":["Android"],"features":["包名提取","分类","文本导出"]},
-  "glass-orb-android":{"name":"灵动玻璃球","subtitle":"Android 悬浮玻璃球助手","category":"移动应用","description":"具有液态玻璃质感的原生悬浮助手，支持形变回弹、多方向手势与个性化设置。","icon":"img/icon-orb.svg","color":"#5797cb","platforms":["Android"],"features":["悬浮交互","液态玻璃","手势设置"],"notice":"公开发行包包含测试签名，请查看版本说明。"},
-  "CabinDeck-releases":{"name":"我迪桌面","subtitle":"CabinDeck · 车机桌面","category":"移动应用","description":"面向兼容车机的桌面应用，提供日常界面与版本更新。请先查看适配及安装说明。","icon":"img/icon-cabin.svg","color":"#367a91","platforms":["Android"],"features":["车机桌面","版本更新"],"notice":"仅安装在明确兼容的设备上。"},
-  "motion-sickness-detector":{"name":"晕车检测器","subtitle":"驾驶舒适度检测","category":"在线工具","description":"通过手机传感器检测驾驶舒适度，打开网页即可使用。","icon":"img/icon-motion.svg","screenshots":["img/banner-msd.webp"],"color":"#478b88","platforms":["Web"],"features":["实时检测","手机传感器","免安装"],"webUrl":"https://onebugmanai.online/"}
+  "AntBot-releases": {
+    "name": "搬运蚁",
+    "subtitle": "AntBot · 视频自动化工作台",
+    "category": "影音创作",
+    "description": "把素材下载、剪辑、字幕、配音与多平台发布整合到一个工作台。",
+    "icon": "img/apps/antbot.png",
+    "color": "#7554ca",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "features": [
+      "AI 字幕",
+      "自动剪辑",
+      "批量任务",
+      "手机远程操作"
+    ]
+  },
+  "antcut": {
+    "name": "剪辑蚁",
+    "subtitle": "AntCut · AI 视频剪辑工作台",
+    "category": "影音创作",
+    "description": "让 AI 与你共同剪辑。自动处理素材、字幕、音轨和节奏，并可接着在时间线上精细调整。",
+    "icon": "img/apps/antcut.png",
+    "color": "#6758cc",
+    "platforms": [
+      "macOS",
+      "Windows"
+    ],
+    "features": [
+      "AI 对话剪辑",
+      "时间线",
+      "字幕识别",
+      "本地音频处理"
+    ],
+    "featured": true
+  },
+  "video-publish-extension": {
+    "name": "视频发布助手",
+    "subtitle": "Chrome 扩展",
+    "category": "影音创作",
+    "description": "面向创作者的多平台视频发布助手，支持文案生成、定时和批量发布。",
+    "icon": "img/apps/vpe.png",
+    "color": "#6d6fe6",
+    "platforms": [
+      "Chrome"
+    ],
+    "features": [
+      "双平台发布",
+      "定时发布",
+      "断点恢复"
+    ]
+  },
+  "MacroRecorder": {
+    "name": "行为录制精灵",
+    "subtitle": "MacroRecorder",
+    "category": "效率工具",
+    "description": "录制与回放鼠标动作，自动保存录制内容，支持多种循环播放模式。",
+    "icon": "img/apps/macro.png",
+    "screenshots": [
+      "img/截图 1.png"
+    ],
+    "color": "#4378c8",
+    "platforms": [
+      "macOS"
+    ],
+    "features": [
+      "鼠标录制",
+      "循环播放",
+      "本地存储"
+    ]
+  },
+  "ClipboardTool": {
+    "name": "ClipboardTool",
+    "subtitle": "剪贴板管理工具",
+    "category": "效率工具",
+    "description": "自动记录复制历史，用全局热键快速唤出窗口并一键粘贴。",
+    "icon": "img/apps/clipboard.png",
+    "color": "#35a0b4",
+    "platforms": [
+      "macOS"
+    ],
+    "features": [
+      "复制历史",
+      "全局热键",
+      "本地存储"
+    ]
+  },
+  "Zipic": {
+    "name": "图缩",
+    "subtitle": "Zipic · 图片压缩",
+    "category": "效率工具",
+    "description": "原生 macOS 批量图片压缩工具，支持调节压缩强度或目标文件大小。",
+    "icon": "img/apps/zipic.png",
+    "color": "#ed865d",
+    "platforms": [
+      "macOS"
+    ],
+    "features": [
+      "批量压缩",
+      "多种格式",
+      "Apple Silicon"
+    ]
+  },
+  "OPPOthemetool": {
+    "name": "OPPO 主题工具",
+    "subtitle": "主题解包与打包",
+    "category": "效率工具",
+    "description": "支持传统 ZIP 与新型 theme-widget 格式的 OPPO 主题文件打包和解包。",
+    "icon": "img/apps/oppo.png",
+    "screenshots": [
+      "img/截图 3.png"
+    ],
+    "color": "#38a66b",
+    "platforms": [
+      "macOS"
+    ],
+    "features": [
+      "主题解包",
+      "主题打包",
+      "拖放操作"
+    ]
+  },
+  "iconsname": {
+    "name": "图标包名提取器",
+    "subtitle": "Android 应用工具",
+    "category": "移动应用",
+    "description": "提取已安装应用的名称和包名，自动分类系统和第三方应用，并导出列表。",
+    "icon": "img/apps/iconsname.png",
+    "screenshots": [
+      "img/截图 4.png"
+    ],
+    "color": "#4fa774",
+    "platforms": [
+      "Android"
+    ],
+    "features": [
+      "包名提取",
+      "分类",
+      "文本导出"
+    ]
+  },
+  "glass-orb-android": {
+    "name": "灵动玻璃球",
+    "subtitle": "Android 悬浮玻璃球助手",
+    "category": "移动应用",
+    "description": "具有液态玻璃质感的原生悬浮助手，支持形变回弹、多方向手势与个性化设置。",
+    "icon": "img/apps/orb.png",
+    "color": "#5797cb",
+    "platforms": [
+      "Android"
+    ],
+    "features": [
+      "悬浮交互",
+      "液态玻璃",
+      "手势设置"
+    ],
+    "notice": "公开发行包包含测试签名，请查看版本说明。"
+  },
+  "CabinDeck-releases": {
+    "name": "我迪桌面",
+    "subtitle": "CabinDeck · 车机桌面",
+    "category": "移动应用",
+    "description": "面向兼容车机的桌面应用，提供日常界面与版本更新。请先查看适配及安装说明。",
+    "icon": "img/apps/cabin.svg",
+    "color": "#367a91",
+    "platforms": [
+      "Android"
+    ],
+    "features": [
+      "车机桌面",
+      "版本更新"
+    ],
+    "notice": "仅安装在明确兼容的设备上。"
+  },
+  "motion-sickness-detector": {
+    "name": "晕车检测器",
+    "subtitle": "驾驶舒适度检测",
+    "category": "在线工具",
+    "description": "通过手机传感器检测驾驶舒适度，打开网页即可使用。",
+    "icon": "img/apps/motion.svg",
+    "screenshots": [
+      "img/banner-msd.webp"
+    ],
+    "color": "#478b88",
+    "platforms": [
+      "Web"
+    ],
+    "features": [
+      "实时检测",
+      "手机传感器",
+      "免安装"
+    ],
+    "webUrl": "https://onebugmanai.online/"
+  }
 }
