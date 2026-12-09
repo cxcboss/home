@@ -43,7 +43,12 @@
     "appFilter": "筛选应用",
     "expandLog": "展开日志",
     "collapseLog": "收起日志",
-    "updated": "更新于"
+    "updated": "更新于",
+    "archMatch": "架构匹配",
+    "archUnknown": "架构待确认",
+    "appleSilicon": "Apple 芯片",
+    "intelChip": "Intel 芯片",
+    "universalBuild": "通用版"
   },
   "en": {
     "apps": "Apps",
@@ -141,7 +146,12 @@
     "appFilter": "Filter apps",
     "expandLog": "Read notes",
     "collapseLog": "Hide notes",
-    "updated": "Updated"
+    "updated": "Updated",
+    "archMatch": "Architecture match",
+    "archUnknown": "CPU unconfirmed",
+    "appleSilicon": "Apple silicon",
+    "intelChip": "Intel",
+    "universalBuild": "Universal"
   },
   "ja": {
     "apps": "アプリ",
@@ -239,7 +249,12 @@
     "appFilter": "アプリで絞り込む",
     "expandLog": "更新内容を見る",
     "collapseLog": "折りたたむ",
-    "updated": "更新日"
+    "updated": "更新日",
+    "archMatch": "アーキテクチャ一致",
+    "archUnknown": "CPU未確認",
+    "appleSilicon": "Appleシリコン",
+    "intelChip": "Intel",
+    "universalBuild": "ユニバーサル"
   },
   "ko": {
     "apps": "앱",
@@ -337,7 +352,12 @@
     "appFilter": "앱 필터",
     "expandLog": "자세히 보기",
     "collapseLog": "접기",
-    "updated": "업데이트"
+    "updated": "업데이트",
+    "archMatch": "아키텍처 일치",
+    "archUnknown": "CPU 미확인",
+    "appleSilicon": "Apple silicon",
+    "intelChip": "Intel",
+    "universalBuild": "유니버설"
   },
   "fr": {
     "apps": "Apps",
@@ -435,7 +455,12 @@
     "appFilter": "Filtrer les apps",
     "expandLog": "Voir les notes",
     "collapseLog": "Masquer",
-    "updated": "Mis à jour"
+    "updated": "Mis à jour",
+    "archMatch": "Architecture adaptée",
+    "archUnknown": "CPU non confirmé",
+    "appleSilicon": "Puce Apple",
+    "intelChip": "Intel",
+    "universalBuild": "Universel"
   },
   "de": {
     "apps": "Apps",
@@ -533,6 +558,11 @@
     "appFilter": "Apps filtern",
     "expandLog": "Hinweise lesen",
     "collapseLog": "Ausblenden",
-    "updated": "Aktualisiert"
+    "updated": "Aktualisiert",
+    "archMatch": "Architektur passend",
+    "archUnknown": "CPU unbestätigt",
+    "appleSilicon": "Apple-Chip",
+    "intelChip": "Intel",
+    "universalBuild": "Universal"
   }
 }
