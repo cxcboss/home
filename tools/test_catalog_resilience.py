@@ -56,6 +56,12 @@ class CatalogResilience(unittest.TestCase):
  def test_new_app_without_installable_asset_ignored(self):
   with patch.object(s,'pages',stub_for([release(assets=[asset('notes.txt')])])):
    self.assertIsNone(s.process(repo()))
+ def test_asset_order_is_independent_of_provider_response(self):
+  files=[asset("tool-win-x64.zip"),asset("tool-macos-arm64.zip")]
+  with patch.object(s,"pages",stub_for([release(assets=files)])):one=s.process(repo())
+  with patch.object(s,"pages",stub_for([release(assets=list(reversed(files)))])):two=s.process(repo())
+  self.assertEqual(one,two)
+  self.assertEqual([x["platform"] for x in one["releases"][0]["assets"]],["Windows","macOS"])
  def test_more_than_100_releases_sorted(self):
   from datetime import datetime,timedelta,timezone
   data=[release(f'qa-{i}',date=(datetime(2025,1,1,tzinfo=timezone.utc)+timedelta(days=i)).isoformat().replace('+00:00','Z')) for i in range(120)]

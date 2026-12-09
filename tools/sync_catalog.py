@@ -49,9 +49,12 @@ def process(repo):
     for r in pages(f"/repos/{OWNER}/{urllib.parse.quote(name,safe='')}/releases?per_page=100"):
         if r.get("draft") or r.get("prerelease") or not r.get("published_at"):continue
         assets=[x for a in r.get("assets",[]) if (x:=installer(a,curated))]
+        # GitHub may return assets in different orders for different credentials.
+        # Canonicalize before comparing public catalogs to avoid needless deployments.
+        assets.sort(key=lambda x: (x["platform"],x["name"].casefold(),x["name"],x["url"],x["size"]))
         if not assets:continue
         versions.append({"tag":r["tag_name"],"title":r.get("name") or r["tag_name"],"date":r["published_at"],"notes":r.get("body") or "", "url":r.get("html_url"),"assets":assets})
-    versions.sort(key=lambda x:x["date"],reverse=True)
+    versions.sort(key=lambda x:(x["date"],x["tag"]),reverse=True)
     if not versions and not meta.get("webUrl"):return None
     # No private repository metadata is ever used/publicized.
     default_icon = {"macOS":"#617a9e","Windows":"#4e7fd0","Android":"#52a878","Chrome":"#c7823f","Linux":"#697286"}
