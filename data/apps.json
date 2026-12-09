@@ -126,18 +126,19 @@
     "name": "图标包名提取器",
     "subtitle": "Android 应用工具",
     "category": "移动应用",
-    "description": "提取已安装应用的名称和包名，自动分类系统和第三方应用，并导出列表。",
+    "description": "搜索当前用户可见的桌面应用名称和包名，分类、复制并导出。",
     "icon": "img/apps/iconsname.png",
     "screenshots": [
-      "img/截图 4.png"
+      "img/screenshots/iconsname/light.png",
+      "img/screenshots/iconsname/dark.png"
     ],
     "color": "#4fa774",
     "platforms": [
       "Android"
     ],
     "features": [
-      "包名提取",
-      "分类",
+      "包名搜索",
+      "分类与复制",
       "文本导出"
     ]
   },

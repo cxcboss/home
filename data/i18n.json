@@ -126,7 +126,7 @@
       "iconsname": {
         "name": "App Package Inspector",
         "subtitle": "Android utility",
-        "description": "List installed apps and package names, classify them, and export a list."
+        "description": "Search visible launcher apps by name or package, classify, copy, and export."
       },
       "glass-orb-android": {
         "name": "Glass Orb",
@@ -229,7 +229,7 @@
       "iconsname": {
         "name": "アプリパッケージ抽出",
         "subtitle": "Android ツール",
-        "description": "インストール済みアプリの名前とパッケージ名を分類・書き出しできます。"
+        "description": "表示可能なランチャーアプリの名前やパッケージを検索・分類・コピー・書き出し。"
       },
       "glass-orb-android": {
         "name": "Glass Orb",
@@ -332,7 +332,7 @@
       "iconsname": {
         "name": "앱 패키지 추출기",
         "subtitle": "Android 도구",
-        "description": "설치된 앱의 이름과 패키지명을 분류하고 목록을 내보냅니다."
+        "description": "표시 가능한 런처 앱의 이름과 패키지명을 검색·분류·복사·내보내기합니다."
       },
       "glass-orb-android": {
         "name": "Glass Orb",
@@ -435,7 +435,7 @@
       "iconsname": {
         "name": "App Package Inspector",
         "subtitle": "Utilitaire Android",
-        "description": "Listez les apps installées et leurs identifiants, classez-les et exportez la liste."
+        "description": "Recherchez les apps visibles du lanceur par nom ou identifiant, classez-les, copiez et exportez."
       },
       "glass-orb-android": {
         "name": "Glass Orb",
@@ -538,7 +538,7 @@
       "iconsname": {
         "name": "App Package Inspector",
         "subtitle": "Android-Werkzeug",
-        "description": "Installierte Apps und Paketnamen auflisten, klassifizieren und exportieren."
+        "description": "Sichtbare Launcher-Apps nach Name oder Paket suchen, klassifizieren, kopieren und exportieren."
       },
       "glass-orb-android": {
         "name": "Glass Orb",

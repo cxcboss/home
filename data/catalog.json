@@ -26,6 +26,69 @@
       ],
       "releases": [
         {
+          "tag": "v0.8.8",
+          "title": "剪辑蚁 0.8.8",
+          "date": "2026-12-09T06:25:58Z",
+          "notes": "## 这次更新\n\n- 加快打开剪辑台、返回项目目录和重新打开项目的速度。历史任务较多时，项目目录能更快显示。\n- 升级后，旧素材在首次需要分析时会重新识别。新结果按原片保存，已识别的区间可跨项目复用，原有草稿和素材可继续使用。\n- 修复 Windows 上用小米 MiMo 按选定风格剪辑时的空方案和验收失败。程序会根据失败原因自动重试，已保存的编辑可以继续使用。\n- 诊断日志补充素材分析区间、采样帧数、模型返回与实际可执行的指令数量，以及失败和重试原因。\n\n## 下载与使用\n\n- Mac 版适用于 Apple 芯片及 macOS 15 或更新版本。下载后解压，打开 `剪辑蚁.app`。应用采用临时签名。\n- Windows 版适用于 Windows 10 1809 或更新版本的 x64 系统。完整解压后运行 `AntCut.exe`。这是无签名便携包。\n- 两个 ZIP 的 SHA-256 校验值见 `SHA256SUMS.txt`。\n\nMac 已验收启动、导入和重开项目。Windows 包在 Windows Server 2022 上完成构建和功能验收，并覆盖了空方案和验收字段缺失两条回归。 [Windows 验收记录](https://github.com/cxcboss/antcut/actions/runs/48238443390)\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.8.8",
+          "assets": [
+            {
+              "name": "AntCut_0.8.8_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.8.8/AntCut_0.8.8_Windows-x64.zip",
+              "size": 752440018
+            },
+            {
+              "name": "AntCut_0.8.8_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.8.8/AntCut_0.8.8_macOS-arm64.zip",
+              "size": 551580402
+            }
+          ]
+        },
+        {
+          "tag": "v0.8.7",
+          "title": "剪辑蚁 0.8.7",
+          "date": "2026-12-08T17:58:26Z",
+          "notes": "## 素材识别\n\n- 同一台电脑、同一资料库里的项目可以共享视频和图片的 AI 识别结果。复制、改名或换目录后，剪辑蚁用原文件的 SHA-256 确认内容。多个项目同时用到同一素材时会等候同一次识别。\n- 剪辑和镜头搜索沿用已有画面描述。已识别的区间直接使用旧结果，新增区间缺少画面证据时只补识别相应时间窗。想更新结果，可在素材卡上点右键，选「重新识别素材内容」。本次识别失败时，已有结果仍可用。\n\n## AI 剪辑和声音\n\n- 重写旁白并生成分行字幕时，新配音继承原旁白的音量。自动混音会保留推子调节，并按峰值预留余量。同一首背景音乐在相同位置和时段再次被选择时，沿用已有片段，避免叠出两层声音。\n- AI 剪辑逐步核对实际写入的配音、字幕和片段。任务重试可重新获得修复次数，暂停或取消会同步更新追加要求的状态。\n- 修复部分原片画面抽取、审片、导出目录和编辑器快捷键问题，补齐 Mac 与 Windows 的模型上下文传递及错误提示。\n\n## 运行环境\n\n- macOS 15 及以上、Apple 芯片。解压后打开「剪辑蚁.app」。使用临时签名，未做 Developer ID 签名或 Apple 公证。\n- Windows x64。解压后打开 AntCut.exe。Windows 构建与自动验收使用 GitHub Actions 的 Windows Server 2022，安装包未做 Authenticode 签名。桌面电脑的显卡、音频设备和驱动表现仍取决于本机环境。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.8.7",
+          "assets": [
+            {
+              "name": "AntCut_0.8.7_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.8.7/AntCut_0.8.7_Windows-x64.zip",
+              "size": 752418480
+            },
+            {
+              "name": "AntCut_0.8.7_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.8.7/AntCut_0.8.7_macOS-arm64.zip",
+              "size": 551556060
+            }
+          ]
+        },
+        {
+          "tag": "v0.8.2",
+          "title": "剪辑蚁 0.8.2",
+          "date": "2026-12-08T09:36:31Z",
+          "notes": "## 编辑与素材\n\n- 打开项目即可用原片剪辑。优先为时间线和正在预览的素材准备代理，重开项目可以复用缓存。历史任务较多时，打开项目、选片、撤销和重做的等待缩短。\n- 素材区可以按图片、视频、音频筛选和搜索。手动导入的录音进入「音频」。识别生成的字幕、合成配音和分离音轨直接进入时间线。\n- 可把转场拖到两个相邻主轨镜头之间，点击接缝标记即可在右侧调类型、时长和自定义运镜。时间线支持框选、多选和批量调属性。\n- 长对话分批读取。消息保存后立即显示，发送失败保留草稿和附件。准备阶段即可叫停，AI 完成编辑后即可接手时间线。\n\n## 剪辑助手与诊断\n\n- 新增卡点草稿、带源时间码的素材搜索、口播文稿剪辑、竖屏构图与成品质检。可在项目内的「剪辑工具」打开。\n- 助手自由选片时会校对原片边界和已启用范围。手动指定的源时间继续严格校验。参考视频字幕的字号和颜色识别也有修正。\n- 诊断日志默认写在本机，每次启动生成一份，自动清理七天以外的历史日志。可从「设置 → 打开日志目录」取得当次文件。\n\n## 下载与兼容性\n\n- Mac 包适用于 Apple 芯片、macOS 15 及以上。解压后打开「剪辑蚁.app」。使用临时签名，未进行 Developer ID 公证。\n- Windows 包适用于 Windows 10 1809 及以上的 x64 系统。请解压整个 ZIP 后运行 AntCut.exe。可执行文件未做 Authenticode 签名。\n- 本版在 Apple 芯片 Mac 本机和 GitHub Actions 的 Windows Server 2022 x64 环境验收。Windows 消费级显卡和音频设备的实际表现取决于驱动。两个平台都能打开既有资料库和草稿。\n- 竖屏构图在 Mac 上结合系统人脸检测和画面运动，在 Windows 上按画面运动估算。两个平台都可以预览后逐镜头确认。\n",
+          "url": "https://github.com/cxcboss/antcut/releases/tag/v0.8.2",
+          "assets": [
+            {
+              "name": "AntCut_0.8.2_Windows-x64.zip",
+              "platform": "Windows",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.8.2/AntCut_0.8.2_Windows-x64.zip",
+              "size": 529819797
+            },
+            {
+              "name": "AntCut_0.8.2_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.8.2/AntCut_0.8.2_macOS-arm64.zip",
+              "size": 321341708
+            }
+          ]
+        },
+        {
           "tag": "v0.7.3",
           "title": "剪辑蚁 0.7.3",
           "date": "2026-12-06T18:51:34Z",
@@ -33,16 +96,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.7.3",
           "assets": [
             {
-              "name": "AntCut_0.7.3_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.3/AntCut_0.7.3_macOS-arm64.zip",
-              "size": 321079905
-            },
-            {
               "name": "AntCut_0.7.3_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.3/AntCut_0.7.3_Windows-x64.zip",
               "size": 529557811
+            },
+            {
+              "name": "AntCut_0.7.3_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.3/AntCut_0.7.3_macOS-arm64.zip",
+              "size": 321079905
             }
           ]
         },
@@ -54,16 +117,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.7.1",
           "assets": [
             {
-              "name": "AntCut_0.7.1_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.1/AntCut_0.7.1_macOS-arm64.zip",
-              "size": 250365035
-            },
-            {
               "name": "AntCut_0.7.1_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.1/AntCut_0.7.1_Windows-x64.zip",
               "size": 498115782
+            },
+            {
+              "name": "AntCut_0.7.1_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.7.1/AntCut_0.7.1_macOS-arm64.zip",
+              "size": 250365035
             }
           ]
         },
@@ -117,16 +180,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.5",
           "assets": [
             {
-              "name": "AntCut_0.6.5_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.5/AntCut_0.6.5_macOS-arm64.zip",
-              "size": 113772283
-            },
-            {
               "name": "AntCut_0.6.5_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.5/AntCut_0.6.5_Windows-x64.zip",
               "size": 331290890
+            },
+            {
+              "name": "AntCut_0.6.5_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.5/AntCut_0.6.5_macOS-arm64.zip",
+              "size": 113772283
             }
           ]
         },
@@ -138,16 +201,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.2",
           "assets": [
             {
-              "name": "AntCut_0.6.2_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.2/AntCut_0.6.2_macOS-arm64.zip",
-              "size": 113625333
-            },
-            {
               "name": "AntCut_0.6.2_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.2/AntCut_0.6.2_Windows-x64.zip",
               "size": 331166779
+            },
+            {
+              "name": "AntCut_0.6.2_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.2/AntCut_0.6.2_macOS-arm64.zip",
+              "size": 113625333
             }
           ]
         },
@@ -159,16 +222,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.1",
           "assets": [
             {
-              "name": "AntCut_0.6.1_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.1/AntCut_0.6.1_macOS-arm64.zip",
-              "size": 113604233
-            },
-            {
               "name": "AntCut_0.6.1_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.1/AntCut_0.6.1_Windows-x64.zip",
               "size": 331152129
+            },
+            {
+              "name": "AntCut_0.6.1_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.1/AntCut_0.6.1_macOS-arm64.zip",
+              "size": 113604233
             }
           ]
         },
@@ -180,16 +243,16 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.6.0",
           "assets": [
             {
-              "name": "AntCut_0.6.0_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.0/AntCut_0.6.0_macOS-arm64.zip",
-              "size": 113603870
-            },
-            {
               "name": "AntCut_0.6.0_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.0/AntCut_0.6.0_Windows-x64.zip",
               "size": 331151655
+            },
+            {
+              "name": "AntCut_0.6.0_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.6.0/AntCut_0.6.0_macOS-arm64.zip",
+              "size": 113603870
             }
           ]
         },
@@ -243,16 +306,204 @@
           "url": "https://github.com/cxcboss/antcut/releases/tag/v0.4.0",
           "assets": [
             {
-              "name": "AntCut_0.4.0_macOS-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/antcut/releases/download/v0.4.0/AntCut_0.4.0_macOS-arm64.zip",
-              "size": 113370402
-            },
-            {
               "name": "AntCut_0.4.0_Windows-x64.zip",
               "platform": "Windows",
               "url": "https://github.com/cxcboss/antcut/releases/download/v0.4.0/AntCut_0.4.0_Windows-x64.zip",
               "size": 151619652
+            },
+            {
+              "name": "AntCut_0.4.0_macOS-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/antcut/releases/download/v0.4.0/AntCut_0.4.0_macOS-arm64.zip",
+              "size": 113370402
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "iconsname",
+      "repoUrl": "https://github.com/cxcboss/iconsname",
+      "name": "图标包名提取器",
+      "subtitle": "Android 应用工具",
+      "category": "移动应用",
+      "description": "搜索当前用户可见的桌面应用名称和包名，分类、复制并导出。",
+      "color": "#4fa774",
+      "icon": "img/apps/iconsname.png",
+      "screenshots": [
+        "img/screenshots/iconsname/light.png",
+        "img/screenshots/iconsname/dark.png"
+      ],
+      "features": [
+        "包名搜索",
+        "分类与复制",
+        "文本导出"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "Android"
+      ],
+      "releases": [
+        {
+          "tag": "v1.1.0",
+          "title": "图标包名提取器 v1.1.0",
+          "date": "2026-12-09T06:37:40Z",
+          "notes": "## v1.1.0\n- 新增应用名称、包名搜索及系统/第三方筛选，支持单项复制、筛选结果导出。\n- 保持既有 TXT 文件格式与授权目录；改进同名、重复入口及导出失败处理。\n- 原生浅色/深色界面，适配屏幕旋转。\n- 取消查询所有应用权限，仅列出当前用户可见的桌面入口。\n\n**系统要求**：Android 8.0+。使用与 1.0 相同的签名证书，发布 APK 非调试模式。\n\n**验证**：14 项单元测试；Android 15 模拟器实际覆盖升级、目录续用和导出验证通过。未完成实体手机或应用商店审核。\n",
+          "url": "https://github.com/cxcboss/iconsname/releases/tag/v1.1.0",
+          "assets": [
+            {
+              "name": "iconsname-v1.1.0.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/iconsname/releases/download/v1.1.0/iconsname-v1.1.0.apk",
+              "size": 685910
+            }
+          ]
+        },
+        {
+          "tag": "1.0",
+          "title": "1.0",
+          "date": "2026-02-12T14:45:25Z",
+          "notes": "",
+          "url": "https://github.com/cxcboss/iconsname/releases/tag/1.0",
+          "assets": [
+            {
+              "name": "default.apk",
+              "platform": "Android",
+              "url": "https://github.com/cxcboss/iconsname/releases/download/1.0/default.apk",
+              "size": 5930059
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "OPPOthemetool",
+      "repoUrl": "https://github.com/cxcboss/OPPOthemetool",
+      "name": "OPPO 主题工具",
+      "subtitle": "主题解包与打包",
+      "category": "效率工具",
+      "description": "支持传统 ZIP 与新型 theme-widget 格式的 OPPO 主题文件打包和解包。",
+      "color": "#38a66b",
+      "icon": "img/apps/oppo.png",
+      "screenshots": [
+        "img/截图 3.png"
+      ],
+      "features": [
+        "主题解包",
+        "主题打包",
+        "拖放操作"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "macOS"
+      ],
+      "releases": [
+        {
+          "tag": "v1.2.0",
+          "title": "OPPO 主题工具 v1.2.0",
+          "date": "2026-12-09T06:37:32Z",
+          "notes": "## v1.2.0\n- 修复主题解包、打包往返时普通资源、锁屏素材丢失的问题。\n- 支持分别编辑和回包多个锁屏组件中的同名素材。\n- 防止重复操作覆盖已有结果，明确显示失败及输出位置。\n- 精简原生拖放和文件选择界面；支持深色模式和窄窗口。\n \n**系统要求**：macOS 12.0+，Python 3（Command Line Tools）；Intel / Apple Silicon 双架构。应用使用 ad-hoc 签名，未经 Apple 公证。\n \n**验证**：15 项源码、11 项安装包回归；原生 Swift 调用链、双架构和签名检查通过。在 Apple Silicon Mac 上完成测试，未在 Intel 实机或 OPPO 手机导入验证。\n",
+          "url": "https://github.com/cxcboss/OPPOthemetool/releases/tag/v1.2.0",
+          "assets": [
+            {
+              "name": "OPPOThemeTool-macos-universal.dmg",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/OPPOthemetool/releases/download/v1.2.0/OPPOThemeTool-macos-universal.dmg",
+              "size": 201544
+            },
+            {
+              "name": "OPPOThemeTool-macos-universal.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/OPPOthemetool/releases/download/v1.2.0/OPPOThemeTool-macos-universal.zip",
+              "size": 163436
+            }
+          ]
+        },
+        {
+          "tag": "1",
+          "title": "1",
+          "date": "2026-02-01T15:02:57Z",
+          "notes": "**Full Changelog**: https://github.com/cxcboss/OPPOthemetool/commits/1",
+          "url": "https://github.com/cxcboss/OPPOthemetool/releases/tag/1",
+          "assets": [
+            {
+              "name": "OPPO.app.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/OPPOthemetool/releases/download/1/OPPO.app.zip",
+              "size": 104708
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "Zipic",
+      "repoUrl": "https://github.com/cxcboss/Zipic",
+      "name": "图缩",
+      "subtitle": "Zipic · 图片压缩",
+      "category": "效率工具",
+      "description": "原生 macOS 批量图片压缩工具，支持调节压缩强度或目标文件大小。",
+      "color": "#ed865d",
+      "icon": "img/apps/zipic.png",
+      "screenshots": [],
+      "features": [
+        "批量压缩",
+        "多种格式",
+        "Apple Silicon"
+      ],
+      "notice": null,
+      "featured": false,
+      "webUrl": null,
+      "platforms": [
+        "macOS"
+      ],
+      "releases": [
+        {
+          "tag": "v1.1.0",
+          "title": "Zipic v1.1.0",
+          "date": "2026-12-09T06:22:25Z",
+          "notes": "## 图缩 v1.1.0\n\n- 默认保留原文件、原格式；同名输出自动避让。覆盖原图须确认，支持会话内还原，并保护外部修改过的文件。\n- 重写批量处理队列：可持续添加图片、停止及重试，设置按批次快照；慢缩略图不阻塞压缩。\n- 修复 EXIF 照片方向、SVG 缩放误改内部图形、透明图片转 JPG 提示、GIF 动画保留，以及目标大小未达标或文件变大的反馈。\n- 纯色紧凑界面，跟随系统深色模式，支持较窄窗口，结果路径可复制。\n- 真实 Mac 回归 27 项测试，以及独立 28 张合成图片批量流程，原文件哈希均不变；发布包架构、签名、资源和 SHA-256 已验证。\n\n**注意：** Apple Silicon（arm64），macOS 14+。实际验证环境为当前 Apple Silicon Mac；未在其他硬件和 macOS 14 实机测试。应用为 ad-hoc 签名，未公证。APNG、动画 WebP 等暂不重新编码，保留原文件并提示；HEIC/TIFF/BMP 使用系统编码器。\n",
+          "url": "https://github.com/cxcboss/Zipic/releases/tag/v1.1.0",
+          "assets": [
+            {
+              "name": "Zipic-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/Zipic/releases/download/v1.1.0/Zipic-arm64.zip",
+              "size": 1163407
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.1",
+          "title": "Zipic v1.0.1",
+          "date": "2026-05-07T04:04:50Z",
+          "notes": "更新内容：使用新的应用图标，默认窗口尺寸缩小，中文名调整为“图缩”，并根据系统语言自动切换中英文显示。",
+          "url": "https://github.com/cxcboss/Zipic/releases/tag/v1.0.1",
+          "assets": [
+            {
+              "name": "Zipic-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/Zipic/releases/download/v1.0.1/Zipic-arm64.zip",
+              "size": 1091466
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.0",
+          "title": "Zipic v1.0.0",
+          "date": "2026-05-07T03:31:21Z",
+          "notes": "初始版本：原生 macOS 图片压缩工具，包含源码、图标资源、打包脚本，以及 Apple Silicon 可运行的 Zipic-arm64.zip。",
+          "url": "https://github.com/cxcboss/Zipic/releases/tag/v1.0.0",
+          "assets": [
+            {
+              "name": "Zipic-arm64.zip",
+              "platform": "macOS",
+              "url": "https://github.com/cxcboss/Zipic/releases/download/v1.0.0/Zipic-arm64.zip",
+              "size": 1167355
             }
           ]
         }
@@ -1787,60 +2038,6 @@
       ]
     },
     {
-      "repo": "Zipic",
-      "repoUrl": "https://github.com/cxcboss/Zipic",
-      "name": "图缩",
-      "subtitle": "Zipic · 图片压缩",
-      "category": "效率工具",
-      "description": "原生 macOS 批量图片压缩工具，支持调节压缩强度或目标文件大小。",
-      "color": "#ed865d",
-      "icon": "img/apps/zipic.png",
-      "screenshots": [],
-      "features": [
-        "批量压缩",
-        "多种格式",
-        "Apple Silicon"
-      ],
-      "notice": null,
-      "featured": false,
-      "webUrl": null,
-      "platforms": [
-        "macOS"
-      ],
-      "releases": [
-        {
-          "tag": "v1.0.1",
-          "title": "Zipic v1.0.1",
-          "date": "2026-05-07T04:04:50Z",
-          "notes": "更新内容：使用新的应用图标，默认窗口尺寸缩小，中文名调整为“图缩”，并根据系统语言自动切换中英文显示。",
-          "url": "https://github.com/cxcboss/Zipic/releases/tag/v1.0.1",
-          "assets": [
-            {
-              "name": "Zipic-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/Zipic/releases/download/v1.0.1/Zipic-arm64.zip",
-              "size": 1091466
-            }
-          ]
-        },
-        {
-          "tag": "v1.0.0",
-          "title": "Zipic v1.0.0",
-          "date": "2026-05-07T03:31:21Z",
-          "notes": "初始版本：原生 macOS 图片压缩工具，包含源码、图标资源、打包脚本，以及 Apple Silicon 可运行的 Zipic-arm64.zip。",
-          "url": "https://github.com/cxcboss/Zipic/releases/tag/v1.0.0",
-          "assets": [
-            {
-              "name": "Zipic-arm64.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/Zipic/releases/download/v1.0.0/Zipic-arm64.zip",
-              "size": 1167355
-            }
-          ]
-        }
-      ]
-    },
-    {
       "repo": "ClipboardTool",
       "repoUrl": "https://github.com/cxcboss/ClipboardTool",
       "name": "ClipboardTool",
@@ -1874,88 +2071,6 @@
               "platform": "macOS",
               "url": "https://github.com/cxcboss/ClipboardTool/releases/download/1/app.zip",
               "size": 175844
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "iconsname",
-      "repoUrl": "https://github.com/cxcboss/iconsname",
-      "name": "图标包名提取器",
-      "subtitle": "Android 应用工具",
-      "category": "移动应用",
-      "description": "提取已安装应用的名称和包名，自动分类系统和第三方应用，并导出列表。",
-      "color": "#4fa774",
-      "icon": "img/apps/iconsname.png",
-      "screenshots": [
-        "img/截图 4.png"
-      ],
-      "features": [
-        "包名提取",
-        "分类",
-        "文本导出"
-      ],
-      "notice": null,
-      "featured": false,
-      "webUrl": null,
-      "platforms": [
-        "Android"
-      ],
-      "releases": [
-        {
-          "tag": "1.0",
-          "title": "1.0",
-          "date": "2026-02-12T14:45:25Z",
-          "notes": "",
-          "url": "https://github.com/cxcboss/iconsname/releases/tag/1.0",
-          "assets": [
-            {
-              "name": "default.apk",
-              "platform": "Android",
-              "url": "https://github.com/cxcboss/iconsname/releases/download/1.0/default.apk",
-              "size": 5930059
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "repo": "OPPOthemetool",
-      "repoUrl": "https://github.com/cxcboss/OPPOthemetool",
-      "name": "OPPO 主题工具",
-      "subtitle": "主题解包与打包",
-      "category": "效率工具",
-      "description": "支持传统 ZIP 与新型 theme-widget 格式的 OPPO 主题文件打包和解包。",
-      "color": "#38a66b",
-      "icon": "img/apps/oppo.png",
-      "screenshots": [
-        "img/截图 3.png"
-      ],
-      "features": [
-        "主题解包",
-        "主题打包",
-        "拖放操作"
-      ],
-      "notice": null,
-      "featured": false,
-      "webUrl": null,
-      "platforms": [
-        "macOS"
-      ],
-      "releases": [
-        {
-          "tag": "1",
-          "title": "1",
-          "date": "2026-02-01T15:02:57Z",
-          "notes": "**Full Changelog**: https://github.com/cxcboss/OPPOthemetool/commits/1",
-          "url": "https://github.com/cxcboss/OPPOthemetool/releases/tag/1",
-          "assets": [
-            {
-              "name": "OPPO.app.zip",
-              "platform": "macOS",
-              "url": "https://github.com/cxcboss/OPPOthemetool/releases/download/1/OPPO.app.zip",
-              "size": 104708
             }
           ]
         }
