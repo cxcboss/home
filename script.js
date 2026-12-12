@@ -19,6 +19,25 @@ function time(v){return tm.format(new Date(v));}
 function dayKey(v){const d=new Date(v);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join("-");}
 function size(v){return v>=1e9?(v/1e9).toFixed(2)+" GB":v>=1e6?(v/1e6).toFixed(v>=1e8?0:1)+" MB":Math.round(v/1024)+" KB";}
 function recent(a){return a.releases[0]||null;}
+const CABIN_REPO="https://github.com/cxcboss/CabinDeck-releases";
+function cabinBuild(app,release){
+ if(app.repoUrl!==CABIN_REPO||release.draft||release.prerelease||!Array.isArray(release.assets))return null;
+ const tag=/^(remote-)?v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/.exec(release.tag);
+ if(!tag||release.url!==CABIN_REPO+"/releases/tag/"+release.tag)return null;
+ const version=tag[2],key=tag[1]?"cabinPhone":"cabinHeadUnit";
+ const name=(tag[1]?"CabinDeck-Remote-":"CabinDeck-")+version+".apk";
+ const asset=release.assets.find(a=>a.platform==="Android"&&a.name===name&&a.url===CABIN_REPO+"/releases/download/"+release.tag+"/"+name);
+ return asset?{asset,version,key}:null;
+}
+function cabinDownloads(app){
+ const latest=new Map();
+ for(const release of app.releases){
+  const build=cabinBuild(app,release),date=Date.parse(release.date);
+  if(build&&Number.isFinite(date)&&(!latest.has(build.key)||date>latest.get(build.key).date))latest.set(build.key,{...build,date});
+ }
+ const verified=["cabinHeadUnit","cabinPhone"].map(key=>latest.get(key)).filter(Boolean);
+ return new Map(verified.map(build=>[build.asset,build]));
+}
 function platformName(){const ua=navigator.userAgent||"",plat=navigator.userAgentData?.platform||navigator.platform||"";if(/HarmonyOS|HMOS/i.test(ua))return "HarmonyOS";if(/Android/i.test(ua+" "+plat))return "Android";if(/iPhone|iPod|iPad/i.test(ua)||(/Mac/i.test(plat)&&navigator.maxTouchPoints>1))return "iOS";if(/Win/i.test(plat+" "+ua))return "Windows";if(/Mac/i.test(plat+" "+ua))return "macOS";if(/Linux/i.test(plat+" "+ua))return "Linux";return null;}
 // Only explicit filename tokens indicate architecture; generic packages stay OS-only.
 function deviceArchitecture(hints){
@@ -97,17 +116,25 @@ function renderFilters(){const available=new Set(state.apps.flatMap(a=>a.platfor
 function card(a){const c=btn("","card",()=>openDetail(a)),r=recent(a),m=meta(a),top=E("span","card-top"),title=E("span","card-heading"),tags=E("span","tags"),bottom=E("span","card-bottom");title.append(E("span","app-title",m.name),E("span","version",r?r.tag:tr("online")));top.append(icon(a),title);a.platforms.forEach(p=>tags.append(E("span","tag",p)));bottom.append(tags);if(r)bottom.append(E("span","card-date",date(r.date)));c.append(top,E("span","card-description",m.description),bottom);c.setAttribute("aria-label",m.name+" · "+tr("appDetails"));return c;}
 function searchable(a){const m=meta(a);return [m.name,m.subtitle,m.description,a.name,a.subtitle,a.repo,a.description,a.category,...a.platforms].join(" ").toLocaleLowerCase();}
 function renderCards(){const q=state.query.toLocaleLowerCase(),apps=state.apps.filter(a=>(state.category==="全部"||a.platforms.includes(state.category))&&(!q||searchable(a).includes(q)));ui.grid.replaceChildren(...apps.map(card));$("#appsCount").textContent=tr("appCount",apps.length);$("#empty").hidden=apps.length>0;state.cardsQuery=state.query;}
-function assetsList(assets){
+function assetsList(assets,cabinRoles=null,compact=false){
  const box=E("div","download-list");
  const priority=a=>recommended(a)?2:["platform","unknown"].includes(downloadFit(a))?1:0;
- const sorted=[...assets].sort((a,b)=>priority(b)-priority(a));
+ const list=Array.isArray(assets)?assets:[];
+ const sorted=cabinRoles?list:[...list].sort((a,b)=>priority(b)-priority(a));
  for(const a of sorted){
-  const row=E("div","download-row"),info=E("div","download-main"),label=E("div","platform-label"),archLabel=packageArchLabel(a);
-  label.append(E("strong","",a.platform+" · "+size(a.size)));
+  const build=cabinRoles?.get(a),row=E("div",build?"download-row cabin-build":"download-row"),info=E("div","download-main"),label=E("div","platform-label"),archLabel=packageArchLabel(a);
+  const role=build?(state.dictionary[build.key]||(build.key==="cabinPhone"?"Android phone":"Car head unit"))+" · "+build.version:null;
+  label.append(E("strong","",role||a.platform+" · "+size(a.size)));
   if(archLabel)label.append(E("span","package-arch",archLabel));
-  info.append(label,E("small","",a.name));
-  row.append(info,link(tr("download"),a.url,"primary"));
-  downloadAssets.set(row,a);refreshDownloadRow(row,a);box.append(row);
+  info.append(label);
+  const buildSize=build&&Number.isFinite(a.size)&&a.size>0?size(a.size):"";
+  if(!compact||buildSize)info.append(E("small","",compact?buildSize:a.name+(buildSize?" · "+buildSize:"")));
+  const action=link(tr("download"),a.url,"primary");
+  if(role)action.setAttribute("aria-label",tr("download")+" · "+role);
+  row.append(info,action);
+  // A generic Android hint can't distinguish a car head unit from a phone.
+  if(!cabinRoles){downloadAssets.set(row,a);refreshDownloadRow(row,a);}
+  box.append(row);
  }
  return box;
 }
@@ -159,7 +186,7 @@ $("#appFilter").addEventListener("change",e=>{state.appFilter=e.target.value;ren
 $("#dateJump").addEventListener("change",e=>{if(e.target.value)goToDate(e.target.value);});
 function section(label,...children){const box=E("section","details-section");box.append(E("h3","",label),...children);return box;}
 function notice(a){return a.repo==="glass-orb-android"?tr("noticeOrb"):a.repo==="CabinDeck-releases"?tr("noticeCabin"):a.notice;}
-function openDetail(a,hash=true){state.open=a;state.previous=document.activeElement;const r=recent(a),head=E("div","detail-header"),title=E("div"),m=meta(a);const h=E("h2","",m.name);h.id="detailTitle";title.append(h,E("div","muted",m.subtitle+" · "+(r?r.tag:tr("online"))));head.append(icon(a),title);const children=[head,E("p","detail-desc",m.description)];if(r){const dl=section(tr("downloads"),assetsList(r.assets));if(notice(a))dl.prepend(E("p","notice",notice(a)));children.push(dl);}if(a.webUrl)children.push(section(tr("onlineUse"),link(tr("onlineUse")+" ↗",a.webUrl,"primary")));if(a.screenshots.length){const gallery=E("div","shot-gallery");a.screenshots.forEach((src,i)=>{const l=link("",src,"");l.target="_blank";l.rel="noopener";const im=E("img");im.src=src;im.alt=m.name+" "+tr("screenshots")+" "+(i+1);im.loading="lazy";l.append(im);gallery.append(l);});children.push(section(tr("screenshots"),gallery));}if(r){children.push(section(tr(state.locale==="zh-CN"?"changelog":"originalNote")+" · "+date(r.date),notes(r.notes),link(tr("releasePage")+" ↗",r.url,"release-link")));const list=E("div","history");for(const v of a.releases){const d=E("details"),summary=E("summary");summary.append(E("span","",v.tag),E("time","",date(v.date)));d.append(summary);d.addEventListener("toggle",()=>{if(d.open&&!d.querySelector(".history-content")){const content=E("div","history-content");content.append(notes(v.notes),assetsList(v.assets),link(tr("releasePage")+" ↗",v.url,"release-link"));d.append(content);}});list.append(d);}children.push(section(tr("historyCount",a.releases.length),list));}children.push(section(tr("project"),link("GitHub ↗",a.repoUrl,"secondary")));ui.content.replaceChildren(...children);if(!ui.detail.open)ui.detail.showModal();ui.detail.scrollTop=0;$("#closeDetail").focus();document.body.style.overflow="hidden";if(hash)history.replaceState(null,"","#app="+encodeURIComponent(a.repo));}
+function openDetail(a,hash=true){state.open=a;state.previous=document.activeElement;const r=recent(a),cabin=a.repo==="CabinDeck-releases",roles=cabin?cabinDownloads(a):null,head=E("div",cabin?"detail-header cabin-header":"detail-header"),title=E("div"),m=meta(a);const h=E("h2","",m.name);h.id="detailTitle";title.append(h,E("div","muted",m.subtitle+(cabin?"":" · "+(r?r.tag:tr("online")))));head.append(icon(a),title);const children=[head,E("p","detail-desc",m.description)];if(r&&(!roles||roles.size)){const dl=section(tr("downloads"),assetsList(roles?[...roles.keys()]:r.assets,roles,!!roles));if(notice(a))dl.prepend(E("p","notice",notice(a)));children.push(dl);}if(a.webUrl)children.push(section(tr("onlineUse"),link(tr("onlineUse")+" ↗",a.webUrl,"primary")));if(a.screenshots.length){const gallery=E("div","shot-gallery");a.screenshots.forEach((src,i)=>{const l=link("",src,"");l.target="_blank";l.rel="noopener";const im=E("img");im.src=src;im.alt=m.name+" "+tr("screenshots")+" "+(i+1);im.loading="lazy";l.append(im);gallery.append(l);});children.push(section(tr("screenshots"),gallery));}if(r){children.push(section(tr(state.locale==="zh-CN"?"changelog":"originalNote")+" · "+date(r.date),notes(r.notes),link(tr("releasePage")+" ↗",r.url,"release-link")));const list=E("div","history");for(const v of a.releases){const d=E("details"),summary=E("summary");summary.append(E("span","",v.tag),E("time","",date(v.date)));d.append(summary);d.addEventListener("toggle",()=>{if(d.open&&!d.querySelector(".history-content")){const content=E("div","history-content");const build=cabin?cabinBuild(a,v):null;const historyRoles=cabin?new Map(build?[[build.asset,build]]:[]):null;content.append(notes(v.notes),assetsList(v.assets,historyRoles),link(tr("releasePage")+" ↗",v.url,"release-link"));d.append(content);}});list.append(d);}children.push(section(tr("historyCount",a.releases.length),list));}children.push(section(tr("project"),link("GitHub ↗",a.repoUrl,"secondary")));ui.content.replaceChildren(...children);if(!ui.detail.open)ui.detail.showModal();ui.detail.scrollTop=0;$("#closeDetail").focus();document.body.style.overflow="hidden";if(hash)history.replaceState(null,"","#app="+encodeURIComponent(a.repo));}
 function closeDetail(){if(ui.detail.open)ui.detail.close();}
 ui.detail.addEventListener("close",()=>{document.body.style.overflow="";if(location.hash.startsWith("#app="))history.replaceState(null,"","#"+state.page);state.open=null;if(state.previous?.isConnected)state.previous.focus();});$("#closeDetail").addEventListener("click",closeDetail);ui.detail.addEventListener("click",e=>{if(e.target===ui.detail){const r=ui.detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail();}});
 function applyHash(){if(location.hash.startsWith("#app=")){let repo;try{repo=decodeURIComponent(location.hash.slice(5));}catch{return;}const a=state.apps.find(x=>x.repo===repo);if(a)openDetail(a,false);}else{if(ui.detail.open)ui.detail.close();selectPage(location.hash==="#updates"?"updates":"apps",false);}}

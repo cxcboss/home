@@ -1,4 +1,4 @@
-:root{color-scheme:light;--bg:#f5f5f7;--surface:#fff;--soft:#f1f1f4;--ink:#1d1d1f;--sub:#6e6e73;--faint:#aaaab0;--line:#dedee4;--blue:#0066cc;--blueSolid:#0071e3;--nav:rgba(245,245,247,.87);--shadow:0 12px 40px rgba(0,0,0,.05);--hero:#e9e6f7}
+:root{color-scheme:light;--bg:#f5f5f7;--surface:#fff;--soft:#f1f1f4;--ink:#1d1d1f;--sub:#6e6e73;--faint:#aaaab0;--line:#dedee4;--blue:#0066cc;--blueSolid:#0071e3;--nav:rgba(245,245,247,.87);--shadow:0 12px 40px rgba(0,0,0,.05);--hero:#e9e6f7;--package-hit:44px;--package-press:100ms cubic-bezier(.2,0,0,1)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101013;--surface:#1c1c21;--soft:#292930;--ink:#f5f5f7;--sub:#a1a1aa;--faint:#76767d;--line:#38383e;--blue:#79b6ff;--blueSolid:#0a73de;--nav:rgba(16,16,19,.86);--shadow:0 10px 32px #0004;--hero:#28243e}}
 
 *{box-sizing:border-box}
@@ -200,3 +200,10 @@ dialog[open]{animation:detail-enter .2s cubic-bezier(.2,.75,.3,1)}
 
 /* Architecture information is secondary; only confirmed matches get the primary download emphasis. */
 .package-arch,.platform-badge,.arch-unknown{font-size:11px;line-height:1.35;color:var(--sub);overflow-wrap:anywhere}.package-arch{font-weight:600;background:var(--surface);border:1px solid var(--line);padding:2px 6px;border-radius:8px}.platform-badge{color:var(--blue)}.arch-unknown{font-weight:500}
+
+/* Verified device roles use the existing download button at a full touch size. */
+.download-row.cabin-build strong{overflow-wrap:anywhere}
+.download-row.cabin-build .primary{min-width:var(--package-hit);min-height:var(--package-hit);flex-shrink:0;cursor:pointer;user-select:none;transition:transform var(--package-press),opacity var(--package-press)}
+.download-row.cabin-build .primary:active{transform:scale(.97);opacity:.85}
+@media(prefers-reduced-motion:reduce){.download-row.cabin-build .primary{transition:none}.download-row.cabin-build .primary:active{transform:none}}
+@media(max-width:340px){.detail-header.cabin-header{padding-right:0}}
