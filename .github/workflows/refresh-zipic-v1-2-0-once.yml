@@ -1,0 +1,39 @@
+name: Trigger one catalog refresh for released Zipic v1.2.0
+on:
+  push:
+    branches: [ops/sync-zipic-v1.2.0-catalog-once]
+permissions: {}
+concurrency:
+  group: home-zipic-v120-catalog-once
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: github.repository == 'cxcboss/home' && github.ref == 'refs/heads/ops/sync-zipic-v1.2.0-catalog-once' && github.actor == 'cxcboss' && !github.event.deleted
+    permissions:
+      actions: write
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Trigger existing approved Pages workflow only if stale
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=cxcboss/home
+          base="repos/$repo"
+          catalog_url="https://cxcboss.github.io/home/data/catalog.json"
+          test "$(gh api "$base/commits/main" --jq .sha)" = 43d66ff684180b95dd5d649972128b976eeac7c9
+          tmp="$(mktemp -d)"
+          curl --silent --show-error --fail --proto '=https' --max-time 18 --retry 1 --retry-all-errors --output "$tmp/public-catalog.json" "$catalog_url?check=$(date +%s)"
+          jq -e '[.apps[]|select((.repo // "" | ascii_downcase) == "zipic")] | length == 1' "$tmp/public-catalog.json" >/dev/null
+          if jq -e '[.apps[]|select((.repo // "" | ascii_downcase) == "zipic") | .releases[] | select(.tag == "v1.2.0")] | length > 0' "$tmp/public-catalog.json" >/dev/null; then
+            echo 'Public catalog already includes Zipic v1.2.0; no dispatch'; exit 0
+          fi
+          for status in queued in_progress; do
+            pending="$(gh api "$base/actions/workflows/pages.yml/runs?branch=main&status=$status&per_page=30" --jq .total_count)"
+            if [ "$pending" != 0 ]; then echo 'Existing main Pages run active; no dispatch'; exit 0; fi
+          done
+          gh workflow run pages.yml --ref main --repo "$repo"
+          echo 'Requested the existing home Pages workflow once on the unchanged main branch.'
