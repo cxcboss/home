@@ -116,21 +116,33 @@ function renderFilters(){const available=new Set(state.apps.flatMap(a=>a.platfor
 function card(a){const c=btn("","card",()=>openDetail(a)),r=recent(a),m=meta(a),top=E("span","card-top"),title=E("span","card-heading"),tags=E("span","tags"),bottom=E("span","card-bottom");title.append(E("span","app-title",m.name),E("span","version",r?r.tag:tr("online")));top.append(icon(a),title);a.platforms.forEach(p=>tags.append(E("span","tag",p)));bottom.append(tags);if(r)bottom.append(E("span","card-date",date(r.date)));c.append(top,E("span","card-description",m.description),bottom);c.setAttribute("aria-label",m.name+" · "+tr("appDetails"));return c;}
 function searchable(a){const m=meta(a);return [m.name,m.subtitle,m.description,a.name,a.subtitle,a.repo,a.description,a.category,...a.platforms].join(" ").toLocaleLowerCase();}
 function renderCards(){const q=state.query.toLocaleLowerCase(),apps=state.apps.filter(a=>(state.category==="全部"||a.platforms.includes(state.category))&&(!q||searchable(a).includes(q)));ui.grid.replaceChildren(...apps.map(card));$("#appsCount").textContent=tr("appCount",apps.length);$("#empty").hidden=apps.length>0;state.cardsQuery=state.query;}
-function assetsList(assets,cabinRoles=null,compact=false){
+function assetsList(assets,cabinRoles=null,compact=false,tag=""){
+ const download=tr("download");
  const box=E("div","download-list");
  const priority=a=>recommended(a)?2:["platform","unknown"].includes(downloadFit(a))?1:0;
  const list=Array.isArray(assets)?assets:[];
  const sorted=cabinRoles?list:[...list].sort((a,b)=>priority(b)-priority(a));
- for(const a of sorted){
-  const build=cabinRoles?.get(a),row=E("div",build?"download-row cabin-build":"download-row"),info=E("div","download-main"),label=E("div","platform-label"),archLabel=packageArchLabel(a);
+ const packages=sorted.map(a=>{
+  const build=cabinRoles?.get(a),archLabel=packageArchLabel(a);
   const role=build?(state.dictionary[build.key]||(build.key==="cabinPhone"?"Android phone":"Car head unit"))+" · "+build.version:null;
+  const filename=String(a.name||""),format=/\.(tar\.(?:gz|bz2|xz|zst)|[a-z][a-z0-9]{1,7})$/i.exec(filename)?.[1].toUpperCase();
+  const name=[download,role||a.platform,archLabel,format||filename,role?null:tag].filter(Boolean).join(" · ");
+  return {a,build,archLabel,role,filename,name};
+ });
+ const names=new Map();
+ for(const {a,name} of packages){
+  if(!names.has(name))names.set(name,new Set());
+  names.get(name).add(a.url);
+ }
+ for(const {a,build,archLabel,role,filename,name} of packages){
+  const row=E("div",build?"download-row cabin-build":"download-row"),info=E("div","download-main"),label=E("div","platform-label");
   label.append(E("strong","",role||a.platform+" · "+size(a.size)));
   if(archLabel)label.append(E("span","package-arch",archLabel));
   info.append(label);
   const buildSize=build&&Number.isFinite(a.size)&&a.size>0?size(a.size):"";
   if(!compact||buildSize)info.append(E("small","",compact?buildSize:a.name+(buildSize?" · "+buildSize:"")));
-  const action=link(tr("download"),a.url,"primary");
-  if(role)action.setAttribute("aria-label",tr("download")+" · "+role);
+  const action=link(download,a.url,"primary");
+  action.setAttribute("aria-label",names.get(name).size>1&&filename?name+" · "+filename:name);
   row.append(info,action);
   // A generic Android hint can't distinguish a car head unit from a phone.
   if(!cabinRoles){downloadAssets.set(row,a);refreshDownloadRow(row,a);}
@@ -186,7 +198,7 @@ $("#appFilter").addEventListener("change",e=>{state.appFilter=e.target.value;ren
 $("#dateJump").addEventListener("change",e=>{if(e.target.value)goToDate(e.target.value);});
 function section(label,...children){const box=E("section","details-section");box.append(E("h3","",label),...children);return box;}
 function notice(a){return a.repo==="glass-orb-android"?tr("noticeOrb"):a.repo==="CabinDeck-releases"?tr("noticeCabin"):a.notice;}
-function openDetail(a,hash=true){state.open=a;state.previous=document.activeElement;const r=recent(a),cabin=a.repo==="CabinDeck-releases",roles=cabin?cabinDownloads(a):null,head=E("div",cabin?"detail-header cabin-header":"detail-header"),title=E("div"),m=meta(a);const h=E("h2","",m.name);h.id="detailTitle";title.append(h,E("div","muted",m.subtitle+(cabin?"":" · "+(r?r.tag:tr("online")))));head.append(icon(a),title);const children=[head,E("p","detail-desc",m.description)];if(r&&(!roles||roles.size)){const dl=section(tr("downloads"),assetsList(roles?[...roles.keys()]:r.assets,roles,!!roles));if(notice(a))dl.prepend(E("p","notice",notice(a)));children.push(dl);}if(a.webUrl)children.push(section(tr("onlineUse"),link(tr("onlineUse")+" ↗",a.webUrl,"primary")));if(a.screenshots.length){const gallery=E("div","shot-gallery");a.screenshots.forEach((src,i)=>{const l=link("",src,"");l.target="_blank";l.rel="noopener";const im=E("img");im.src=src;im.alt=m.name+" "+tr("screenshots")+" "+(i+1);im.loading="lazy";l.append(im);gallery.append(l);});children.push(section(tr("screenshots"),gallery));}if(r){children.push(section(tr(state.locale==="zh-CN"?"changelog":"originalNote")+" · "+date(r.date),notes(r.notes),link(tr("releasePage")+" ↗",r.url,"release-link")));const list=E("div","history");for(const v of a.releases){const d=E("details"),summary=E("summary");summary.append(E("span","",v.tag),E("time","",date(v.date)));d.append(summary);d.addEventListener("toggle",()=>{if(d.open&&!d.querySelector(".history-content")){const content=E("div","history-content");const build=cabin?cabinBuild(a,v):null;const historyRoles=cabin?new Map(build?[[build.asset,build]]:[]):null;content.append(notes(v.notes),assetsList(v.assets,historyRoles),link(tr("releasePage")+" ↗",v.url,"release-link"));d.append(content);}});list.append(d);}children.push(section(tr("historyCount",a.releases.length),list));}children.push(section(tr("project"),link("GitHub ↗",a.repoUrl,"secondary")));ui.content.replaceChildren(...children);if(!ui.detail.open)ui.detail.showModal();ui.detail.scrollTop=0;$("#closeDetail").focus();document.body.style.overflow="hidden";if(hash)history.replaceState(null,"","#app="+encodeURIComponent(a.repo));}
+function openDetail(a,hash=true){state.open=a;state.previous=document.activeElement;const r=recent(a),cabin=a.repo==="CabinDeck-releases",roles=cabin?cabinDownloads(a):null,head=E("div",cabin?"detail-header cabin-header":"detail-header"),title=E("div"),m=meta(a);const h=E("h2","",m.name);h.id="detailTitle";title.append(h,E("div","muted",m.subtitle+(cabin?"":" · "+(r?r.tag:tr("online")))));head.append(icon(a),title);const children=[head,E("p","detail-desc",m.description)];if(r&&(!roles||roles.size)){const dl=section(tr("downloads"),assetsList(roles?[...roles.keys()]:r.assets,roles,!!roles,r.tag));if(notice(a))dl.prepend(E("p","notice",notice(a)));children.push(dl);}if(a.webUrl)children.push(section(tr("onlineUse"),link(tr("onlineUse")+" ↗",a.webUrl,"primary")));if(a.screenshots.length){const gallery=E("div","shot-gallery");a.screenshots.forEach((src,i)=>{const l=link("",src,"");l.target="_blank";l.rel="noopener";const im=E("img");im.src=src;im.alt=m.name+" "+tr("screenshots")+" "+(i+1);im.loading="lazy";l.append(im);gallery.append(l);});children.push(section(tr("screenshots"),gallery));}if(r){children.push(section(tr(state.locale==="zh-CN"?"changelog":"originalNote")+" · "+date(r.date),notes(r.notes),link(tr("releasePage")+" ↗",r.url,"release-link")));const list=E("div","history");for(const v of a.releases){const d=E("details"),summary=E("summary");summary.append(E("span","",v.tag),E("time","",date(v.date)));d.append(summary);d.addEventListener("toggle",()=>{if(d.open&&!d.querySelector(".history-content")){const content=E("div","history-content");const build=cabin?cabinBuild(a,v):null;const historyRoles=cabin?new Map(build?[[build.asset,build]]:[]):null;content.append(notes(v.notes),assetsList(v.assets,historyRoles,false,v.tag),link(tr("releasePage")+" ↗",v.url,"release-link"));d.append(content);}});list.append(d);}children.push(section(tr("historyCount",a.releases.length),list));}children.push(section(tr("project"),link("GitHub ↗",a.repoUrl,"secondary")));ui.content.replaceChildren(...children);if(!ui.detail.open)ui.detail.showModal();ui.detail.scrollTop=0;$("#closeDetail").focus();document.body.style.overflow="hidden";if(hash)history.replaceState(null,"","#app="+encodeURIComponent(a.repo));}
 function closeDetail(){if(ui.detail.open)ui.detail.close();}
 ui.detail.addEventListener("close",()=>{document.body.style.overflow="";if(location.hash.startsWith("#app="))history.replaceState(null,"","#"+state.page);state.open=null;if(state.previous?.isConnected)state.previous.focus();});$("#closeDetail").addEventListener("click",closeDetail);ui.detail.addEventListener("click",e=>{if(e.target===ui.detail){const r=ui.detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail();}});
 function applyHash(){if(location.hash.startsWith("#app=")){let repo;try{repo=decodeURIComponent(location.hash.slice(5));}catch{return;}const a=state.apps.find(x=>x.repo===repo);if(a)openDetail(a,false);}else{if(ui.detail.open)ui.detail.close();selectPage(location.hash==="#updates"?"updates":"apps",false);}}
