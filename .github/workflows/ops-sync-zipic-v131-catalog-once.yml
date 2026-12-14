@@ -1,0 +1,146 @@
+name: Check and refresh the approved Zipic catalog entries once
+on:
+  push:
+    branches: [ops/sync-zipic-v1.3.1-catalog-once]
+permissions: {}
+concurrency:
+  group: home-zipic-v131-catalog-once
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    if: github.repository == 'cxcboss/home' && github.ref == 'refs/heads/ops/sync-zipic-v1.3.1-catalog-once' && github.actor == 'cxcboss' && github.run_attempt == 1 && !github.event.deleted
+    permissions:
+      contents: read
+      actions: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out only the already-approved Pages revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 43d66ff684180b95dd5d649972128b976eeac7c9
+          persist-credentials: false
+      - name: Verify public assets, compare catalog, and dispatch existing workflow once
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=cxcboss/home
+          base="repos/$repo"
+          here=refs/heads/ops/sync-zipic-v1.3.1-catalog-once
+          pinned=43d66ff684180b95dd5d649972128b976eeac7c9
+          catalog=https://cxcboss.github.io/home/data/catalog.json
+          build=https://cxcboss.github.io/home/data/build.json
+          test "$GITHUB_REPOSITORY" = "$repo"
+          test "$GITHUB_REF" = "$here"
+          test "$GITHUB_ACTOR" = cxcboss
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD)" = "$pinned"
+          test "$(gh api "$base/commits/main" --jq .sha)" = "$pinned"
+          gh api "$base" | jq -e '.full_name == "cxcboss/home" and .private == false and .visibility == "public"' >/dev/null
+          gh api "$base/actions/workflows/pages.yml" |
+            jq -e '.path == ".github/workflows/pages.yml" and .state == "active"' >/dev/null
+          gh api repos/cxcboss/Zipic |
+            jq -e '.full_name == "cxcboss/Zipic" and .private == false and .fork == false and .visibility == "public"' >/dev/null
+          runs="$base/actions/workflows/pages.yml/runs"
+          idle() {
+            local state count
+            for state in queued in_progress requested waiting pending; do
+              count="$(gh api "$runs?branch=main&status=$state&per_page=1" --jq '.total_count')"
+              [[ "$count" =~ ^[0-9]+$ ]] || return 2
+              if [ "$count" -ne 0 ]; then printf 'Existing main Pages run (%s); no dispatch.\n' "$state"; return 1; fi
+            done
+          }
+          idle
+          before="$(gh api "$runs?branch=main&per_page=1" --jq '.workflow_runs[0].id')"
+          [[ "$before" =~ ^[0-9]+$ ]]
+          tmp="$(mktemp -d)"
+          read_live() {
+            curl -fsS --proto '=https' --max-time 18 --retry 1 --output "$2" "$1?ops-check=$GITHUB_RUN_ID-$(date +%s%N)"
+          }
+          read_live "$catalog" "$tmp/live.json"
+          read_live "$build" "$tmp/build.json"
+          jq -e --arg source "$pinned" '.commit == $source' "$tmp/build.json" >/dev/null
+          jq -e '.schema == 1 and (.apps | type == "array") and ([.apps[] | select((.repo | ascii_downcase) == "zipic")] | length == 1)' "$tmp/live.json" >/dev/null
+          if jq -e '[.apps[] | select((.repo | ascii_downcase) == "zipic") | .releases[].tag] | (index("v1.3.0") != null and index("v1.3.1") != null)' "$tmp/live.json" >/dev/null; then
+            echo 'Both version entries already present; no dispatch.'
+            exit 0
+          fi
+          for tag in v1.3.0 v1.3.1; do
+            case "$tag" in
+              v1.3.0) bytes=2705915; checksum=7a1bc322485f63737d22a59d960ee7562defa3d8ce3b869313edac33f921e879;;
+              v1.3.1) bytes=3109653; checksum=e7e70a9bc4b943d233479b2e38b62a19de695c97f523b577f6b986d046fce799;;
+            esac
+            url="https://github.com/cxcboss/Zipic/releases"
+            gh api "repos/cxcboss/Zipic/releases/tags/$tag" |
+              jq -e --arg tag "$tag" --arg url "$url" --arg sha "sha256:$checksum" --argjson bytes "$bytes" '
+              .tag_name == $tag and .html_url == ($url + "/tag/" + $tag)
+              and .draft == false and .prerelease == false and (.published_at | type == "string")
+              and (.assets | length == 1)
+              and (.assets[0] | .state == "uploaded" and .name == "Zipic-arm64.zip" and .size == $bytes
+                   and .digest == $sha and .browser_download_url == ($url + "/download/" + $tag + "/Zipic-arm64.zip"))
+              ' > /dev/null
+          done
+          echo "Both stable Zipic archives matched the release links, sizes and digests."
+          python3 tools/sync_catalog.py
+          python3 tools/test_catalog.py
+          git diff --name-only | grep -Fx 'data/catalog.json' >/dev/null
+          python3 - "$tmp/live.json" data/catalog.json <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          approved = {"v1.3.0": 2705915, "v1.3.1": 3109653}
+          link = "https://github.com/cxcboss/Zipic/releases"
+          def demand(ok, note):
+              if not ok: raise SystemExit("No dispatch: " + note)
+          livepath, nextpath = map(Path,sys.argv[1:])
+          old, new = (json.loads(p.read_bytes()) for p in (livepath,nextpath))
+          demand({k:v for k,v in old.items() if k!="apps"}=={k:v for k,v in new.items() if k!="apps"}, "catalog schema or other fields changed")
+          def index(doc):
+              apps=doc["apps"]
+              idx={a["repo"].casefold():a for a in apps}
+              demand(len(apps)==len(idx), "duplicate app key")
+              demand("motion-sickness-detector" not in idx, "excluded app present")
+              return idx
+          a,b=map(index,(old,new))
+          demand(a.keys()==b.keys(), "app set changed outside the two approved releases")
+          prior, candidate = a.pop("zipic"), b.pop("zipic")
+          demand(a==b, "another public application's metadata/releases changed")
+          demand({k:v for k,v in prior.items() if k!="releases"}=={k:v for k,v in candidate.items() if k!="releases"}, "unapproved Zipic metadata change")
+          seen=[r["tag"] for r in prior["releases"]]
+          final=[r["tag"] for r in candidate["releases"]]
+          demand(len(final)==len(set(final)) and len(seen)==len(set(seen)), "ambiguous release tags")
+          missing=set(approved)-set(seen)
+          demand(bool(missing), "nothing new")
+          demand(final[0]=="v1.3.1", "latest card mismatch")
+          demand(set(final)-set(seen)==missing and set(seen).issubset(final), "unexpected release addition/deletion")
+          demand([r for r in candidate["releases"] if r["tag"] not in missing]==prior["releases"], "existing release metadata changed")
+          for release in candidate["releases"]:
+              tag=release["tag"]
+              if tag not in approved:continue
+              expect={"name":"Zipic-arm64.zip","platform":"macOS","url":f"{link}/download/{tag}/Zipic-arm64.zip","size":approved[tag]}
+              demand(release["url"]==f"{link}/tag/{tag}" and release["assets"]==[expect], "published app link or asset mismatch")
+          print("Allowed-only catalog delta:", ",".join(sorted(missing)))
+          print("Live before SHA-256:", hashlib.sha256(livepath.read_bytes()).hexdigest())
+          print("Expected live SHA-256:", hashlib.sha256(nextpath.read_bytes()).hexdigest())
+          PY
+          read_live "$catalog" "$tmp/live-immediately-before.json"
+          cmp "$tmp/live.json" "$tmp/live-immediately-before.json"
+          test "$(gh api "$base/commits/main" --jq .sha)" = "$pinned"
+          idle
+          test "$(gh api "$runs?branch=main&per_page=1" --jq '.workflow_runs[0].id')" = "$before"
+          mark="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          echo "Dispatching the existing Pages workflow once, from unchanged main."
+          gh api --method POST "$base/actions/workflows/pages.yml/dispatches" -f ref=main --include > "$tmp/dispatch-receipt"
+          grep -E '^HTTP' "$tmp/dispatch-receipt"
+          grep -Ei '^x-github-request-id:' "$tmp/dispatch-receipt" || :
+          for attempt in $(seq 1 8); do
+            gid="$(gh api "$runs?branch=main&event=workflow_dispatch&per_page=10" |
+              jq -r --arg pin "$pinned" --arg since "$mark" --argjson before "$before" '[.workflow_runs[] | select(.head_sha == $pin and .id != $before and .created_at >= $since and .actor.login == "github-actions[bot]")] | if length == 1 then .[0].id else "" end')"
+            if [[ "$gid" =~ ^[0-9]+$ ]]; then
+              echo "Downstream Pages run: https://github.com/cxcboss/home/actions/runs/$gid"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo 'Dispatch accepted; a unique downstream run is not yet visible. Do not dispatch again.'
