@@ -13,6 +13,6 @@
 
 未经确认不得将私有软件或第三方文件分发。正式版本的更新日志以原 Release 为准，其他语言页面明确标记原文，避免自动翻译误改原文。
 
-## VideoDock 视频下载台
+## 视频下载器
 
-导航的“视频下载”直达 [VideoDock](https://cxcboss.github.io/home/data/video-downloader/)。前端镜像位于 `data/video-downloader/`，由现有 Pages workflow 一起部署；本机引擎、测试和项目文档维护于 [youtube-downloader](https://github.com/cxcboss/youtube-downloader)。更新下载工具时同步复制该仓库 `public/` 的页面资源到此目录即可。GitHub Pages 不执行解析后端；应用中心不改变已有正式发行包的自动收录与下载地址。
+导航的“视频下载”直达 [视频下载器](https://cxcboss.github.io/home/data/video-downloader/)。前端镜像位于 `data/video-downloader/`，由现有 Pages workflow 一起部署；原项目的下载服务、测试和文档维护于 [youtube-downloader](https://github.com/cxcboss/youtube-downloader)。更新下载工具时同步复制该仓库 `public/` 的页面资源到此目录即可。GitHub Pages 不执行解析后端；应用中心不改变已有正式发行包的自动收录与下载地址。
