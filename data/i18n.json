@@ -50,7 +50,8 @@
     "archUnknown": "架构待确认",
     "appleSilicon": "Apple 芯片",
     "intelChip": "Intel 芯片",
-    "universalBuild": "通用版"
+    "universalBuild": "通用版",
+    "videoTools": "视频下载"
   },
   "en": {
     "apps": "Apps",
@@ -155,7 +156,8 @@
     "archUnknown": "CPU unconfirmed",
     "appleSilicon": "Apple silicon",
     "intelChip": "Intel",
-    "universalBuild": "Universal"
+    "universalBuild": "Universal",
+    "videoTools": "Video"
   },
   "ja": {
     "apps": "アプリ",
@@ -260,7 +262,8 @@
     "archUnknown": "CPU未確認",
     "appleSilicon": "Appleシリコン",
     "intelChip": "Intel",
-    "universalBuild": "ユニバーサル"
+    "universalBuild": "ユニバーサル",
+    "videoTools": "動画"
   },
   "ko": {
     "apps": "앱",
@@ -365,7 +368,8 @@
     "archUnknown": "CPU 미확인",
     "appleSilicon": "Apple silicon",
     "intelChip": "Intel",
-    "universalBuild": "유니버설"
+    "universalBuild": "유니버설",
+    "videoTools": "영상"
   },
   "fr": {
     "apps": "Apps",
@@ -470,7 +474,8 @@
     "archUnknown": "CPU non confirmé",
     "appleSilicon": "Puce Apple",
     "intelChip": "Intel",
-    "universalBuild": "Universel"
+    "universalBuild": "Universel",
+    "videoTools": "Vidéo"
   },
   "de": {
     "apps": "Apps",
@@ -575,6 +580,7 @@
     "archUnknown": "CPU unbestätigt",
     "appleSilicon": "Apple-Chip",
     "intelChip": "Intel",
-    "universalBuild": "Universal"
+    "universalBuild": "Universal",
+    "videoTools": "Video"
   }
 }

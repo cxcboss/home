@@ -12,3 +12,7 @@
 - 无官方截图时不伪造。在 `data/apps.json` 为应用添加已核实的产品截图路径即可展示。现有应用的图标均来自其源图标资源或真实构建包；Android 自适应图标按原始前景与背景合成，网页应用按原图标生成器还原。自动收录的新应用尚无可确认图标时使用名称字母占位。
 
 未经确认不得将私有软件或第三方文件分发。正式版本的更新日志以原 Release 为准，其他语言页面明确标记原文，避免自动翻译误改原文。
+
+## VideoDock 视频下载台
+
+导航的“视频下载”直达 [VideoDock](https://cxcboss.github.io/home/data/video-downloader/)。前端镜像位于 `data/video-downloader/`，由现有 Pages workflow 一起部署；本机引擎、测试和项目文档维护于 [youtube-downloader](https://github.com/cxcboss/youtube-downloader)。更新下载工具时同步复制该仓库 `public/` 的页面资源到此目录即可。GitHub Pages 不执行解析后端；应用中心不改变已有正式发行包的自动收录与下载地址。
